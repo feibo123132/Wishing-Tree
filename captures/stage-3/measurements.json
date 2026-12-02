@@ -1,0 +1,282 @@
+{
+  "browserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "viewport": [
+    1440,
+    900
+  ],
+  "drawingBuffer": [
+    1440,
+    769
+  ],
+  "views": [
+    {
+      "view": "entrance",
+      "screenshot": "01-entrance.png",
+      "position": [
+        3.419999999999999,
+        2.3799999999999986,
+        13.68
+      ],
+      "direction": [
+        -0.25018037787114167,
+        0.18527211862497656,
+        -0.9503073295457978
+      ],
+      "tree": {
+        "level": "near",
+        "markCount": 77527,
+        "triangleCount": 442893
+      }
+    },
+    {
+      "view": "sunwall",
+      "screenshot": "02-sunwall.png",
+      "position": [
+        0.3999999999999986,
+        2.120000000000001,
+        2.549999999999999
+      ],
+      "direction": [
+        0.6507611281804586,
+        -0.009640905602673541,
+        -0.7592213162105349
+      ],
+      "tree": {
+        "level": "near",
+        "markCount": 77527,
+        "triangleCount": 442893
+      }
+    },
+    {
+      "view": "corridor",
+      "screenshot": "03-east-corridor.png",
+      "position": [
+        11.52,
+        1.8700000000000014,
+        3.2500000000000004
+      ],
+      "direction": [
+        -0.9778563132153566,
+        0.09938411712139009,
+        -0.1841733638962826
+      ],
+      "tree": {
+        "level": "near",
+        "markCount": 77527,
+        "triangleCount": 442893
+      }
+    },
+    {
+      "view": "stairs",
+      "screenshot": "04-temple-steps.png",
+      "position": [
+        1.55,
+        2.200000000000001,
+        -7.18
+      ],
+      "direction": [
+        -0.16722968048615405,
+        0.11148645365743597,
+        0.9795943061366716
+      ],
+      "tree": {
+        "level": "near",
+        "markCount": 77527,
+        "triangleCount": 442893
+      }
+    },
+    {
+      "view": "tea",
+      "screenshot": "05-tea-rest.png",
+      "position": [
+        9.149999999999999,
+        1.7000000000000006,
+        6.499999999999999
+      ],
+      "direction": [
+        -0.7786091569571644,
+        0.0670325764267757,
+        -0.6239185959722972
+      ],
+      "tree": {
+        "level": "near",
+        "markCount": 77527,
+        "triangleCount": 442893
+      }
+    },
+    {
+      "view": "canopy",
+      "screenshot": "06-look-up.png",
+      "position": [
+        0.4900000000000002,
+        1.17,
+        3.7999999999999994
+      ],
+      "direction": [
+        -0.11917714254719534,
+        0.8262948549938876,
+        -0.5504848965275213
+      ],
+      "tree": {
+        "level": "near",
+        "markCount": 77527,
+        "triangleCount": 442893
+      }
+    },
+    {
+      "view": "ornaments",
+      "screenshot": "07-offerings.png",
+      "position": [
+        1.79,
+        3.63,
+        4.62
+      ],
+      "direction": [
+        -0.22491453276567464,
+        0.06018839609222277,
+        -0.9725177684374946
+      ],
+      "tree": {
+        "level": "near",
+        "markCount": 77527,
+        "triangleCount": 442893
+      }
+    }
+  ],
+  "architecture": {
+    "colliders": 51,
+    "floorPatches": 8,
+    "shadowVolumes": 13,
+    "connections": [
+      {
+        "id": "west-forest",
+        "position": [
+          -14.9,
+          0,
+          5.45
+        ],
+        "direction": [
+          -1,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "south-approach",
+        "position": [
+          3.6,
+          0,
+          16.8
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "orbit": {
+    "movement": 3.2046770315065243,
+    "restoredPosition": 0,
+    "identicalFrozenCanvasAfterOrbit": true
+  },
+  "walking": {
+    "before": [
+      3.6,
+      1.66,
+      11.85
+    ],
+    "after": [
+      3.0767331664128488,
+      1.6599999999999997,
+      10.17932878433018
+    ],
+    "keyboardDistance": 1.7506999999999995,
+    "dragLookChange": 0.1809164394483478,
+    "presetExitedWalk": true,
+    "mobileWalking": true
+  },
+  "panelBehavior": true,
+  "keyboardView": "tea",
+  "backgroundPause": true,
+  "mobileLayout": {
+    "width": 390,
+    "height": 844,
+    "canvas": [
+      390,
+      701
+    ],
+    "panelFits": true,
+    "noHorizontalOverflow": true,
+    "allViewsFit": true
+  },
+  "performanceModes": [
+    {
+      "target": 60,
+      "scenario": "entrance",
+      "meanFps": 59.911381323648904,
+      "sampleSeconds": 4.823791299999999,
+      "lastWindow": {
+        "fps": 59.685999740495596,
+        "averageFrameMs": 16.754347826086974,
+        "frameP95Ms": 21.099999999998545,
+        "renderMs": 0.8391304327094037,
+        "drawCalls": 60,
+        "triangles": 683088,
+        "pixelRatio": 1,
+        "width": 1440,
+        "height": 769,
+        "frames": 46,
+        "elapsedMs": 770.7000000000007
+      },
+      "cameraMovement": 0,
+      "windProgress": 4.819599999999989
+    },
+    {
+      "target": 30,
+      "scenario": "entrance",
+      "meanFps": 29.95220875491413,
+      "sampleSeconds": 4.807658800000001,
+      "lastWindow": {
+        "fps": 30.112594920136047,
+        "averageFrameMs": 33.208695652174036,
+        "frameP95Ms": 34.79999999999927,
+        "renderMs": 0.5652173913043478,
+        "drawCalls": 60,
+        "triangles": 683088,
+        "pixelRatio": 1,
+        "width": 1440,
+        "height": 769,
+        "frames": 23,
+        "elapsedMs": 763.8000000000029
+      },
+      "cameraMovement": 0,
+      "windProgress": 4.798600000000001
+    },
+    {
+      "target": 60,
+      "scenario": "walking",
+      "meanFps": 60.15787532009628,
+      "sampleSeconds": 3.324585500000001,
+      "lastWindow": {
+        "fps": 59.437326641130745,
+        "averageFrameMs": 16.824444444444413,
+        "frameP95Ms": 21,
+        "renderMs": 0.831111114554935,
+        "drawCalls": 45,
+        "triangles": 664756,
+        "pixelRatio": 1,
+        "width": 1440,
+        "height": 769,
+        "frames": 45,
+        "elapsedMs": 757.0999999999985
+      },
+      "cameraMovement": 6.762129999999999,
+      "windProgress": 3.333300000000012
+    }
+  ],
+  "runtimeErrors": []
+}

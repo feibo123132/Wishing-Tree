@@ -1,0 +1,716 @@
+{
+  "browserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "viewport": [
+    1440,
+    900
+  ],
+  "auto": {
+    "selection": "auto",
+    "active": "balanced",
+    "idle": false
+  },
+  "captures": [
+    {
+      "file": "01-forest.png",
+      "bytes": 1759802,
+      "sha256": "ca2912d5a3ea593cedfadcaa083d19b730e5c19c502628dd1094f3090ec6c15d"
+    },
+    {
+      "file": "02-temple-reveal.png",
+      "bytes": 1760936,
+      "sha256": "985196a67bd93b69e3ee29b919a93a0da9471303334d0ac8ef8d37a45a2d3d1b"
+    },
+    {
+      "file": "03-lake.png",
+      "bytes": 1686777,
+      "sha256": "0ebf4113ed3078981f487a9700ef98a8aac28cfaf503a623a782df803e30bd33"
+    },
+    {
+      "file": "04-courtyard-light.png",
+      "bytes": 1723877,
+      "sha256": "7451746333a690dbee6c5364a93b261b84e1bb3419efae80a07972f7b840be7f"
+    },
+    {
+      "file": "05-canopy.png",
+      "bytes": 1719560,
+      "sha256": "e93cb6eaf6cfb79dfafa95f73d32ef77854e337f138839e15c00cf3921b01108"
+    },
+    {
+      "file": "06-wish-review.png",
+      "bytes": 1401581,
+      "sha256": "08d5e66c121d243bd7ad0ccf15f0de5bae099f661b208be3ea0e89121019fecc"
+    },
+    {
+      "file": "07-hung-plaque.png",
+      "bytes": 1768387,
+      "sha256": "92bd07d55e5325cec6bb499594a2e00e573afd6a0fa9d5c9b91ab3203ac4e8f8"
+    },
+    {
+      "file": "08-journal.png",
+      "bytes": 1479338,
+      "sha256": "5e1fe224522f9d9485282f90a5781043fc1444ca3fd7be76b9d3111933cd0c5d"
+    },
+    {
+      "file": "09-clean-view.png",
+      "bytes": 2211444,
+      "sha256": "b7dd91b2439fe9f97179c6589aa3aeef806dd9f025df377a2b4f7713924800b8"
+    },
+    {
+      "file": "10-mobile-settings.png",
+      "bytes": 796189,
+      "sha256": "ff2bf6fd5e8e7a1f1c8d5d1b6ad05dbc08a8db00c74f933d77720b6850ed1865"
+    }
+  ],
+  "measurements": [
+    {
+      "scenario": "forest-still",
+      "quality": {
+        "selection": "eco",
+        "active": "eco",
+        "idle": false
+      },
+      "meanFps": 29.968066884158727,
+      "seconds": 3.5037294999999995,
+      "lastWindow": {
+        "fps": 29.835257491244015,
+        "averageFrameMs": 33.51739130434781,
+        "frameP95Ms": 35,
+        "frameJitterMs": 0.4000000000014552,
+        "renderMs": 0.9434782609991406,
+        "drawCalls": 131,
+        "triangles": 621470,
+        "pixelRatio": 0.85,
+        "width": 1224,
+        "height": 653,
+        "geometries": 134,
+        "textures": 5,
+        "profile": "省电",
+        "idle": false,
+        "frames": 23,
+        "elapsedMs": 770.8999999999996
+      },
+      "cameraMovement": 0,
+      "reflectionPasses": 0,
+      "reflectionSize": [
+        192,
+        108
+      ],
+      "particles": [
+        14,
+        7
+      ]
+    },
+    {
+      "scenario": "forest-still",
+      "quality": {
+        "selection": "balanced",
+        "active": "balanced",
+        "idle": false
+      },
+      "meanFps": 59.828763242028366,
+      "seconds": 3.5100174000000006,
+      "lastWindow": {
+        "fps": 60.20154430048434,
+        "averageFrameMs": 16.61086956521736,
+        "frameP95Ms": 21,
+        "frameJitterMs": 7,
+        "renderMs": 1.0586956517527932,
+        "drawCalls": 132,
+        "triangles": 646770,
+        "pixelRatio": 1,
+        "width": 1440,
+        "height": 769,
+        "geometries": 134,
+        "textures": 5,
+        "profile": "平衡",
+        "idle": false,
+        "frames": 46,
+        "elapsedMs": 764.0999999999985
+      },
+      "cameraMovement": 0,
+      "reflectionPasses": 0,
+      "reflectionSize": [
+        320,
+        180
+      ],
+      "particles": [
+        26,
+        12
+      ]
+    },
+    {
+      "scenario": "forest-still",
+      "quality": {
+        "selection": "high",
+        "active": "high",
+        "idle": false
+      },
+      "meanFps": 60.06369826366381,
+      "seconds": 3.5129372,
+      "lastWindow": {
+        "fps": 59.99200106652429,
+        "averageFrameMs": 16.668888888888937,
+        "frameP95Ms": 20.900000000001455,
+        "frameJitterMs": 6.80000000000291,
+        "renderMs": 0.8822222225368023,
+        "drawCalls": 132,
+        "triangles": 646770,
+        "pixelRatio": 1,
+        "width": 1440,
+        "height": 769,
+        "geometries": 134,
+        "textures": 5,
+        "profile": "高画质",
+        "idle": false,
+        "frames": 45,
+        "elapsedMs": 750.1000000000022
+      },
+      "cameraMovement": 0,
+      "reflectionPasses": 0,
+      "reflectionSize": [
+        448,
+        252
+      ],
+      "particles": [
+        26,
+        12
+      ]
+    },
+    {
+      "scenario": "lake-still",
+      "quality": {
+        "selection": "balanced",
+        "active": "balanced",
+        "idle": false
+      },
+      "meanFps": 59.966147037434745,
+      "seconds": 3.618708399999996,
+      "lastWindow": {
+        "fps": 59.976009596161305,
+        "averageFrameMs": 16.6733333333334,
+        "frameP95Ms": 21,
+        "frameJitterMs": 6.900000000001455,
+        "renderMs": 0.9111111112766795,
+        "drawCalls": 132,
+        "triangles": 698892,
+        "pixelRatio": 1,
+        "width": 1440,
+        "height": 769,
+        "geometries": 157,
+        "textures": 5,
+        "profile": "平衡",
+        "idle": false,
+        "frames": 45,
+        "elapsedMs": 750.3000000000029
+      },
+      "cameraMovement": 0,
+      "reflectionPasses": 0,
+      "reflectionSize": [
+        320,
+        180
+      ],
+      "particles": [
+        26,
+        12
+      ]
+    },
+    {
+      "scenario": "canopy-still",
+      "quality": {
+        "selection": "balanced",
+        "active": "balanced",
+        "idle": false
+      },
+      "meanFps": 59.95165565101255,
+      "seconds": 3.6029029999999986,
+      "lastWindow": {
+        "fps": 60.23307581511087,
+        "averageFrameMs": 16.602173913043416,
+        "frameP95Ms": 20.900000000001455,
+        "frameJitterMs": 6.900000000001455,
+        "renderMs": 0.4565217388064965,
+        "drawCalls": 51,
+        "triangles": 870758,
+        "pixelRatio": 1,
+        "width": 1440,
+        "height": 769,
+        "geometries": 157,
+        "textures": 5,
+        "profile": "平衡",
+        "idle": false,
+        "frames": 46,
+        "elapsedMs": 763.6999999999971
+      },
+      "cameraMovement": 0,
+      "reflectionPasses": 0,
+      "reflectionSize": [
+        320,
+        180
+      ],
+      "particles": [
+        26,
+        12
+      ]
+    },
+    {
+      "scenario": "forest-to-tree-walking",
+      "quality": {
+        "selection": "balanced",
+        "active": "balanced",
+        "idle": false
+      },
+      "meanFps": 60.03098183379979,
+      "seconds": 15.3920521,
+      "lastWindow": {
+        "fps": 60.23307581511087,
+        "averageFrameMs": 16.602173913043416,
+        "frameP95Ms": 21,
+        "frameJitterMs": 7,
+        "renderMs": 0.6260869562949823,
+        "drawCalls": 68,
+        "triangles": 844423,
+        "pixelRatio": 1,
+        "width": 1440,
+        "height": 769,
+        "geometries": 159,
+        "textures": 5,
+        "profile": "平衡",
+        "idle": false,
+        "frames": 46,
+        "elapsedMs": 763.6999999999971
+      },
+      "cameraMovement": 43.889571263624525,
+      "reflectionPasses": 65,
+      "reflectionSize": [
+        320,
+        180
+      ],
+      "particles": [
+        26,
+        12
+      ]
+    },
+    {
+      "scenario": "hang-wish",
+      "quality": {
+        "selection": "balanced",
+        "active": "balanced",
+        "idle": false
+      },
+      "meanFps": 59.45665624773887,
+      "seconds": 1.6650784999999888,
+      "lastWindow": {
+        "fps": 60.225189840272094,
+        "averageFrameMs": 16.604347826087018,
+        "frameP95Ms": 21,
+        "frameJitterMs": 7,
+        "renderMs": 0.3913043476641178,
+        "drawCalls": 49,
+        "triangles": 825695,
+        "pixelRatio": 1,
+        "width": 1440,
+        "height": 769,
+        "geometries": 160,
+        "textures": 6,
+        "profile": "平衡",
+        "idle": false,
+        "frames": 46,
+        "elapsedMs": 763.8000000000029
+      },
+      "cameraMovement": 0,
+      "reflectionPasses": 0,
+      "reflectionSize": [
+        320,
+        180
+      ],
+      "particles": [
+        26,
+        12
+      ]
+    },
+    {
+      "scenario": "background",
+      "quality": {
+        "selection": "balanced",
+        "active": "balanced",
+        "idle": false
+      },
+      "meanFps": 0,
+      "seconds": 1.507028999999995,
+      "lastWindow": null,
+      "cameraMovement": 0,
+      "reflectionPasses": 0,
+      "reflectionSize": [
+        320,
+        180
+      ],
+      "particles": [
+        26,
+        12
+      ]
+    },
+    {
+      "scenario": "idle-canopy",
+      "quality": {
+        "selection": "balanced",
+        "active": "balanced",
+        "idle": true
+      },
+      "meanFps": 20.295646281427697,
+      "seconds": 2.5128542000000014,
+      "lastWindow": {
+        "fps": 20.037570444583594,
+        "averageFrameMs": 49.90625,
+        "frameP95Ms": 55.89999999999418,
+        "frameJitterMs": 7.2999999999883585,
+        "renderMs": 0.84375,
+        "drawCalls": 51,
+        "triangles": 870758,
+        "pixelRatio": 1,
+        "width": 1440,
+        "height": 769,
+        "geometries": 157,
+        "textures": 5,
+        "profile": "平衡",
+        "idle": true,
+        "frames": 16,
+        "elapsedMs": 798.5
+      },
+      "cameraMovement": 0,
+      "reflectionPasses": 0,
+      "reflectionSize": [
+        320,
+        180
+      ],
+      "particles": [
+        26,
+        12
+      ]
+    }
+  ],
+  "visualStability": {
+    "waterChanged": true,
+    "waterRestored": true,
+    "orbitRestoredExactly": true,
+    "orbitMovement": 1.9186716743374994
+  },
+  "route": {
+    "probed": {
+      "routes": [
+        {
+          "name": "south-approach",
+          "completed": true,
+          "drift": 0,
+          "samples": 121,
+          "end": [
+            3.6000000000000005,
+            7.632783294297951e-17,
+            16.800000000000008
+          ]
+        },
+        {
+          "name": "south-bank",
+          "completed": true,
+          "drift": 0,
+          "samples": 157,
+          "end": [
+            -39,
+            0.762,
+            20.199999999999992
+          ]
+        },
+        {
+          "name": "west-forest",
+          "completed": true,
+          "drift": 0,
+          "samples": 138,
+          "end": [
+            -39.000000000000014,
+            0.7619999999999998,
+            20.2
+          ]
+        },
+        {
+          "name": "east-bank",
+          "completed": true,
+          "drift": 0,
+          "samples": 71,
+          "end": [
+            -16.100000000000005,
+            0.4720000000000002,
+            26.149999999999988
+          ]
+        },
+        {
+          "name": "south-gate",
+          "completed": true,
+          "drift": 0,
+          "samples": 4,
+          "end": [
+            3.6,
+            0,
+            12.000000000000005
+          ]
+        },
+        {
+          "name": "west-arch",
+          "completed": true,
+          "drift": 0,
+          "samples": 3,
+          "end": [
+            -13.300000000000004,
+            0,
+            5.45
+          ]
+        }
+      ],
+      "waterBlocked": true,
+      "lakeStop": 1.019999999999999,
+      "passed": true
+    },
+    "forestStart": [
+      9.5,
+      3.8818410456775236,
+      47
+    ],
+    "walked": [
+      [
+        8.583304548449242,
+        3.7964357881114115,
+        46.36384430664971
+      ],
+      [
+        5.827868208498853,
+        3.2704733664388086,
+        43.06807422521971
+      ],
+      [
+        6.891083780115755,
+        2.9005808469670504,
+        39.03555135565079
+      ],
+      [
+        4.779155003859578,
+        2.5271104909493096,
+        35.11031288843175
+      ],
+      [
+        4.563527495861049,
+        2.197237119275808,
+        30.33304206838681
+      ],
+      [
+        2.950989653616576,
+        1.9157114597789926,
+        24.35879935389442
+      ],
+      [
+        3.466502051981178,
+        1.7317142879789522,
+        19.811655289265456
+      ],
+      [
+        3.590866695381673,
+        1.673871024213207,
+        17.399400850711615
+      ],
+      [
+        3.607591991484441,
+        1.7489937323215683,
+        12.592571317946273
+      ],
+      [
+        3.3653040404897623,
+        1.6600000026497794,
+        9.399555748671583
+      ],
+      [
+        2.4945871241837474,
+        1.6600000000000001,
+        6.07150443390938
+      ],
+      [
+        0.8228276927525368,
+        1.6600000000000001,
+        4.034146478594705
+      ]
+    ],
+    "arrival": [
+      0.8228276927525368,
+      1.6600000000000001,
+      4.034146478594705
+    ],
+    "colliders": [
+      {
+        "x": -2.869999999999998,
+        "z": 1.97416666666667,
+        "y": 0
+      },
+      {
+        "x": 7,
+        "z": 13.074193548387097,
+        "y": 0
+      }
+    ],
+    "pointerLock": false,
+    "lookChange": 0.1830756334169219
+  },
+  "interaction": {
+    "fullscreen": {
+      "entered": false,
+      "browserSupported": true,
+      "message": "当前浏览器未允许全屏。"
+    },
+    "storageRestored": true,
+    "escapedAfterReload": true,
+    "editedCleanly": true,
+    "deletedAfterReload": true,
+    "toastAndHang": true,
+    "mount": {
+      "branch": [
+        1.8128941955233604,
+        6.60332550774943,
+        1.8628859531931863
+      ],
+      "mountId": "prayer-03"
+    },
+    "sound": {
+      "enabled": true,
+      "context": "running",
+      "counts": {
+        "birds": 2,
+        "temple": 0,
+        "tags": 1,
+        "steps": 62,
+        "wishes": 1
+      }
+    },
+    "backgroundAudioSuspended": true
+  },
+  "mobile": {
+    "width": 390,
+    "height": 844,
+    "noOverflow": true,
+    "dialogFits": true,
+    "drawingBuffers": {
+      "high": [
+        702,
+        1261
+      ],
+      "eco": [
+        331,
+        595
+      ]
+    }
+  },
+  "memory": {
+    "memoryBefore": {
+      "Nodes": 588,
+      "JSHeapUsedSize": 22727308,
+      "JSHeapTotalSize": 97124352,
+      "resources": {
+        "geometries": 157,
+        "textures": 5
+      }
+    },
+    "memoryAfter": {
+      "Nodes": 531,
+      "JSHeapUsedSize": 9169676,
+      "JSHeapTotalSize": 10223616,
+      "resources": {
+        "geometries": 157,
+        "textures": 5
+      }
+    },
+    "observedSeconds": 122.82541480000002,
+    "soakSamples": [
+      {
+        "seconds": 30.265410799999998,
+        "resources": {
+          "geometries": 157,
+          "textures": 5
+        },
+        "Nodes": 505,
+        "JSHeapUsedSize": 9057816,
+        "JSHeapTotalSize": 9961472,
+        "sound": {
+          "enabled": true,
+          "context": "running",
+          "counts": {
+            "birds": 2,
+            "temple": 1,
+            "tags": 1,
+            "steps": 0,
+            "wishes": 0
+          }
+        }
+      },
+      {
+        "seconds": 60.2828539,
+        "resources": {
+          "geometries": 157,
+          "textures": 5
+        },
+        "Nodes": 544,
+        "JSHeapUsedSize": 8843612,
+        "JSHeapTotalSize": 9961472,
+        "sound": {
+          "enabled": true,
+          "context": "running",
+          "counts": {
+            "birds": 4,
+            "temple": 1,
+            "tags": 2,
+            "steps": 0,
+            "wishes": 0
+          }
+        }
+      },
+      {
+        "seconds": 90.29773160000002,
+        "resources": {
+          "geometries": 157,
+          "textures": 5
+        },
+        "Nodes": 583,
+        "JSHeapUsedSize": 9367124,
+        "JSHeapTotalSize": 10485760,
+        "sound": {
+          "enabled": true,
+          "context": "running",
+          "counts": {
+            "birds": 6,
+            "temple": 1,
+            "tags": 3,
+            "steps": 0,
+            "wishes": 0
+          }
+        }
+      },
+      {
+        "seconds": 120.30643630000002,
+        "resources": {
+          "geometries": 157,
+          "textures": 5
+        },
+        "Nodes": 528,
+        "JSHeapUsedSize": 8763776,
+        "JSHeapTotalSize": 9699328,
+        "sound": {
+          "enabled": true,
+          "context": "running",
+          "counts": {
+            "birds": 7,
+            "temple": 2,
+            "tags": 4,
+            "steps": 0,
+            "wishes": 0
+          }
+        }
+      }
+    ]
+  },
+  "runtimeErrors": []
+}

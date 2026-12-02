@@ -1,0 +1,305 @@
+{
+  "browserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "viewport": [
+    1440,
+    900
+  ],
+  "drawingBuffer": [
+    1440,
+    769
+  ],
+  "views": [
+    {
+      "view": "courtyard",
+      "screenshot": "01-front.png",
+      "position": [
+        1.2500000000000009,
+        5.6499999999999995,
+        19.4
+      ],
+      "direction": [
+        -0.13008224317968778,
+        0.02341480377234379,
+        -0.9912266930292198
+      ],
+      "tree": {
+        "level": "mid",
+        "markCount": 57370,
+        "triangleCount": 342108
+      }
+    },
+    {
+      "view": "angle",
+      "screenshot": "02-angle.png",
+      "position": [
+        12.749999999999995,
+        5.899999999999999,
+        14.949999999999994
+      ],
+      "direction": [
+        -0.7083353704893867,
+        0.004953394199226552,
+        -0.7058586733897733
+      ],
+      "tree": {
+        "level": "mid",
+        "markCount": 57370,
+        "triangleCount": 342108
+      }
+    },
+    {
+      "view": "roots",
+      "screenshot": "03-roots.png",
+      "position": [
+        0.9999999999999987,
+        1.6200000000000006,
+        4.5
+      ],
+      "direction": [
+        -0.6791040927302104,
+        -0.12625597216956044,
+        -0.7231023860620273
+      ],
+      "tree": {
+        "level": "near",
+        "markCount": 77527,
+        "triangleCount": 442893
+      }
+    },
+    {
+      "view": "ornaments",
+      "screenshot": "04-offerings.png",
+      "position": [
+        1.79,
+        3.63,
+        4.62
+      ],
+      "direction": [
+        -0.22491453276567464,
+        0.06018839609222277,
+        -0.9725177684374946
+      ],
+      "tree": {
+        "level": "near",
+        "markCount": 77527,
+        "triangleCount": 442893
+      }
+    },
+    {
+      "view": "canopy",
+      "screenshot": "05-look-up.png",
+      "position": [
+        0.4900000000000002,
+        1.17,
+        3.7999999999999994
+      ],
+      "direction": [
+        -0.11917714254719534,
+        0.8262948549938876,
+        -0.5504848965275213
+      ],
+      "tree": {
+        "level": "near",
+        "markCount": 77527,
+        "triangleCount": 442893
+      }
+    },
+    {
+      "view": "wall",
+      "screenshot": "06-wall.png",
+      "position": [
+        4.6,
+        2.5000000000000004,
+        6.8
+      ],
+      "direction": [
+        -0.3357418764170973,
+        -0.004663081616904156,
+        -0.9419424866146344
+      ],
+      "tree": {
+        "level": "near",
+        "markCount": 77527,
+        "triangleCount": 442893
+      }
+    }
+  ],
+  "orbit": {
+    "movement": 9.21022941198451,
+    "restoredPosition": 0,
+    "identicalFrozenCanvasAfterOrbit": true,
+    "rearCameraZ": -11.22805396152563,
+    "wallHiddenFromRear": true,
+    "wallRestoredFromFront": true
+  },
+  "wind": {
+    "times": [
+      3.2,
+      9.1
+    ],
+    "changesOfferingArea": true,
+    "offeringAreaMatchesAfterReset": true,
+    "sharedTieMotion": 0.013134407934911373,
+    "bindingsVerified": true,
+    "samples": [
+      {
+        "mounted": 19,
+        "available": 15,
+        "reserved": 8,
+        "contourFitted": 19,
+        "kinds": {
+          "plaque": 5,
+          "ribbon": 7,
+          "paper": 4,
+          "bell": 2,
+          "knot": 1
+        },
+        "triangles": 27240,
+        "hero": {
+          "id": "prayer-02",
+          "tie": [
+            0.8366045020717996,
+            4.25499911816993,
+            1.5494494745545682
+          ],
+          "animatedTie": [
+            0.8576357867631849,
+            4.250048022498601,
+            1.5480022163727971
+          ],
+          "lowerY": 3.0949991181699295
+        }
+      },
+      {
+        "mounted": 19,
+        "available": 15,
+        "reserved": 8,
+        "contourFitted": 19,
+        "kinds": {
+          "plaque": 5,
+          "ribbon": 7,
+          "paper": 4,
+          "bell": 2,
+          "knot": 1
+        },
+        "triangles": 27240,
+        "hero": {
+          "id": "prayer-02",
+          "tie": [
+            0.8366045020717996,
+            4.25499911816993,
+            1.5494494745545682
+          ],
+          "animatedTie": [
+            0.8579331754811962,
+            4.251417843109398,
+            1.561061612348312
+          ],
+          "lowerY": 3.0949991181699295
+        }
+      }
+    ],
+    "fallingLeaves": 26
+  },
+  "lod": {
+    "near": {
+      "level": "near",
+      "markCount": 77527,
+      "triangleCount": 442893
+    },
+    "front": {
+      "level": "mid",
+      "markCount": 57370,
+      "triangleCount": 342108
+    },
+    "far": {
+      "level": "far",
+      "markCount": 34111,
+      "triangleCount": 225813
+    },
+    "verified": true,
+    "farCameraMovement": 30.78138922814659
+  },
+  "panelBehavior": true,
+  "keyboardView": "canopy",
+  "backgroundPause": true,
+  "mobileLayout": {
+    "width": 390,
+    "height": 844,
+    "canvas": [
+      390,
+      713
+    ],
+    "panelFits": true,
+    "noHorizontalOverflow": true,
+    "allSixViewsFit": true
+  },
+  "performanceModes": [
+    {
+      "target": 60,
+      "scenario": "front",
+      "meanFps": 59.81480961101869,
+      "sampleSeconds": 4.8148611,
+      "lastWindow": {
+        "fps": 60,
+        "averageFrameMs": 16.666666666666668,
+        "frameP95Ms": 20.900000000001455,
+        "renderMs": 0.28222221665912206,
+        "drawCalls": 19,
+        "triangles": 487122,
+        "pixelRatio": 1,
+        "width": 1440,
+        "height": 769,
+        "frames": 45,
+        "elapsedMs": 750
+      },
+      "cameraMovement": 0,
+      "windProgress": 4.798599999999995
+    },
+    {
+      "target": 30,
+      "scenario": "front",
+      "meanFps": 30.11497940675401,
+      "sampleSeconds": 4.8148796,
+      "lastWindow": {
+        "fps": 30.104712041884817,
+        "averageFrameMs": 33.21739130434783,
+        "frameP95Ms": 34.900000000001455,
+        "renderMs": 0.2521739187447921,
+        "drawCalls": 19,
+        "triangles": 487122,
+        "pixelRatio": 1,
+        "width": 1440,
+        "height": 769,
+        "frames": 23,
+        "elapsedMs": 764
+      },
+      "cameraMovement": 0,
+      "windProgress": 4.833299999999997
+    },
+    {
+      "target": 60,
+      "scenario": "orbit",
+      "meanFps": 59.92177212648882,
+      "sampleSeconds": 3.2041776000000026,
+      "lastWindow": {
+        "fps": 59.98400426552914,
+        "averageFrameMs": 16.671111111111127,
+        "frameP95Ms": 21,
+        "renderMs": 0.23555556535720826,
+        "drawCalls": 19,
+        "triangles": 487122,
+        "pixelRatio": 1,
+        "width": 1440,
+        "height": 769,
+        "frames": 45,
+        "elapsedMs": 750.2000000000007
+      },
+      "cameraMovement": 10.83665086276443,
+      "windProgress": 3.19460000000001
+    }
+  ],
+  "runtimeErrors": []
+}

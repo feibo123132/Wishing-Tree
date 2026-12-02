@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#eee9dc" />
+    <meta name="description" content="《祈愿之树》东方印象派山水与古寺的实时三维习作" />
+    <title>祈愿之树 · 山水之间</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div class="studio">
+      <header class="studio-header">
+        <div class="title-block">
+          <span class="title-seal" aria-hidden="true">愿</span>
+          <div>
+            <h1>祈愿之树</h1>
+            <p>东方印象派 · <span id="tree-version">古树②版</span></p>
+          </div>
+        </div>
+
+        <div class="studio-actions">
+          <button type="button" id="journal-open">我的愿签</button>
+          <button type="button" id="experience-open">设置</button>
+          <button type="button" id="parameters-toggle" class="parameters-toggle" aria-expanded="false" aria-controls="parameters-panel">
+            <span class="slider-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>画面参数</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="scene-stage" class="scene-stage" aria-label="东方印象派三维山水">
+        <canvas id="scene-canvas" tabindex="0" aria-label="实时山水场景" aria-describedby="scene-hint"></canvas>
+        <p id="scene-status" class="scene-status" role="status">山水正在载入</p>
+        <div id="wish-near" class="wish-near" hidden>
+          <p>在这里，留下一个愿望吧。</p>
+          <button type="button" id="wish-open" aria-keyshortcuts="E">许愿 <kbd>E</kbd></button>
+        </div>
+        <p id="experience-notice" class="experience-notice" role="status" hidden></p>
+        <output id="diagnostics" class="performance-readout" hidden>等待首个性能采样</output>
+        <button type="button" class="reveal-interface" id="reveal-interface" aria-keyshortcuts="H" hidden>显示界面</button>
+
+        <div id="walk-pad" role="group" aria-label="步行方向" hidden>
+          <button type="button" data-walk-direction="forward" aria-label="W 前进">W</button>
+          <button type="button" data-walk-direction="left" aria-label="A 左移">A</button>
+          <button type="button" data-walk-direction="back" aria-label="S 后退">S</button>
+          <button type="button" data-walk-direction="right" aria-label="D 右移">D</button>
+        </div>
+
+        <aside id="parameters-panel" class="parameters-panel" aria-label="画面参数" hidden>
+          <div class="panel-heading">
+            <h2>画面参数</h2>
+            <button id="parameters-close" type="button" class="parameters-close" aria-label="关闭画面参数">×</button>
+          </div>
+          <div id="parameter-controls" class="parameter-controls"></div>
+          <div class="panel-actions">
+            <button id="parameters-reset" type="button">恢复默认</button>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="studio-footer">
+        <nav class="views" aria-label="预设观察视角">
+          <button type="button" data-view="forest" aria-pressed="true" aria-keyshortcuts="1">林径</button>
+          <button type="button" data-view="reveal" aria-pressed="false" aria-keyshortcuts="2">见寺</button>
+          <button type="button" data-view="flowers" aria-pressed="false" aria-keyshortcuts="3">花岸</button>
+          <button type="button" data-view="vista" aria-pressed="false" aria-keyshortcuts="4">隔水</button>
+          <button type="button" data-view="threshold" aria-pressed="false" aria-keyshortcuts="5">入院</button>
+          <button type="button" data-view="mountains" aria-pressed="false" aria-keyshortcuts="6">远峰</button>
+          <button type="button" data-view="willow" aria-pressed="false" aria-keyshortcuts="7">柳下</button>
+          <details class="courtyard-views" id="courtyard-views">
+            <summary aria-label="庭院视角">庭院</summary>
+            <div class="courtyard-view-list" role="group" aria-label="庭院视角">
+              <button type="button" data-view="entrance" aria-pressed="false">门内</button>
+              <button type="button" data-view="sunwall" aria-pressed="false">晴墙</button>
+              <button type="button" data-view="corridor" aria-pressed="false">东廊</button>
+              <button type="button" data-view="stairs" aria-pressed="false">石阶</button>
+              <button type="button" data-view="tea" aria-pressed="false">茶座</button>
+              <button type="button" data-view="treeFull" aria-pressed="false">古树②全景</button>
+              <button type="button" data-view="canopy" aria-pressed="false">仰望</button>
+              <button type="button" data-view="ornaments" aria-pressed="false">祈愿牌</button>
+            </div>
+          </details>
+        </nav>
+        <p id="scene-hint" class="scene-hint">
+          <span id="orbit-hint">
+            <span class="hint-pointer">拖动环绕<span aria-hidden="true"> · </span>滚轮缩放<span aria-hidden="true"> · </span>右键平移</span>
+            <span class="hint-touch">单指环绕<span aria-hidden="true"> · </span>双指缩放 / 平移</span>
+          </span>
+          <span id="walk-hint" hidden>
+            <span class="hint-pointer">WASD 移动 · Shift 快走 · 点击画面后移动鼠标转向 · Esc 释放</span>
+            <span class="hint-touch">长按方向键移动<span aria-hidden="true"> · </span>拖动画面转向</span>
+          </span>
+        </p>
+        <div class="observation-actions">
+          <button type="button" id="walk-toggle" aria-pressed="false" aria-controls="walk-pad">步行漫游</button>
+          <button type="button" id="hide-interface" aria-keyshortcuts="H">净景</button>
+          <button type="button" id="save-image" aria-keyshortcuts="P">截图</button>
+          <div class="live-status" aria-label="实测帧率">
+            <span id="live-light" class="live-light" aria-hidden="true"></span>
+            <span id="live-fps">— FPS</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <dialog id="experience-dialog" class="paper-dialog" aria-labelledby="experience-title">
+      <div class="paper-heading">
+        <h2 id="experience-title">游览设置</h2>
+        <button class="paper-close" type="button" data-close aria-label="关闭设置">×</button>
+      </div>
+      <fieldset>
+        <legend>画质</legend>
+        <div class="quality-options">
+          <button type="button" data-quality="auto" aria-pressed="true">自动</button>
+          <button type="button" data-quality="eco" data-frame-rate="30" aria-pressed="false">省电</button>
+          <button type="button" data-quality="balanced" data-frame-rate="60" aria-pressed="false">平衡</button>
+          <button type="button" data-quality="high" aria-pressed="false">高画质</button>
+        </div>
+        <p id="active-quality" class="paper-note" aria-live="polite"></p>
+      </fieldset>
+      <fieldset>
+        <legend>山间声音</legend>
+        <button type="button" id="audio-toggle" aria-pressed="false">开启声音</button>
+        <label class="audio-level" for="ambient-volume">风声与流水 <input id="ambient-volume" type="range" min="0" max="1" step=".05" value=".65"></label>
+        <label class="audio-level" for="event-volume">鸟鸣、钟铃与脚步 <input id="event-volume" type="range" min="0" max="1" step=".05" value=".65"></label>
+      </fieldset>
+      <fieldset>
+        <legend>游览操作</legend>
+        <p class="paper-note">步行时按 WASD 或屏幕方向键移动，Shift 快走。点击画面后移动鼠标转向，Esc 释放鼠标，也可直接拖动。自由观赏时拖动环绕、右键平移、滚轮缩放。</p>
+        <p class="paper-note">靠近古树按 E 许愿。H 隐藏或恢复界面，P 保存当前画面。</p>
+        <div class="paper-actions">
+          <button id="fullscreen-toggle" type="button">全屏</button>
+          <label><input type="checkbox" id="performance-toggle"> 性能监测</label>
+        </div>
+      </fieldset>
+      <p id="settings-status" class="paper-error" role="status" hidden></p>
+    </dialog>
+    <dialog id="wish-dialog" class="paper-dialog wish-dialog" aria-labelledby="wish-title">
+      <div class="paper-heading">
+        <h2 id="wish-title">留一枚愿签</h2>
+        <button class="paper-close" type="button" data-close aria-label="关闭愿签">×</button>
+      </div>
+      <div id="wish-styles" class="wish-step" hidden>
+        <h3>选择一块木牌</h3>
+        <div id="wish-style-options" class="wish-style-options" role="group" aria-label="木牌样式"></div>
+      </div>
+      <form id="wish-form" class="wish-step" hidden>
+        <label for="wish-text">写下心愿</label>
+        <textarea id="wish-text" rows="4" maxlength="160" required></textarea>
+        <p class="paper-note"><output id="wish-count" for="wish-text">0 / 80</output> · 木牌刻前十二字，完整心愿可在「我的愿签」查看。</p>
+        <div class="paper-actions">
+          <button type="button" id="wish-back-style">重选木牌</button>
+          <button type="submit" class="seal-button">预览愿签</button>
+        </div>
+      </form>
+      <section id="wish-review" class="wish-step" hidden>
+        <p id="wish-review-style" class="paper-note"></p>
+        <p id="wish-review-text" class="wish-inscription"></p>
+        <div class="paper-actions">
+          <button id="wish-back-text" type="button">返回修改</button>
+          <button id="wish-confirm" class="seal-button" type="button">系上枝头</button>
+        </div>
+      </section>
+      <section id="wish-journal" class="wish-step" hidden>
+        <p class="paper-note" id="wish-storage-note">愿签保存在此浏览器中。</p>
+        <div id="wish-list"></div>
+      </section>
+      <p id="wish-error" class="paper-error" role="alert" hidden></p>
+    </dialog>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

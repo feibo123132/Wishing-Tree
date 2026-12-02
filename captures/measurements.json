@@ -1,0 +1,63 @@
+{
+  "browserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "viewport": [
+    1440,
+    900
+  ],
+  "firstScreenshotBytes": 1875167,
+  "orbitDisplacement": 5.800457181622744,
+  "identicalCanvasAfterOrbit": true,
+  "panelBehavior": true,
+  "backgroundPause": true,
+  "mobileLayout": {
+    "width": 390,
+    "height": 844,
+    "canvas": [
+      390,
+      718
+    ],
+    "panelFits": true,
+    "noHorizontalOverflow": true
+  },
+  "performanceModes": [
+    {
+      "target": 60,
+      "meanFps": 59.99803397445765,
+      "sampleSeconds": 4.816831900000001,
+      "lastWindow": {
+        "fps": 60,
+        "averageFrameMs": 16.666666666666668,
+        "frameP95Ms": 20.900000000001455,
+        "renderMs": 0.23777778281105888,
+        "drawCalls": 17,
+        "triangles": 421445,
+        "pixelRatio": 1,
+        "width": 1440,
+        "height": 769,
+        "frames": 45,
+        "elapsedMs": 750
+      }
+    },
+    {
+      "target": 30,
+      "meanFps": 29.917524863333004,
+      "sampleSeconds": 4.8132337000000005,
+      "lastWindow": {
+        "fps": 30.104712041884817,
+        "averageFrameMs": 33.21739130434783,
+        "frameP95Ms": 34.89999999999782,
+        "renderMs": 0.18695651966592539,
+        "drawCalls": 17,
+        "triangles": 421445,
+        "pixelRatio": 1,
+        "width": 1440,
+        "height": 769,
+        "frames": 23,
+        "elapsedMs": 764
+      }
+    }
+  ],
+  "runtimeErrors": []
+}

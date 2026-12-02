@@ -1,0 +1,557 @@
+{
+  "browserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "viewport": [
+    1440,
+    900
+  ],
+  "drawingBuffer": [
+    1440,
+    769
+  ],
+  "referenceStage3": {
+    "browserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "drawingBuffer": [
+      1440,
+      769
+    ],
+    "performanceModes": [
+      {
+        "target": 60,
+        "scenario": "entrance",
+        "meanFps": 59.911381323648904,
+        "sampleSeconds": 4.823791299999999,
+        "lastWindow": {
+          "fps": 59.685999740495596,
+          "averageFrameMs": 16.754347826086974,
+          "frameP95Ms": 21.099999999998545,
+          "renderMs": 0.8391304327094037,
+          "drawCalls": 60,
+          "triangles": 683088,
+          "pixelRatio": 1,
+          "width": 1440,
+          "height": 769,
+          "frames": 46,
+          "elapsedMs": 770.7000000000007
+        },
+        "cameraMovement": 0,
+        "windProgress": 4.819599999999989
+      },
+      {
+        "target": 30,
+        "scenario": "entrance",
+        "meanFps": 29.95220875491413,
+        "sampleSeconds": 4.807658800000001,
+        "lastWindow": {
+          "fps": 30.112594920136047,
+          "averageFrameMs": 33.208695652174036,
+          "frameP95Ms": 34.79999999999927,
+          "renderMs": 0.5652173913043478,
+          "drawCalls": 60,
+          "triangles": 683088,
+          "pixelRatio": 1,
+          "width": 1440,
+          "height": 769,
+          "frames": 23,
+          "elapsedMs": 763.8000000000029
+        },
+        "cameraMovement": 0,
+        "windProgress": 4.798600000000001
+      },
+      {
+        "target": 60,
+        "scenario": "walking",
+        "meanFps": 60.15787532009628,
+        "sampleSeconds": 3.324585500000001,
+        "lastWindow": {
+          "fps": 59.437326641130745,
+          "averageFrameMs": 16.824444444444413,
+          "frameP95Ms": 21,
+          "renderMs": 0.831111114554935,
+          "drawCalls": 45,
+          "triangles": 664756,
+          "pixelRatio": 1,
+          "width": 1440,
+          "height": 769,
+          "frames": 45,
+          "elapsedMs": 757.0999999999985
+        },
+        "cameraMovement": 6.762129999999999,
+        "windProgress": 3.333300000000012
+      }
+    ]
+  },
+  "views": [
+    {
+      "view": "forest",
+      "screenshot": "01-forest-path.png",
+      "position": [
+        9.299999999999999,
+        4.339227075160107,
+        47.1
+      ],
+      "direction": [
+        -0.330074457862211,
+        -0.09218616315956771,
+        -0.9394426877616777
+      ],
+      "tree": {
+        "level": "far",
+        "markCount": 34111,
+        "triangleCount": 123480
+      }
+    },
+    {
+      "view": "reveal",
+      "screenshot": "02-temple-reveal.png",
+      "position": [
+        4.7999999999999945,
+        2.5585341960537025,
+        30
+      ],
+      "direction": [
+        -0.16562540393591693,
+        0.0669541779009836,
+        -0.9839132907084182
+      ],
+      "tree": {
+        "level": "far",
+        "markCount": 34111,
+        "triangleCount": 123480
+      }
+    },
+    {
+      "view": "flowers",
+      "screenshot": "03-flower-bank.png",
+      "position": [
+        -18.25,
+        2.4706387358085315,
+        28
+      ],
+      "direction": [
+        -0.4291951226646548,
+        -0.13259143819625294,
+        -0.8934265818733631
+      ],
+      "tree": {
+        "level": "far",
+        "markCount": 34111,
+        "triangleCount": 123480
+      }
+    },
+    {
+      "view": "vista",
+      "screenshot": "04-across-water.png",
+      "position": [
+        -38.5,
+        2.5699911829086526,
+        22.35000000000001
+      ],
+      "direction": [
+        0.8180183913395356,
+        0.043566056324680094,
+        -0.5735398069590231
+      ],
+      "tree": {
+        "level": "far",
+        "markCount": 34111,
+        "triangleCount": 123480
+      }
+    },
+    {
+      "view": "threshold",
+      "screenshot": "05-sunlit-courtyard.png",
+      "position": [
+        3.420000000000001,
+        2.300000000000001,
+        14.599999999999996
+      ],
+      "direction": [
+        -0.238100109385754,
+        0.14993709659052512,
+        -0.9595974181793611
+      ],
+      "tree": {
+        "level": "far",
+        "markCount": 34111,
+        "triangleCount": 123480
+      }
+    },
+    {
+      "view": "mountains",
+      "screenshot": "06-distant-peaks.png",
+      "position": [
+        16.050000000000004,
+        6.150965189967218,
+        -13.54999999999999
+      ],
+      "direction": [
+        -0.7159293577557723,
+        0.15269624703010143,
+        -0.6812701452774296
+      ],
+      "tree": {
+        "level": "mid",
+        "markCount": 57370,
+        "triangleCount": 342108
+      }
+    },
+    {
+      "view": "willow",
+      "screenshot": "07-under-willow.png",
+      "position": [
+        -33.5,
+        2.654115185536691,
+        27.599999999999994
+      ],
+      "direction": [
+        0.7191745280147582,
+        0.03795788534132866,
+        -0.6937918976142373
+      ],
+      "tree": {
+        "level": "far",
+        "markCount": 34111,
+        "triangleCount": 123480
+      }
+    }
+  ],
+  "architecture": {
+    "colliders": 51,
+    "floorPatches": 8,
+    "shadowVolumes": 13,
+    "connections": [
+      {
+        "id": "west-forest",
+        "position": [
+          -14.9,
+          0,
+          5.45
+        ],
+        "direction": [
+          -1,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "south-approach",
+        "position": [
+          3.6,
+          0,
+          16.8
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "world": {
+    "terrain": {
+      "chunks": 24,
+      "pavingBatches": 16,
+      "trails": [
+        {
+          "name": "south-approach",
+          "metres": 36
+        },
+        {
+          "name": "south-bank",
+          "metres": 47
+        },
+        {
+          "name": "west-forest",
+          "metres": 41
+        },
+        {
+          "name": "east-bank",
+          "metres": 21
+        }
+      ]
+    },
+    "grove": {
+      "trees": 43,
+      "chunks": 7,
+      "nearChunks": 2,
+      "farChunks": 5,
+      "activeMarks": 26882,
+      "petals": 12
+    },
+    "water": {
+      "visible": true,
+      "reflectionPasses": 1,
+      "reflectionSize": [
+        320,
+        180
+      ],
+      "reflectionTriangles": 20752,
+      "surfaceTriangles": 3712
+    },
+    "mountains": 4,
+    "resolution": 1,
+    "connections": [
+      {
+        "id": "west-forest",
+        "position": [
+          -14.9,
+          0,
+          5.45
+        ],
+        "direction": [
+          -1,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "south-approach",
+        "position": [
+          3.6,
+          0,
+          16.8
+        ],
+        "direction": [
+          0,
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "probedRoutes": {
+    "routes": [
+      {
+        "name": "south-approach",
+        "completed": true,
+        "drift": 0,
+        "samples": 121,
+        "end": [
+          3.6000000000000005,
+          7.632783294297951e-17,
+          16.800000000000008
+        ]
+      },
+      {
+        "name": "south-bank",
+        "completed": true,
+        "drift": 0,
+        "samples": 157,
+        "end": [
+          -39,
+          0.762,
+          20.199999999999992
+        ]
+      },
+      {
+        "name": "west-forest",
+        "completed": true,
+        "drift": 0,
+        "samples": 138,
+        "end": [
+          -39.000000000000014,
+          0.7619999999999998,
+          20.2
+        ]
+      },
+      {
+        "name": "east-bank",
+        "completed": true,
+        "drift": 0,
+        "samples": 71,
+        "end": [
+          -16.100000000000005,
+          0.4720000000000002,
+          26.149999999999988
+        ]
+      },
+      {
+        "name": "south-gate",
+        "completed": true,
+        "drift": 0,
+        "samples": 4,
+        "end": [
+          3.6,
+          0,
+          12.000000000000005
+        ]
+      },
+      {
+        "name": "west-arch",
+        "completed": true,
+        "drift": 0,
+        "samples": 3,
+        "end": [
+          -13.300000000000004,
+          0,
+          5.45
+        ]
+      }
+    ],
+    "waterBlocked": true,
+    "lakeStop": 1.019999999999999,
+    "passed": true
+  },
+  "waterViewCropChangesWithTime": true,
+  "waterViewCropRestoresAtFixedTime": true,
+  "orbit": {
+    "movement": 3.1950866547005914,
+    "restoredPosition": 0,
+    "identicalFrozenCanvasAfterOrbit": true
+  },
+  "walking": {
+    "before": [
+      9.5,
+      3.8818410456775236,
+      47
+    ],
+    "after": [
+      8.889632024647712,
+      3.725008168980814,
+      45.36242738320118
+    ],
+    "keyboardDistance": 1.7546480250574337,
+    "dragLookChange": 0.1876895767851298,
+    "presetExitedWalk": true,
+    "gateCrossed": true,
+    "mobileWalking": true
+  },
+  "panelBehavior": true,
+  "keyboardView": "flowers",
+  "courtyardMenu": true,
+  "backgroundPause": true,
+  "mobileLayout": {
+    "width": 390,
+    "height": 844,
+    "canvas": [
+      390,
+      701
+    ],
+    "panelFits": true,
+    "noHorizontalOverflow": true,
+    "courtyardMenuFits": true,
+    "allViewsFit": true
+  },
+  "performanceModes": [
+    {
+      "target": 60,
+      "scenario": "forest",
+      "meanFps": 47.28970913346852,
+      "sampleSeconds": 4.250396200000003,
+      "lastWindow": {
+        "fps": 52.980132450331126,
+        "averageFrameMs": 18.875,
+        "frameP95Ms": 25.299999999999272,
+        "renderMs": 1.202500000037253,
+        "drawCalls": 133,
+        "triangles": 579208,
+        "pixelRatio": 0.67,
+        "width": 964,
+        "height": 515,
+        "frames": 40,
+        "elapsedMs": 755
+      },
+      "cameraMovement": 0,
+      "windProgress": 4.232300000000003,
+      "resolutionScale": 0.67,
+      "reflectionPasses": 0
+    },
+    {
+      "target": 30,
+      "scenario": "forest",
+      "meanFps": 30.15250806187847,
+      "sampleSeconds": 4.2119215999999975,
+      "lastWindow": {
+        "fps": 30.0535737619236,
+        "averageFrameMs": 33.27391304347807,
+        "frameP95Ms": 39.099999999998545,
+        "renderMs": 1.617391304153463,
+        "drawCalls": 133,
+        "triangles": 579208,
+        "pixelRatio": 1,
+        "width": 1440,
+        "height": 769,
+        "frames": 23,
+        "elapsedMs": 765.2999999999956
+      },
+      "cameraMovement": 0,
+      "windProgress": 4.236100000000004,
+      "resolutionScale": 1,
+      "reflectionPasses": 0
+    },
+    {
+      "target": 60,
+      "scenario": "forest-walking",
+      "meanFps": 45.63630808075886,
+      "sampleSeconds": 3.3745060999999987,
+      "lastWindow": {
+        "fps": 53.58776630505827,
+        "averageFrameMs": 18.66097560975606,
+        "frameP95Ms": 24.400000000001455,
+        "renderMs": 1.329268292592066,
+        "drawCalls": 133,
+        "triangles": 579208,
+        "pixelRatio": 0.78,
+        "width": 1123,
+        "height": 599,
+        "frames": 41,
+        "elapsedMs": 765.0999999999985
+      },
+      "cameraMovement": 6.85908537572953,
+      "windProgress": 3.40369999999999,
+      "resolutionScale": 0.78,
+      "reflectionPasses": 22
+    },
+    {
+      "target": 60,
+      "scenario": "water-vista",
+      "meanFps": 45.304156142252914,
+      "sampleSeconds": 4.260094800000006,
+      "lastWindow": {
+        "fps": 45.90163934426229,
+        "averageFrameMs": 21.785714285714285,
+        "frameP95Ms": 31.900000000001455,
+        "renderMs": 0.8914285714605025,
+        "drawCalls": 132,
+        "triangles": 601527,
+        "pixelRatio": 0.67,
+        "width": 964,
+        "height": 515,
+        "frames": 35,
+        "elapsedMs": 762.5
+      },
+      "cameraMovement": 0,
+      "windProgress": 4.269099999999945,
+      "resolutionScale": 0.67,
+      "reflectionPasses": 0
+    },
+    {
+      "target": 60,
+      "scenario": "courtyard-entrance",
+      "meanFps": 52.75796110598694,
+      "sampleSeconds": 4.2647592,
+      "lastWindow": {
+        "fps": 53.29070077271526,
+        "averageFrameMs": 18.764999999999965,
+        "frameP95Ms": 31.5,
+        "renderMs": 1.362499999953434,
+        "drawCalls": 86,
+        "triangles": 759975,
+        "pixelRatio": 0.67,
+        "width": 964,
+        "height": 515,
+        "frames": 40,
+        "elapsedMs": 750.5999999999985
+      },
+      "cameraMovement": 5.773159728050814e-15,
+      "windProgress": 4.209399999999992,
+      "resolutionScale": 0.67,
+      "reflectionPasses": 0
+    }
+  ],
+  "runtimeErrors": []
+}

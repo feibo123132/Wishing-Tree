@@ -1,0 +1,71 @@
+import {
+  BackSide, Color, Mesh, Scene, ShaderMaterial, SphereGeometry, SRGBColorSpace, WebGLRenderer,
+} from 'three';
+
+function addSky(scene, brushTexture) {
+  const sky = new Mesh(new SphereGeometry(225, 32, 16), new ShaderMaterial({
+    name: 'Courtyard sky',
+    side: BackSide,
+    depthWrite: false,
+    uniforms: {
+      low: { value: new Color('#c7c6bc') },
+      high: { value: new Color('#7795b5') },
+      wash: { value: new Color('#a7a9bc') },
+      grain: { value: brushTexture },
+    },
+    vertexShader: /* glsl */`
+      varying vec3 vPosition;
+      void main() {
+        vPosition = position;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: /* glsl */`
+      uniform vec3 low;
+      uniform vec3 high;
+      uniform vec3 wash;
+      uniform sampler2D grain;
+      varying vec3 vPosition;
+      void main() {
+        vec3 direction = normalize(vPosition);
+        float haze = smoothstep(-.10, .61, direction.y + direction.x * .16);
+        vec3 pigment = texture2D(grain, vec2(direction.x - direction.z * .28, direction.y) * 1.15).rgb;
+        vec3 color = mix(low, high, haze);
+        color = mix(color, wash, pigment.r * .2);
+        gl_FragColor = vec4(color * (.985 + pigment.b * .052), 1.0);
+        #include <colorspace_fragment>
+      }
+    `,
+  }));
+  sky.renderOrder = -10;
+  scene.add(sky);
+}
+
+export function createRenderer(canvas, brushTexture) {
+  const context = canvas.getContext('webgl2', {
+    alpha: false,
+    antialias: true,
+    depth: true,
+    powerPreference: 'default',
+  });
+  if (!context) throw new Error('需要启用 WebGL 2 才能打开庭院。');
+
+  const renderer = new WebGLRenderer({ canvas, context });
+  renderer.outputColorSpace = SRGBColorSpace;
+  renderer.setClearColor('#a8afbf');
+  const scene = new Scene();
+  addSky(scene, brushTexture);
+  const adapterInfo = context.getExtension('WEBGL_debug_renderer_info');
+  const adapter = adapterInfo
+    ? context.getParameter(adapterInfo.UNMASKED_RENDERER_WEBGL)
+    : context.getParameter(context.RENDERER);
+
+  function resize(width, height, profile, quality = 1) {
+    const pixelRatio = Math.min(window.devicePixelRatio, profile.dpr,
+      Math.sqrt(profile.pixels / (width * height))) * quality;
+    renderer.setDrawingBufferSize(width, height, pixelRatio);
+    return pixelRatio;
+  }
+
+  return { renderer, scene, adapter, resize };
+}
