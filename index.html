@@ -15,7 +15,7 @@
           <span class="title-seal" aria-hidden="true">愿</span>
           <div>
             <h1>祈愿之树</h1>
-            <p>东方印象派 · <span id="tree-version">古树②版</span></p>
+            <p>东方印象派 · <span id="tree-version">古树④版</span></p>
           </div>
         </div>
 
@@ -27,6 +27,7 @@
             <span>画面参数</span>
           </button>
         </div>
+        <a id="nursery-back" class="toolbar-link" href="./" hidden>回庭院</a>
       </header>
 
       <main id="scene-stage" class="scene-stage" aria-label="东方印象派三维山水">
@@ -59,8 +60,32 @@
         </aside>
       </main>
 
+      <aside id="nursery-panel" class="nursery-panel" aria-labelledby="nursery-heading" hidden>
+        <div class="nursery-heading">
+          <h2 id="nursery-heading">树形工坊</h2>
+          <button type="button" id="nursery-new">新建草稿</button>
+        </div>
+        <div class="nursery-load">
+          <label for="nursery-library">我的树形</label>
+          <select id="nursery-library"></select>
+        </div>
+        <div id="nursery-controls" class="nursery-controls"></div>
+        <div class="nursery-actions">
+          <button type="button" id="nursery-variation">换一组细枝</button>
+          <button type="button" id="nursery-reset">恢复默认参数</button>
+        </div>
+        <form id="nursery-save">
+          <label for="nursery-name">树名</label>
+          <div class="nursery-save-row">
+            <input id="nursery-name" type="text" maxlength="28" required>
+            <button type="submit">保存树形</button>
+          </div>
+        </form>
+        <p id="nursery-status" class="nursery-status" role="status"></p>
+      </aside>
+
       <footer class="studio-footer">
-        <nav class="views" aria-label="预设观察视角">
+        <nav class="views" id="courtyard-nav" aria-label="庭院视角">
           <button type="button" data-view="forest" aria-pressed="true" aria-keyshortcuts="1">林径</button>
           <button type="button" data-view="reveal" aria-pressed="false" aria-keyshortcuts="2">见寺</button>
           <button type="button" data-view="flowers" aria-pressed="false" aria-keyshortcuts="3">花岸</button>
@@ -76,11 +101,22 @@
               <button type="button" data-view="corridor" aria-pressed="false">东廊</button>
               <button type="button" data-view="stairs" aria-pressed="false">石阶</button>
               <button type="button" data-view="tea" aria-pressed="false">茶座</button>
-              <button type="button" data-view="treeFull" aria-pressed="false">古树②全景</button>
+              <button type="button" data-view="treeFull" aria-pressed="false">古树④全景</button>
+              <button type="button" data-view="treeBack" aria-pressed="false">古树背面</button>
               <button type="button" data-view="canopy" aria-pressed="false">仰望</button>
               <button type="button" data-view="ornaments" aria-pressed="false">祈愿牌</button>
+              <button type="button" data-view="monk" aria-pressed="false">小沙弥</button>
             </div>
           </details>
+        </nav>
+        <nav class="views shrine-views" id="shrine-nav" aria-label="春日神林视角" hidden>
+          <button type="button" data-view="forest" aria-pressed="true" aria-keyshortcuts="1">杉径</button>
+          <button type="button" data-view="threshold" aria-pressed="false" aria-keyshortcuts="2">鸟居</button>
+          <button type="button" data-view="entrance" aria-pressed="false" aria-keyshortcuts="3">社殿</button>
+          <button type="button" data-view="ornaments" aria-pressed="false" aria-keyshortcuts="4">神木</button>
+          <button type="button" data-view="corridor" aria-pressed="false" aria-keyshortcuts="5">灯廊</button>
+          <button type="button" data-view="deer" aria-pressed="false" aria-keyshortcuts="6">鹿野</button>
+          <button type="button" id="shrine-night" aria-pressed="false">夜灯</button>
         </nav>
         <p id="scene-hint" class="scene-hint">
           <span id="orbit-hint">
@@ -93,6 +129,10 @@
           </span>
         </p>
         <div class="observation-actions">
+          <button type="button" id="scene-open" aria-haspopup="dialog" aria-controls="scene-picker">场景</button>
+          <a id="nursery-open" class="toolbar-link" href="?scene=nursery">林场</a>
+          <button type="button" id="tree-picker-open" aria-haspopup="dialog" aria-controls="tree-picker">树形</button>
+          <button type="button" id="theme-open" aria-haspopup="dialog" aria-controls="theme-dialog">主题风格</button>
           <button type="button" id="walk-toggle" aria-pressed="false" aria-controls="walk-pad">步行漫游</button>
           <button type="button" id="hide-interface" aria-keyshortcuts="H">净景</button>
           <button type="button" id="save-image" aria-keyshortcuts="P">截图</button>
@@ -101,8 +141,52 @@
             <span id="live-fps">— FPS</span>
           </div>
         </div>
+        <button type="button" class="toolbar-link" id="nursery-fit" hidden>重置视角</button>
       </footer>
     </div>
+    <dialog id="scene-picker" class="paper-dialog" aria-labelledby="scene-picker-title">
+      <form method="dialog">
+        <div class="paper-heading">
+          <h2 id="scene-picker-title">场景</h2>
+          <button type="submit" class="paper-close" aria-label="关闭场景">×</button>
+        </div>
+        <div class="scene-options">
+          <a href="./" data-scene-option="courtyard" aria-current="true">
+            <strong>山寺庭院</strong>
+            <span>中式古寺与山水</span>
+          </a>
+          <a href="?scene=shrine" data-scene-option="shrine">
+            <strong>春日神林</strong>
+            <span>杉林参道与朱红灯廊</span>
+          </a>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="tree-picker" class="paper-dialog" aria-labelledby="tree-picker-title">
+      <div class="paper-heading">
+        <h2 id="tree-picker-title">树形</h2>
+        <button class="paper-close" type="button" data-close aria-label="关闭树形">×</button>
+      </div>
+      <div class="tree-options" id="tree-options"></div>
+    </dialog>
+    <dialog id="theme-dialog" class="paper-dialog theme-dialog" aria-labelledby="theme-title">
+      <div class="paper-heading">
+        <h2 id="theme-title">主题风格</h2>
+        <button class="paper-close" type="button" data-close aria-label="关闭主题风格">×</button>
+      </div>
+      <div class="theme-options" role="group" aria-label="选择主题">
+        <button type="button" data-theme="impressionist" aria-pressed="true">
+          <span class="theme-palette" aria-hidden="true"></span>
+          <strong>青绿印象派</strong>
+          <small>蓝紫树影与米金碎光</small>
+        </button>
+        <button type="button" data-theme="illustrated" aria-pressed="false">
+          <span class="theme-palette" aria-hidden="true"></span>
+          <strong>青溪绘本</strong>
+          <small>浅青荷塘与暖杏木构</small>
+        </button>
+      </div>
+    </dialog>
     <dialog id="experience-dialog" class="paper-dialog" aria-labelledby="experience-title">
       <div class="paper-heading">
         <h2 id="experience-title">游览设置</h2>

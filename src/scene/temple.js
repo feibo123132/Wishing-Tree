@@ -13,7 +13,7 @@ function cylinderGeometry(top, bottom, sides) {
   return cylinders.get(key);
 }
 
-function masonryZone(name, materials, { x = 0, z = 0, turn = 0 } = {}) {
+export function masonryZone(name, materials, { x = 0, z = 0, turn = 0 } = {}) {
   const group = new Group();
   group.name = name;
   group.position.set(x, 0, z);
@@ -100,7 +100,7 @@ function masonryZone(name, materials, { x = 0, z = 0, turn = 0 } = {}) {
 }
 
 // Hipped ends meet the main roof slopes at their true corner seams.
-function tiledRoof(zone, { width, depth, eave, rise, endInset, lift, pairs, courses }, random) {
+export function tiledRoof(zone, { width, depth, eave, rise, endInset, lift, pairs, courses }, random) {
   const { surface, bar } = zone;
   const halfX = width / 2;
   const halfZ = depth / 2;

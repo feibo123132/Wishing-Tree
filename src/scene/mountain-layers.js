@@ -1,10 +1,16 @@
 import { BufferGeometry, Color, DoubleSide, Float32BufferAttribute, Group, Mesh, ShaderMaterial } from 'three';
 
 const layers = [
-  { radius: 61, height: 17.5, phase: .91, shade: '#3b566b', crest: '#607880', air: '#8294a7' },
-  { radius: 84, height: 25.5, phase: 2.37, shade: '#60778e', crest: '#7b8da6', air: '#9da9b7' },
-  { radius: 116, height: 36.5, phase: 4.21, shade: '#7d89a4', crest: '#939cb4', air: '#aeb4bf' },
-  { radius: 155, height: 47.0, phase: 5.23, shade: '#969ab1', crest: '#a4a9bf', air: '#bec1c7' },
+  { radius: 61, height: 17.5, phase: .91, shade: '#354f67', crest: '#6c8980', air: '#8199a7' },
+  { radius: 84, height: 25.5, phase: 2.37, shade: '#485d81', crest: '#778da4', air: '#9ca8c1' },
+  { radius: 116, height: 36.5, phase: 4.21, shade: '#6879a4', crest: '#91a1bd', air: '#aab5ca' },
+  { radius: 155, height: 47.0, phase: 5.23, shade: '#8692b1', crest: '#a8b1c9', air: '#bec5d4' },
+];
+const illustratedLayers = [
+  ['#377d82', '#65ab88', '#a0c9a6'],
+  ['#51928f', '#83b398', '#b1d1b3'],
+  ['#75a8a6', '#9dc7af', '#bfdbc1'],
+  ['#9cbbb2', '#b4d1b9', '#d1e0c4'],
 ];
 
 function ridgeHeight(angle, phase, height) {
@@ -62,6 +68,7 @@ const mountainFragment = /* glsl */`
   uniform vec3 uShade;
   uniform vec3 uCrest;
   uniform vec3 uAir;
+  uniform bool uIllustrated;
   varying vec3 vPlace;
   varying vec3 vSlope;
 
@@ -71,11 +78,22 @@ const mountainFragment = /* glsl */`
     vec3 fine = texture2D(uBrush, block * 2.9 + vec2(.33,.71)).rgb;
     float facing = .5 + .5 * dot(normalize(vSlope), normalize(vec3(-.63,.48,.51)));
     float wash = smoothstep(.13,.78,pigment.r*.68 + facing*.42);
-    vec3 painted = mix(uShade, uCrest, wash) * (.93 + fine.g * .18);
+    vec3 painted = mix(uShade, uCrest, wash) * (.92 + fine.g * .17);
+    float dryRidge = smoothstep(.51,.84,pigment.r) * smoothstep(.57,.91,facing)
+      * smoothstep(2.0,uHeight*.81,vPlace.y) * (1.0 - smoothstep(63.0,108.0,uDistance));
+    painted = mix(painted, vec3(.63,.42,.26), dryRidge * .36);
     float band = 0.5 + 0.5 * sin(vPlace.x*.023 + vPlace.z*.017 + uTime*.13);
     float mist = 1.0 - smoothstep(-3.0, uHeight * (.66 + band*.10), vPlace.y);
     float depth = smoothstep(35.0,151.0,distance(cameraPosition,vPlace));
     vec3 color = mix(painted, uAir, min(.80, mist * (.36 + .08 * band) + depth * .24));
+    if (uIllustrated) {
+      float pigmentBand = smoothstep(.32,.59,pigment.r*.51+facing*.53);
+      vec3 paperColor = mix(uShade, uCrest, pigmentBand) * (.93 + fine.g*.12);
+      color = mix(paperColor, uAir, .12 + mist*.35 + depth*.12);
+      float crestInk = (1.0-smoothstep(.09,.27,abs(dot(normalize(vSlope),normalize(cameraPosition-vPlace)))))
+        * (1.0-depth) * .24;
+      color *= 1.0 - crestInk;
+    }
     gl_FragColor = vec4(color,1.0);
     #include <colorspace_fragment>
   }
@@ -85,13 +103,14 @@ export function createMountainLayers(brushTexture) {
   const group = new Group();
   group.name = '远山叠嶂与淡蓝雾带';
   const timeUniform = { value: 0 };
+  const illustrated = { value: false };
   for (let index = 0; index < layers.length; index++) {
     const layer = layers[index];
     const mesh = new Mesh(createRidgeGeometry(layer), new ShaderMaterial({
       name: 'Mountain pigment', side: DoubleSide,
       uniforms: {
         uBrush: { value: brushTexture }, uTime: timeUniform, uHeight: { value: layer.height },
-        uDistance: { value: layer.radius }, uShade: { value: new Color(layer.shade) },
+        uDistance: { value: layer.radius }, uShade: { value: new Color(layer.shade) }, uIllustrated: illustrated,
         uCrest: { value: new Color(layer.crest) }, uAir: { value: new Color(layer.air) },
       },
       vertexShader: mountainVertex, fragmentShader: mountainFragment,
@@ -99,5 +118,17 @@ export function createMountainLayers(brushTexture) {
     mesh.name = `山峦 · ${index + 1}`;
     group.add(mesh);
   }
-  return { group, update: (time) => { timeUniform.value = time; }, layerCount: layers.length };
+  return {
+    group, update: (time) => { timeUniform.value = time; }, layerCount: layers.length,
+    setIllustrated(enabled) {
+      illustrated.value = enabled;
+      group.children.forEach(({ material }, index) => {
+        const { shade, crest, air } = layers[index];
+        const colors = enabled ? illustratedLayers[index] : [shade, crest, air];
+        material.uniforms.uShade.value.set(colors[0]);
+        material.uniforms.uCrest.value.set(colors[1]);
+        material.uniforms.uAir.value.set(colors[2]);
+      });
+    },
+  };
 }

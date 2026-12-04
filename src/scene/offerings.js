@@ -44,7 +44,8 @@ function mountRegistry(points) {
     }
     mounts.set(point.id, Object.freeze({
       id: point.id, position, tangent, radius: point.radius, wind,
-      featured: Boolean(point.featured), reserved: Boolean(point.reserved),
+      featured: Boolean(point.featured), reserved: Boolean(point.reserved), support: Boolean(point.support),
+      decoration: kinds.has(point.decoration) ? point.decoration : null,
       ring: ring?.length >= 3 && ring.every(Boolean) ? Object.freeze(ring) : null,
     }));
   }
@@ -53,29 +54,31 @@ function mountRegistry(points) {
 
 function seededOfferings(mounts, seed, version) {
   const random = randomFrom(seed);
-  const available = [...mounts.values()].filter((point) => !point.reserved);
+  const available = [...mounts.values()].filter((point) => !point.reserved && !point.support);
   const featured = available.find((point) => point.featured);
-  const others = available.filter((point) => point !== featured);
+  const planned = available.filter((point) => point.decoration && point !== featured);
+  const others = available.filter((point) => point !== featured && !point.decoration);
+  const taller = version >= 2;
   const selected = featured ? [featured] : [];
   const ordered = others.map((point) => {
     const [x, y, z] = point.position;
-    const hangingBand = version === 2 ? 7.15 : 5.0;
+    const hangingBand = taller ? 7.15 : 5.0;
     return { point, weight: random() + Math.max(-0.25, Math.min(.25, z * .08)) - Math.max(0, y - hangingBand) * .05 - Math.abs(x - .25) * .012 };
   }).sort((a, b) => b.weight - a.weight);
   for (const { point } of ordered) {
-    if (selected.length >= (version === 2 ? 47 : 19)) break;
+    if (selected.length >= (taller ? 47 : 19)) break;
     if (selected.some(({ position }) => Math.hypot(...position.map((axis, i) => axis - point.position[i])) < .44)) continue;
     selected.push(point);
   }
-  const sequence = version === 2
+  const sequence = taller
     ? ['plaque','ribbon','paper','plaque','ribbon','plaque','paper','ribbon','paper','plaque','ribbon','bell','paper','knot']
     : ['plaque', 'ribbon', 'paper', 'ribbon', 'plaque', 'bell', 'ribbon', 'paper',
     'plaque', 'ribbon', 'knot', 'ribbon', 'plaque', 'paper', 'ribbon', 'bell', 'plaque', 'ribbon', 'paper'];
-  return selected.map((point, index) => {
-    const kind = sequence[index % sequence.length];
+  return [...selected, ...planned].map((point, index) => {
+    const kind = point.decoration ?? sequence[index % sequence.length];
     const ink = kind === 'plaque' || kind === 'paper';
     return Object.freeze({
-      mountId: point.id, kind, pairedSilk: point.featured,
+      mountId: point.id, kind, pairedSilk: point.featured, longSilk: version === 4,
       text: ink ? inscriptions[index % inscriptions.length] : '',
     });
   });
@@ -221,6 +224,8 @@ const fragmentShader = /* glsl */`
   uniform sampler2D uInk;
   uniform sampler2D uDapple;
   uniform float uUseDapple;
+  uniform bool uIllustrated;
+  uniform float uDusk;
   uniform vec3 uSun;
   varying vec3 vWorld;
   varying vec3 vNormal;
@@ -265,7 +270,15 @@ const fragmentShader = /* glsl */`
       vec3 cool = painted * vec3(.70,.70,.87) + .026 * vec3(.75,.60,1.0);
       painted = mix(cool, painted * vec3(1.27,1.19,1.06), .28 + .68 * light);
     }
-    gl_FragColor = vec4(painted * pigment, 1.0);
+    if (uIllustrated) {
+      painted = mix(vPigment, painted, .58) * (.94 + .10 * rough.g);
+      if (vPrint.x >= 0.0) {
+        vec4 ink = texture2D(uInk, vPrint);
+        painted = mix(painted, ink.rgb * .85, ink.a);
+      }
+      pigment = .96 + rough.r * .10;
+    }
+    gl_FragColor = vec4(painted * pigment * mix(vec3(1.0), vec3(.40,.47,.64), uDusk), 1.0);
     #include <colorspace_fragment>
   }
 `;
@@ -292,7 +305,7 @@ function batchGeometry(player = false) {
       const u = uv ? uv.getX(i) : .5;
       const v = uv ? uv.getY(i) : .5;
       texcoords.push(u, v);
-      winds.push(...wind);
+      winds.push(...(typeof wind === 'function' ? wind(u) : wind));
       pivots.push(pivot.x, pivot.y, pivot.z);
       colors.push(color.r, color.g, color.b);
       styles.push(mode, bend ? bend(y, u, v) : 0, phase, family);
@@ -426,11 +439,13 @@ function addAssembly(batch, point, spec, slot, random) {
     [cordWidth * .9, 0, .009], [.001, -.012, 0], [-cordWidth * 1.24, .011, .004]],
   cordWidth * .63, 10), binder);
 
-  const slack = point.featured ? .44 : .19 + random() * .29;
+  const freeSlack = point.featured ? .44 : .19 + random() * .29;
+  const slack = spec.longSilk ? Math.min(freeSlack, Math.max(.08, pivot.y - 3.18)) : freeSlack;
   const mode = kind === 'plaque' ? 1 : kind === 'paper' ? 2 : 4;
   const suspended = { ...same, mode };
-  const silkLength = point.featured ? 1.16 : .50 + random() * .99;
-  const silkWidth = point.featured ? .118 : .062 + random() * .074;
+  const baseSilkLength = point.featured ? 1.16 : .50 + random() * .99;
+  const silkLength = spec.longSilk ? Math.min(baseSilkLength * 1.65, pivot.y - 2.47) : baseSilkLength;
+  const silkWidth = (point.featured ? .118 : .062 + random() * .074) * (spec.longSilk ? 1.22 : 1);
   if (kind === 'ribbon' || spec.pairedSilk) {
     for (const side of [-1, 1]) {
       const length = silkLength * (side > 0 ? 1 : .54 + random() * .34);
@@ -547,17 +562,53 @@ function addAssembly(batch, point, spec, slot, random) {
     wind: new Vector3(...point.wind.slice(0, 3)), response: point.wind[3], featured: point.featured };
 }
 
+function addRibbonSpans(batch, spans, mounts, random) {
+  const origin = new Vector3();
+  return spans.map(({ from, to, sag, count }) => {
+    const first = mounts.get(from), last = mounts.get(to);
+    const start = addAssembly(batch, first, { kind: 'span' }, null, random).tie;
+    const end = addAssembly(batch, last, { kind: 'span' }, null, random).tie;
+    const points = Array.from({ length: 13 }, (_, index) => {
+      const along = index / 12;
+      const point = start.clone().lerp(end, along);
+      point.y -= Math.sin(Math.PI * along) * sag;
+      return point;
+    });
+    const curve = new CatmullRomCurve3(points);
+    const windAt = along => first.wind.map((value, axis) => value * (1 - along) + last.wind[axis] * along);
+    const cord = new TubeGeometry(curve, 42, .011, 5, false);
+    const phase = random() * Math.PI * 2;
+    batch.add(cord, { pivot: origin, wind: windAt, phase, color: new Color('#782c25') });
+    let minimumY = Infinity;
+    for (let i = 0; i < count; i++) {
+      const along = .07 + (i + random() * .6) / count * .86;
+      const pivot = curve.getPointAt(along);
+      const length = Math.min(.68 + random() ** .82 * 1.64, pivot.y - 2.46);
+      const width = .085 + random() * .088;
+      const twist = (random() - .5) * 2.25;
+      const color = new Color(palette.ribbon[Math.floor(random() * palette.ribbon.length)]);
+      const geometry = wovenStrip(length, width, i % 2 ? 1 : -1, phase + twist);
+      batch.add(geometry, { pivot, wind: windAt(along), phase: phase + twist * 2, color, yaw: twist,
+        mode: 3, family: 1, bend: (y) => Math.min(1, -y / length) });
+      minimumY = Math.min(minimumY, pivot.y - length);
+    }
+    return { from, to, count, minimumY, endpoints: [start.toArray(), end.toArray()] };
+  });
+}
+
 /**
  * getMountPoints() and getOfferings() provide serializable, stable snapshots.
  * hang({ mountId, kind, text }) accepts one offering per free tree mount and
  * returns its stored record. A reserved mount is available to this API.
  */
-export function createOfferings(points, seed, wind, brushTexture, dappleTexture, version = 1) {
+export function createOfferings(points, seed, wind, brushTexture, dappleTexture, version = 1, ribbonSpans = []) {
   const mounts = mountRegistry(points);
   const records = new Map(seededOfferings(mounts, seed, version).map((record) => [record.mountId, record]));
   const group = new Group();
   group.name = '古树祈愿挂饰';
-  const state = { time: 0, attachments: [], mesh: null, atlas: null };
+  const state = { time: 0, attachments: [], spans: [], mesh: null, atlas: null };
+  const illustrated = { value: false };
+  const dusk = { value: 0 };
 
   const makeMaterial = (player = false) => new ShaderMaterial({
     name: 'Pigment / prayer offerings',
@@ -567,6 +618,8 @@ export function createOfferings(points, seed, wind, brushTexture, dappleTexture,
       uTime: { value: 0 }, uBrush: { value: brushTexture }, uInk: { value: null },
       uDapple: { value: dappleTexture || brushTexture }, uUseDapple: { value: dappleTexture ? 1 : 0 },
       uSun: { value: SUN_DIRECTION }, uHang: { value: 1 },
+      uIllustrated: illustrated,
+      uDusk: dusk,
     },
     vertexShader,
     fragmentShader,
@@ -583,7 +636,7 @@ export function createOfferings(points, seed, wind, brushTexture, dappleTexture,
       if (!mounts.get(item.mountId)?.reserved || records.has(item.mountId) || next.has(item.mountId)) {
         throw new Error('该树枝挂点不可用。');
       }
-      next.set(item.mountId, { ...item, kind: 'plaque', text: Array.from(item.text).slice(0, 12).join(''),
+      next.set(item.mountId, { ...item, kind: 'plaque', longSilk: version === 4, text: Array.from(item.text).slice(0, 12).join(''),
         animate: item.id === activeId });
     }
     const batch = batchGeometry(true);
@@ -629,6 +682,7 @@ export function createOfferings(points, seed, wind, brushTexture, dappleTexture,
     const random = randomFrom(seed ^ 0xcd0d2a1);
     const attachments = nextRecords.map((record) =>
       addAssembly(batch, mounts.get(record.mountId), record, slots.get(`${record.kind}/${record.text}`), random));
+    state.spans = addRibbonSpans(batch, ribbonSpans, mounts, random);
     const geometry = batch.finish();
     if (state.mesh) {
       state.mesh.geometry.dispose();
@@ -645,7 +699,7 @@ export function createOfferings(points, seed, wind, brushTexture, dappleTexture,
   }
 
   function hang({ mountId, kind, text = '' }) {
-    if (!mounts.has(mountId)) throw new Error('该树枝挂载点不存在');
+    if (!mounts.has(mountId) || mounts.get(mountId).support) throw new Error('该树枝挂载点不存在');
     if (records.has(mountId) || players.has(mountId)) throw new Error('该树枝挂载点已有挂饰');
     if (!kinds.has(kind)) throw new Error('不支持此类祈愿挂饰');
     if (typeof text !== 'string' || Array.from(text.trim()).length > 12) throw new Error('祈愿题字最多十二字');
@@ -658,6 +712,8 @@ export function createOfferings(points, seed, wind, brushTexture, dappleTexture,
   rebuild();
   return {
     group,
+    setIllustrated(enabled) { illustrated.value = enabled; },
+    setDusk(progress) { dusk.value = progress; },
     hang,
     setPlayerOfferings,
     setHangProgress,
@@ -675,10 +731,13 @@ export function createOfferings(points, seed, wind, brushTexture, dappleTexture,
       const offset = hero && wind.sample(hero.wind, state.time, hero.response);
       return {
         mounted: records.size + players.size,
-        available: mounts.size - records.size - players.size,
+        available: [...mounts.values()].filter(point => !point.support).length - records.size - players.size,
         reserved: [...mounts.values()].filter((point) => point.reserved && !records.has(point.id) && !players.has(point.id)).length,
         contourFitted: state.attachments.filter(({ mountId }) => mounts.get(mountId).ring).length,
         kinds,
+        ribbonSpans: state.spans,
+        lowestHangingY: Math.min(...state.attachments.map(({ tie, lowerTip }) => tie.y + lowerTip),
+          ...state.spans.map(({ minimumY }) => minimumY)),
         triangles: (state.mesh.geometry.index.count + (playerMesh?.geometry.index.count ?? 0)) / 3,
         playerPlaques: [...players.values()].map(({ id, mountId, style }) => ({
           id, mountId, style, branch: mounts.get(mountId).position, contourFitted: Boolean(mounts.get(mountId).ring),

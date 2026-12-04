@@ -39,9 +39,10 @@ function addSky(scene, brushTexture) {
   }));
   sky.renderOrder = -10;
   scene.add(sky);
+  return sky.material.uniforms;
 }
 
-export function createRenderer(canvas, brushTexture) {
+export function createRenderer(canvas, brushTexture, { shrine = false } = {}) {
   const context = canvas.getContext('webgl2', {
     alpha: false,
     antialias: true,
@@ -54,7 +55,9 @@ export function createRenderer(canvas, brushTexture) {
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.setClearColor('#a8afbf');
   const scene = new Scene();
-  addSky(scene, brushTexture);
+  const sky = addSky(scene, brushTexture);
+  const night = ['#849096', '#344961', '#626e83'].map((hex) => new Color(hex));
+  const twilight = ['#e4ca9a', '#899baa', '#c2a6a0'].map((hex) => new Color(hex));
   const adapterInfo = context.getExtension('WEBGL_debug_renderer_info');
   const adapter = adapterInfo
     ? context.getParameter(adapterInfo.UNMASKED_RENDERER_WEBGL)
@@ -67,5 +70,18 @@ export function createRenderer(canvas, brushTexture) {
     return pixelRatio;
   }
 
-  return { renderer, scene, adapter, resize };
+  return {
+    renderer, scene, adapter, resize,
+    setDusk(progress) {
+      for (const [index, key] of ['low', 'high', 'wash'].entries()) {
+        sky[key].value.copy(twilight[index]).lerp(night[index], progress);
+      }
+    },
+    setIllustrated(enabled) {
+      if (shrine) return;
+      sky.low.value.set(enabled ? '#dceacb' : '#c7c6bc');
+      sky.high.value.set(enabled ? '#9dcfc5' : '#7795b5');
+      sky.wash.value.set(enabled ? '#d0e4c6' : '#a7a9bc');
+    },
+  };
 }

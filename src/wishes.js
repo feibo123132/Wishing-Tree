@@ -7,8 +7,9 @@ const find = (id) => document.getElementById(id);
 const clean = (value) => Array.from(value.replace(/[\u0000-\u001f\u007f-\u009f\s]+/gu, ' ').trim())
   .slice(0, textLimit).join('');
 
-export function createWishes({ offerings, treeVersion, cameraControls, chime, notice, reducedMotion, syncCamera }) {
-  const storageKey = `impressionist-courtyard:wishes:v1:tree-${treeVersion}`;
+export function createWishes({ offerings, treeVersion, cameraControls, chime, notice, reducedMotion, syncCamera, sceneId }) {
+  const storagePrefix = `impressionist-courtyard:wishes:v1:${sceneId ? `${sceneId}:` : ''}tree-`;
+  const storageKey = storagePrefix + treeVersion;
   const mounts = new Map(offerings.getMountPoints().filter((point) => point.reserved && point.ring)
     .map((point) => [point.id, point]));
   const limit = Math.min(8, mounts.size);
@@ -34,21 +35,38 @@ export function createWishes({ offerings, treeVersion, cameraControls, chime, no
   }
 
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
+    const current = localStorage.getItem(storageKey);
+    const firstVisit = treeVersion >= 3 && current === null;
+    const source = firstVisit ? localStorage.getItem(storagePrefix + (treeVersion - 1)) : current;
+    const saved = JSON.parse(source ?? '[]');
     if (!Array.isArray(saved)) throw new Error();
     const ids = new Set(), occupied = new Set();
     for (const item of saved) {
       if (items.length >= limit) break;
-      if (typeof item?.id !== 'string' || ids.has(item.id) || occupied.has(item.mountId) ||
-        !mounts.has(item.mountId) || !Object.hasOwn(plaqueStyles, item.style) ||
+      if (typeof item?.id !== 'string' || ids.has(item.id) || !Object.hasOwn(plaqueStyles, item.style) ||
         typeof item.text !== 'string' || !clean(item.text) || !Number.isFinite(Date.parse(item.createdAt))) continue;
-      items.push(makeRecord({ ...item, text: clean(item.text),
+      let mountId = item.mountId;
+      if ((!mounts.has(mountId) || occupied.has(mountId)) && firstVisit && treeVersion === 4) {
+        const prior = Array.isArray(item.position) && item.position.length === 3 && item.position.every(Number.isFinite)
+          ? item.position : [-2.6, 4.2, .67];
+        const distance = ({ position: [x, y, z] }) => Math.hypot(x - prior[0], (y - prior[1]) * 1.4, z - prior[2]);
+        mountId = [...mounts.values()].filter(({ id }) => !occupied.has(id)).sort((a, b) => distance(a) - distance(b))[0]?.id;
+      }
+      if (!mounts.has(mountId) || occupied.has(mountId)) continue;
+      items.push(makeRecord({ ...item, mountId, text: clean(item.text),
         yaw: Number.isFinite(item.yaw) ? Math.max(-Math.PI, Math.min(Math.PI, item.yaw)) : 0 }));
       ids.add(item.id);
-      occupied.add(item.mountId);
+      occupied.add(mountId);
     }
     if (saved.length !== items.length) loadMessage = '有部分旧愿签无法读入。';
     offerings.setPlayerOfferings(items);
+    if (firstVisit) {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(items));
+      } catch {
+        loadMessage = '暂时无法保存新版古树的愿签副本。';
+      }
+    }
   } catch {
     items = [];
     loadMessage = '暂时无法读取以前的愿签。';

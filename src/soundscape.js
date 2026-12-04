@@ -12,7 +12,7 @@ function loopNoise(context) {
   return buffer;
 }
 
-export function createSoundscape(camera, { ambient, events }) {
+export function createSoundscape(camera, { ambient, events }, { stoneAt, bell = templePosition, hasWater = true } = {}) {
   let context, ambientGain, eventGain, noise, wind, water;
   let enabled = false;
   let ambientVolume = ambient, eventVolume = events;
@@ -61,7 +61,7 @@ export function createSoundscape(camera, { ambient, events }) {
     ambientGain.connect(context.destination);
     eventGain.connect(context.destination);
     wind = wash('lowpass', 780, 22, gustPosition);
-    water = wash('bandpass', 1380, 3.6, waterPosition);
+    if (hasWater) water = wash('bandpass', 1380, 3.6, waterPosition);
     setVolumes(ambientVolume, eventVolume);
   }
 
@@ -132,8 +132,8 @@ export function createSoundscape(camera, { ambient, events }) {
     played.steps++;
     const paved = x > COURTYARD_GROUND.minX && x < COURTYARD_GROUND.maxX &&
       z > COURTYARD_GROUND.minZ && z < COURTYARD_GROUND.maxZ;
-    const stone = paved ? z < -5 || (x > -1.4 && x < 6) : trailDistance(x, z) < 1.02;
-    const leaves = !stone && (paved ? x < 1 : lakeMetric(x, z) > 1.45);
+    const stone = stoneAt ? stoneAt(x, z) : paved ? z < -5 || (x > -1.4 && x < 6) : trailDistance(x, z) < 1.02;
+    const leaves = !stone && (stoneAt || (paved ? x < 1 : lakeMetric(x, z) > 1.45));
     const src = context.createBufferSource();
     src.buffer = noise;
     const filter = context.createBiquadFilter();
@@ -178,12 +178,14 @@ export function createSoundscape(camera, { ambient, events }) {
     const gust = (Math.sin(now * .38) + Math.sin(now * .91 + 1.7)) * .5;
     wind.gain.setTargetAtTime(.12 + gust * .034, now, .7);
     wind.frequency.setTargetAtTime(780 + gust * 242, now, .8);
-    const bearing = Math.atan2((z - LAKE.z) / LAKE.rz, (x - LAKE.x) / LAKE.rx);
-    water.panner.positionX.setTargetAtTime(LAKE.x + LAKE.rx * .86 * Math.cos(bearing), now, .3);
-    water.panner.positionZ.setTargetAtTime(LAKE.z + LAKE.rz * .86 * Math.sin(bearing), now, .3);
-    water.gain.setTargetAtTime(.17 + Math.sin(now * .56) * .03, now, .6);
+    if (water) {
+      const bearing = Math.atan2((z - LAKE.z) / LAKE.rz, (x - LAKE.x) / LAKE.rx);
+      water.panner.positionX.setTargetAtTime(LAKE.x + LAKE.rx * .86 * Math.cos(bearing), now, .3);
+      water.panner.positionZ.setTargetAtTime(LAKE.z + LAKE.rz * .86 * Math.sin(bearing), now, .3);
+      water.gain.setTargetAtTime(.17 + Math.sin(now * .56) * .03, now, .6);
+    }
     if (now >= birdAt) { birds(x, z); birdAt = now + random(9, 22); }
-    if (now >= bellAt) { ring(templePosition, 'temple'); bellAt = now + random(38, 83); }
+    if (now >= bellAt) { ring(bell, 'temple'); bellAt = now + random(38, 83); }
     if (now >= tagAt && Math.hypot(x + 2.6, z - .67) < 15) {
       ring(gustPosition, 'tags');
       tagAt = now + random(17, 43);

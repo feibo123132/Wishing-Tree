@@ -1,4 +1,5 @@
 import { qualityProfiles } from './render-quality.js';
+import { themes } from './themes.js';
 
 const storageKey = 'impressionist-courtyard:preferences:v1';
 const get = (id) => document.getElementById(id);
@@ -9,12 +10,13 @@ export function readPreferences() {
   try { saved = JSON.parse(localStorage.getItem(storageKey)); } catch { /* Storage may be disabled. */ }
   return {
     quality: Object.hasOwn(qualityProfiles, saved?.quality) ? saved.quality : 'auto',
+    theme: Object.hasOwn(themes, saved?.theme) ? saved.theme : 'impressionist',
     ambient: level(saved?.ambient),
     events: level(saved?.events),
   };
 }
 
-export function mountExperience({ preferences, sound, chooseQuality, makeImage, cameraControls }) {
+export function mountExperience({ preferences, sound, chooseQuality, setTheme, makeImage, cameraControls }) {
   const studio = document.querySelector('.studio');
   const canvas = get('scene-canvas');
   const settings = get('experience-dialog');
@@ -25,6 +27,9 @@ export function mountExperience({ preferences, sound, chooseQuality, makeImage, 
   const fullButton = get('fullscreen-toggle');
   const settingsStatus = get('settings-status');
   const qualityButtons = [...settings.querySelectorAll('[data-quality]')];
+  const themeDialog = get('theme-dialog');
+  const themeOpener = get('theme-open');
+  const themeButtons = [...themeDialog.querySelectorAll('[data-theme]')];
   let clean = false;
   let audio = false;
   let noticeTimer = 0;
@@ -32,6 +37,30 @@ export function mountExperience({ preferences, sound, chooseQuality, makeImage, 
   function persist() {
     try { localStorage.setItem(storageKey, JSON.stringify(preferences)); } catch { /* In-memory settings still apply. */ }
   }
+
+  function chooseTheme(name) {
+    preferences.theme = name;
+    setTheme(name);
+    themeOpener.dataset.currentTheme = name;
+    for (const button of themeButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.theme === name));
+    }
+  }
+
+  themeOpener.onclick = () => {
+    cameraControls.releaseLook();
+    themeDialog.showModal();
+    themeButtons.find((button) => button.dataset.theme === preferences.theme)?.focus();
+  };
+  themeDialog.querySelector('[data-close]').onclick = () => themeDialog.close();
+  for (const button of themeButtons) {
+    button.onclick = () => {
+      chooseTheme(button.dataset.theme);
+      persist();
+      themeDialog.close();
+    };
+  }
+  chooseTheme(preferences.theme);
 
   function notice(message) {
     noticeNode.textContent = message;

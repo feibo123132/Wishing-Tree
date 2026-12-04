@@ -391,7 +391,7 @@ export function createCourtyard(materials, seed) {
   const random = randomFrom(seed ^ 0x2a17b95d)
   const slabs = makeGround(courtyard, materials, random)
   paintPlants(courtyard, materials, slabs, random)
-  const { props, colliders } = createGardenProps(materials, randomFrom(seed ^ 0x1d983a4))
+  const { props, colliders, teaSeat } = createGardenProps(materials, randomFrom(seed ^ 0x1d983a4))
   courtyard.add(props)
-  return { courtyard, colliders, floorPatches: [], connections }
+  return { courtyard, colliders, floorPatches: [], connections, teaSeat }
 }

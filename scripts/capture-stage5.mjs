@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 const chromePath = process.env.COURTYARD_CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const url = new URL(process.env.COURTYARD_URL || 'http://127.0.0.1:5186/');
 url.searchParams.set('capture', '1');
+if (!url.searchParams.has('tree')) url.searchParams.set('tree', '2');
 const port = Number(process.env.COURTYARD_CDP_PORT || 9339);
 const output = fileURLToPath(new URL('../captures/stage-5/', import.meta.url));
 const temporaryDirectory = await realpath(tmpdir());
@@ -367,7 +368,7 @@ try {
   const hung = await stats();
   const mount = hung.offerings.playerPlaques[0];
   assert(startedHanging && mount?.contourFitted && hung.sound.counts.wishes === 1, 'Plaque animation, mount or chime missing.');
-  const keyName = 'impressionist-courtyard:wishes:v1:tree-2';
+  const keyName = `impressionist-courtyard:wishes:v1:tree-${initial.treeVersion}`;
   const readWish = () => evaluate(`JSON.parse(localStorage.getItem(${JSON.stringify(keyName)}) ?? '[]')[0]`);
   const record = await readWish();
   assert(record.mountId === mount.mountId && record.position.length === 3 && record.direction.length === 3 &&

@@ -164,13 +164,13 @@ function buildReflectionProxy(seed, treeVersion) {
     [-20.5, 0, 6.50, 2.40, -.70, .22, 'pine'],
     [-32.1, -0.98, 7.85, 3.45, .19, .68, 'pine'],
     [-16.4, -1.68, 6.2, 2.0, -.60, .15, 'flower'],
-    [-2.6, .67, treeVersion === 2 ? 20 : 12.92, treeVersion === 2 ? 7.35 : 5.85, -.22, -.52, 'ancient'],
+    [-2.6, .67, treeVersion >= 2 ? 20 : 12.92, treeVersion === 4 ? 9.0 : treeVersion === 3 ? 8.35 : treeVersion === 2 ? 7.35 : 5.85, -.22, -.52, 'ancient'],
   ];
   const plantColors = {
-    willow: ['#668c78', '#80a183', '#9cb578', '#b4be83'],
-    pine: ['#365873', '#4c6d78', '#638776', '#87a183'],
-    flower: ['#75937f', '#a4b48e', '#d8c9c3', '#eee3c5'],
-    ancient: ['#53737a', '#74958a', '#9dad83', '#d0ca94'],
+    willow: ['#587e72', '#76a089', '#96b58a', '#b6cb90'],
+    pine: ['#355e68', '#477575', '#678a79', '#88a989'],
+    flower: ['#698c7a', '#91af86', '#bfc58f', '#f2e2bb'],
+    ancient: ['#446f70', '#649083', '#93af83', '#d9cf94'],
   };
   for (const [x, z, height, width, leanX, leanZ, kind] of banks) {
     const ground = terrainHeight(x, z);
@@ -244,6 +244,7 @@ const fragmentShader = /* glsl */`
   uniform sampler2D uBrush;
   uniform sampler2D uReflection;
   uniform float uHasReflection;
+  uniform bool uIllustrated;
   uniform float uTime;
   uniform vec2 uWind;
   uniform vec3 uDeep;
@@ -273,7 +274,22 @@ const fragmentShader = /* glsl */`
     float violetWash = smoothstep(.25, .80, broad.r * .89 + strokes.g * .33);
     float shallow = smoothstep(.69, 1.015, vBank);
     float edgeGrain = strokes.g * .63 + dust.b * .37;
-    vec3 wash = mix(uDeep, uJade, .35 + (.32 + .22 * crest) * broad.r);
+    if (uIllustrated) {
+      // A matte, turquoise wash with short broken ink-and-paper wave marks.
+      vec3 color = mix(vec3(.075,.375,.468), vec3(.285,.681,.730), .48 + .32 * broad.r);
+      color = mix(color, vec3(.31,.64,.49), shallow * (.32 + broad.r * .24));
+      float washStreak = smoothstep(.46,.83,strokes.r) * (.35 + .65 * max(band,0.0));
+      color = mix(color, vec3(.45,.79,.78), washStreak * .23);
+      float glintPhase = p.y * 23.0 + p.x * .32 + slowCurrent * 2.4 + broad.r * 1.25;
+      float glint = smoothstep(.73,.94,paintedWave(glintPhase))
+        * smoothstep(.29,.55,strokes.g * .65 + dust.b * .35) * smoothstep(.29,.61,broad.r);
+      color = mix(color, vec3(.82,.94,.84), glint * .57);
+      float seam = (smoothstep(.950,.981,vBank) - smoothstep(.991,1.017,vBank)) * (.26 + broad.r*.60);
+      color = mix(color, vec3(.18,.41,.33), seam * .64);
+      color *= .97 + .072 * dust.b;
+      gl_FragColor = vec4(color,1.0);
+    } else {
+    vec3 wash = mix(uDeep, uJade, .30 + (.44 + .23 * crest) * broad.r);
     wash = mix(wash, uViolet, violetWash * (.47 - shallow * .16));
     wash = mix(wash, uBank, shallow * (.45 + .18 * edgeGrain));
 
@@ -294,19 +310,20 @@ const fragmentShader = /* glsl */`
     valid *= step(.001, vReflection.w);
     vec3 eye = normalize(cameraPosition - vWorld);
     float glaze = .34 + .39 * pow(1.0 - max(eye.y,0.0),1.8);
-    vec3 color = mix(wash, reflection * vec3(.79,.94,.94), glaze * valid * uHasReflection * (1.0 - shallow * .55));
+    vec3 color = mix(wash, reflection * vec3(.82,.97,.96), glaze * valid * uHasReflection * (1.0 - shallow * .55));
 
     float dryStreak = smoothstep(.59,.94, edgeGrain + painterlyRipple * .15);
-    float glitter = smoothstep(.41,.64,broad.r) * smoothstep(.58,.96,crest) * dryStreak;
+    float glitter = smoothstep(.38,.66,broad.r) * smoothstep(.36,.84,crest) * dryStreak;
     float ochre = clamp(.12 + .51 * broad.r + .16 * dust.g,0.0,1.0);
     vec3 brokenLight = mix(mix(uViolet,uLight,.52),uGold,ochre);
-    color = mix(color, brokenLight, glitter * (.45 + .17 * shallow));
+    color = mix(color, brokenLight, glitter * (.58 + .17 * shallow));
     float fineStreak = smoothstep(.53,.86,dust.b) * smoothstep(.21,.78,painterlyRipple);
-    color = mix(color, uLight, fineStreak * .23);
+    color = mix(color, mix(uLight, uGold, smoothstep(.43,.79,broad.r)), fineStreak * .31);
     color *= .91 + .13 * strokes.g + .105 * dust.b + .027 * band;
     float rim = (smoothstep(.94,.986,vBank) - smoothstep(.998,1.035,vBank));
     color = mix(color, mix(uJade,uGold,.45), rim * smoothstep(.25,.83,broad.r + dust.g * .20) * .46);
     gl_FragColor = vec4(color,1.0);
+    }
     #include <colorspace_fragment>
   }
 `;
@@ -326,14 +343,15 @@ export function createPainterlyWater({ brushTexture, wind, renderer, seed, treeV
     uReflection: { value: target.texture },
     uReflectionMatrix: { value: reflectionMatrix },
     uHasReflection: { value: 0 },
+    uIllustrated: { value: false },
     uTime: { value: 0 },
     uWind: { value: new Vector2() },
-    uDeep: { value: new Color('#365f73') },
-    uJade: { value: new Color('#739991') },
-    uBank: { value: new Color('#8f9a78') },
-    uViolet: { value: new Color('#8d8cb1') },
-    uGold: { value: new Color('#cfb980') },
-    uLight: { value: new Color('#a9bfc5') },
+    uDeep: { value: new Color('#2e5b72') },
+    uJade: { value: new Color('#78a88d') },
+    uBank: { value: new Color('#8da479') },
+    uViolet: { value: new Color('#868bb7') },
+    uGold: { value: new Color('#e3c58d') },
+    uLight: { value: new Color('#abc9c8') },
   };
   const material = new ShaderMaterial({
     name: '水彩 · 稳定碎色与柔化倒影',
@@ -376,6 +394,7 @@ export function createPainterlyWater({ brushTexture, wind, renderer, seed, treeV
     uniforms.uTime.value = time;
     wind.sample(windAtLake, time, 1, windVector);
     uniforms.uWind.value.set(windVector.x, windVector.z);
+    if (uniforms.uIllustrated.value) return;
     camera.getWorldDirection(direction);
     const difference = lastEye.distanceToSquared(eye);
     const directionAgreement = lastDirection.dot(direction);
@@ -422,6 +441,11 @@ export function createPainterlyWater({ brushTexture, wind, renderer, seed, treeV
     group,
     update,
     invalidate,
+    setIllustrated(enabled) {
+      if (uniforms.uIllustrated.value === enabled) return;
+      uniforms.uIllustrated.value = enabled;
+      invalidate();
+    },
     setQuality({ reflection, reflectMs }) {
       refreshInterval = reflectMs;
       if (reflection === target.width) return;

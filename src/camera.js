@@ -13,8 +13,10 @@ const views = {
   sunwall: { position: [0.4, 2.12, 2.55], target: [8.5, 2.0, -6.9], fov: 47, walk: [0.4, 2.55] },
   corridor: { position: [11.52, 1.87, 3.25], target: [-2.55, 3.30, 0.60], fov: 49, walk: [11.52, 3.25] },
   stairs: { position: [1.55, 2.20, -7.18], target: [-0.70, 3.7, 6.0], fov: 56, walk: [1.55, -7.18] },
-  tea: { position: [9.15, 1.7, 6.5], target: [1.6, 2.35, 0.45], fov: 47, portraitTarget: [3.25, 2.15, 0.38], walk: [8.95, 5.85] },
+  tea: { position: [5.7, 2.06, 5.8], target: [8.5, .73, 3.45], fov: 47, walk: [6.2, 5.8] },
+  monk: { position: [-2.22, 1.62, 1.78], target: [-.37, .78, .05], fov: 42, walk: [-2.53, 2.26] },
   treeFull: { position: [6.8, 4.6, 12.0], target: [-1.85, 5.9, 0.95], fov: 64, walk: [3.3, 11.7] },
+  treeBack: { position: [-.85, 9.8, -16.8], target: [-2.8, 9.3, .5], fov: 61, walk: [.8, -7.3] },
   canopy: { position: [0.49, 1.17, 3.8], target: [-0.56, 8.45, -1.05], fov: 60, walk: [0.49, 3.8] },
   ornaments: { position: [1.79, 3.63, 4.62], target: [1.08, 3.82, 1.55], fov: 39.5, walk: [1.79, 4.62] },
 }
@@ -24,6 +26,17 @@ const secondTreeViews = {
   treeFull: { position: [-8.5, 5.6, 18.9], target: [-1.9, 8.9, .5], fov: 68, walk: [3.3, 11.7] },
   canopy: { ...views.canopy, target: [-1.1, 12, -.9], fov: 63 },
   ornaments: { position: [2.6, 5.35, 4.95], target: [1.25, 5.70, 1.8], fov: 44, walk: [1.79, 4.62] },
+}
+
+const thirdTreeFull = {
+  ...secondTreeViews.treeFull, target: [-1.9, 9.9, .5], fov: 73, portraitPosition: [-11.2, 9.8, 27],
+}
+const fourthTreeViews = {
+  treeFull: { ...secondTreeViews.treeFull, position: [-8.0, 6.7, 20.5], target: [-2.5, 10.8, .58], fov: 73,
+    portraitPosition: [-10.3, 9.9, 26.3] },
+  treeBack: { ...views.treeBack, position: [-.85, 10.6, -18.2], target: [-2.3, 10.3, .4], fov: 68 },
+  canopy: { ...views.canopy, position: [1.38, 1.48, 4.46], target: [-2.02, 8.32, .05], fov: 65 },
+  ornaments: { ...views.ornaments, position: [3.67, 2.12, 5.6], target: [.01, 3.75, 2.29], fov: 48 },
 }
 
 const floor = 0.45
@@ -43,8 +56,10 @@ const movementKeys = {
   KeyD: 'right', ArrowRight: 'right',
 }
 
-export function createCamera(canvas, navigation, treeVersion = 1) {
-  const presets = treeVersion === 2 ? { ...views, ...secondTreeViews } : views
+export function createCamera(canvas, navigation, treeVersion = 1, sceneViews = null) {
+  const presets = sceneViews?.presets ?? (treeVersion >= 2 ? { ...views, ...secondTreeViews } : views)
+  if (!sceneViews && treeVersion === 3) presets.treeFull = thirdTreeFull
+  if (!sceneViews && treeVersion === 4) Object.assign(presets, fourthTreeViews)
   const camera = new PerspectiveCamera(45, 1, 0.08, 260)
   const controls = new OrbitControls(camera, canvas)
   controls.enableDamping = true
@@ -55,10 +70,10 @@ export function createCamera(canvas, navigation, treeVersion = 1) {
   controls.minDistance = 1.45
   controls.maxDistance = 62
   controls.maxTargetRadius = 92
-  controls.cursor.set(-12, 5, 14)
+  controls.cursor.set(...(sceneViews?.orbitCenter ?? [-12, 5, 14]))
   controls.listenToKeyEvents(canvas)
 
-  let activeView = 'forest'
+  let activeView = sceneViews?.initialView ?? 'forest'
   let transition = null
   let atPreset = true
   let walking = false
@@ -76,6 +91,9 @@ export function createCamera(canvas, navigation, treeVersion = 1) {
   const heldDirections = new Set()
   const walkLook = new Vector3()
   const orbitOffset = new Vector3()
+  const viewAnchors = new Map()
+  const previousAnchor = new Vector3()
+  const anchorDelta = new Vector3()
 
   controls.addEventListener('start', () => {
     transition = null
@@ -95,6 +113,12 @@ export function createCamera(canvas, navigation, treeVersion = 1) {
     const target = new Vector3(...view.target)
     const portrait = MathUtils.clamp((0.92 - camera.aspect) / 0.44, 0, 1)
     if (view.portraitTarget) target.lerp(new Vector3(...view.portraitTarget), portrait)
+    if (view.portraitPosition) position.lerp(new Vector3(...view.portraitPosition), portrait)
+    const anchor = viewAnchors.get(id)
+    if (anchor) {
+      position.add(anchor)
+      target.add(anchor)
+    }
     return { position, target, fov: view.fov + portrait * 18 }
   }
 
@@ -128,6 +152,8 @@ export function createCamera(canvas, navigation, treeVersion = 1) {
     controls.enableDamping = true
     activeView = id
     atPreset = true
+    const anchor = viewAnchors.get(id)
+    if (anchor) previousAnchor.copy(anchor)
     const end = destination(id)
 
     if (instant || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -150,7 +176,13 @@ export function createCamera(canvas, navigation, treeVersion = 1) {
     camera.aspect = aspect
     if (walking) camera.fov = walkFov()
     camera.updateProjectionMatrix()
+    refreshPreset()
+  }
+
+  function refreshPreset() {
     if (walking) return
+    const anchor = viewAnchors.get(activeView)
+    if (anchor && (transition || atPreset)) previousAnchor.copy(anchor)
     if (transition) transition.end = destination(activeView)
     else if (atPreset) applyView(destination(activeView))
   }
@@ -197,12 +229,17 @@ export function createCamera(canvas, navigation, treeVersion = 1) {
       orbitPose = { position: camera.position.clone(), target: controls.target.clone(), fov: camera.fov }
       const view = presets[activeView]
       const ground = navigation.floorAt(camera.position.x, camera.position.z)
-      const [x, z] = atPreset || camera.position.y - ground > 4.5 ? view.walk : [camera.position.x, camera.position.z]
+      const anchor = viewAnchors.get(activeView)
+      const [x, z] = atPreset || camera.position.y - ground > 4.5
+        ? [view.walk[0] + (anchor?.x ?? 0), view.walk[1] + (anchor?.z ?? 0)]
+        : [camera.position.x, camera.position.z]
       const start = navigation.place?.(x, z) ?? { x, z, y: navigation.floorAt(x, z) }
       walkGround = start.y
       camera.position.set(start.x, walkGround + eyeHeight, start.z)
-      if (atPreset) walkLook.set(...view.target)
-      else walkLook.copy(orbitPose.target)
+      if (atPreset) {
+        walkLook.set(...view.target)
+        if (anchor) walkLook.add(anchor)
+      } else walkLook.copy(orbitPose.target)
       walkLook.sub(camera.position).normalize()
       yaw = Math.atan2(walkLook.x, -walkLook.z)
       pitch = MathUtils.clamp(Math.asin(walkLook.y), -1.1, 1.1)
@@ -223,6 +260,8 @@ export function createCamera(canvas, navigation, treeVersion = 1) {
         applyView({ position: camera.position, target, fov: orbitPose.fov })
       }
       orbitPose = null
+      const anchor = viewAnchors.get(activeView)
+      if (anchor) previousAnchor.copy(anchor)
     }
     return walking
   }
@@ -339,6 +378,18 @@ export function createCamera(canvas, navigation, treeVersion = 1) {
       updateWalk(deltaSeconds)
       return
     }
+    const anchor = viewAnchors.get(activeView)
+    if (anchor) {
+      anchorDelta.subVectors(anchor, previousAnchor)
+      previousAnchor.copy(anchor)
+      if (transition) {
+        transition.end.position.add(anchorDelta)
+        transition.end.target.add(anchorDelta)
+      } else {
+        camera.position.add(anchorDelta)
+        controls.target.add(anchorDelta)
+      }
+    }
     if (transition) {
       transition.elapsed += Math.max(0, deltaSeconds)
       const fraction = Math.min(transition.elapsed / 0.72, 1)
@@ -381,6 +432,7 @@ export function createCamera(canvas, navigation, treeVersion = 1) {
   }
 
   setView(activeView, { instant: true })
-  return { camera, setView, resize, update, setWalking, isWalking: () => walking, setWalkDirection,
+  return { camera, setView, resize, refreshPreset, update, setWalking, isWalking: () => walking, setWalkDirection,
+    setViewAnchor: (id, position) => viewAnchors.set(id, position),
     currentView: () => activeView, releaseLook, lookAtPoint, stepDistance: () => stepDistance }
 }

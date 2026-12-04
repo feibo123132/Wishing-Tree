@@ -115,10 +115,11 @@ function stoneLantern(batch, x, z, scale, angle) {
   form('stone', [[0, 1.216], [0.053, 1.226], [0.052, 1.257], [0.032, 1.302], [0, 1.332]])
 }
 
-function teaSetting(batch) {
-  const x = 7.95
-  const z = 3.62
-  const { box, lathe, part } = localPlace(batch, x, z, 0.23)
+export const teaCupProfile = [[0, 0], [0.031, 0], [0.047, 0.031], [0.054, 0.061],
+  [0.049, 0.061], [0.040, 0.038], [0.029, 0.015], [0, 0.016]]
+
+function teaSetting(batch, x, z, yaw, cup) {
+  const { box, lathe, part } = localPlace(batch, x, z, yaw)
   box('timber', 1.50, 0.076, 0.82, 0, 0.74, 0)
   for (const dx of [-0.61, 0.61]) {
     for (const dz of [-0.28, 0.28]) {
@@ -132,7 +133,7 @@ function teaSetting(batch) {
   box('timber', 1.21, 0.047, 0.082, 0, 0.21, 0)
 
   // A tea tray, two cups with visible openings, and a body, lid, spout and handle.
-  box('lacquer', 0.66, 0.021, 0.40, -0.16, 0.786, 0.04, -0.13)
+  box('lacquer', 0.66, 0.021, 0.40, -0.22, 0.786, 0.045)
   lathe('ceramic', [[0, 0], [0.081, 0], [0.123, 0.037], [0.139, 0.081], [0.130, 0.122],
     [0.103, 0.153], [0.077, 0.163], [0.062, 0.149]], -0.28, 0.800, -0.02)
   lathe('ceramic', [[0, 0], [0.092, 0], [0.088, 0.014], [0.053, 0.027], [0.028, 0.03], [0, 0.031]],
@@ -150,13 +151,12 @@ function teaSetting(batch) {
   ])
   part('ceramic', new THREE.TubeGeometry(handle, 10, 0.014, 7), -0.28, 0.800, -0.02)
 
-  for (const [dx, dz] of [[0.055, 0.092], [0.365, -0.119]]) {
-    lathe('stone', [[0, 0], [0.063, 0], [0.075, 0.014], [0.066, 0.022], [0, 0.013]],
-      dx, 0.795, dz, 12)
-    lathe('ceramic', [[0, 0], [0.031, 0], [0.047, 0.031], [0.054, 0.061], [0.049, 0.061],
-      [0.040, 0.038], [0.029, 0.015], [0, 0.016]], dx, 0.811, dz)
-    lathe('bronze', [[0, 0], [0.038, 0]], dx, 0.846, dz)
+  for (const [dx, dz] of [[cup.x, cup.z], [0.35, 0.145]]) {
+    lathe('stone', [[0, 0], [0.063, 0], [0.075, 0.012], [0.066, 0.022], [0, 0.022]],
+      dx, cup.y - 0.022, dz, 12)
   }
+  lathe('ceramic', teaCupProfile, 0.35, cup.y, 0.145)
+  lathe('bronze', [[0, 0], [0.038, 0]], 0.35, cup.y + 0.034, 0.145)
 }
 
 function bench(batch, x, z, yaw, length = 1.65, back = true) {
@@ -230,11 +230,14 @@ export function createGardenProps(materials, random) {
   east.name = 'Tea garden'
   props.add(east)
   const eastern = makeBatch(east, materials)
-  teaSetting(eastern)
-  bench(eastern, 8.69, 4.57, -Math.PI / 2)
+  const tableX = 8.31, seatX = 9.12, teaZ = 3.44, yaw = -Math.PI / 2
+  const cup = new THREE.Vector3(0.25, 0.800, -0.265)
+  teaSetting(eastern, tableX, teaZ, yaw, cup)
+  bench(eastern, seatX, teaZ, yaw, 1.50)
+  const teaSeat = { position: [seatX, 0, teaZ], yaw, cup: cup.add(new THREE.Vector3(0, 0, seatX - tableX)) }
   gardenPot(eastern, 8.41, 1.86, 1.02, 0.28)
   gardenPot(eastern, 7.83, 1.76, 0.67, -0.45)
-  colliders.push(footprint(7.95, 3.62, 0.82, 0.55), footprint(8.69, 4.57, 0.26, 0.83),
+  colliders.push(footprint(tableX, teaZ, 0.41, 0.75), footprint(seatX, teaZ, 0.2, 0.75),
     footprint(8.41, 1.86, 0.23, 0.23), footprint(7.83, 1.76, 0.15, 0.15))
   eastern.finish()
 
@@ -248,5 +251,5 @@ export function createGardenProps(materials, random) {
   colliders.push(footprint(6.71, 10.25, 0.25, 0.25), footprint(-4.32, 10.19, 0.29, 0.29),
     footprint(-5.33, 10.68, 0.62, 0.48))
   southern.finish()
-  return { props, colliders }
+  return { props, colliders, teaSeat }
 }

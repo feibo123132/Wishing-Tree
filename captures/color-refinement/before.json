@@ -1,0 +1,115 @@
+{
+  "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "pictures": [
+    {
+      "file": "before-02-sunwall.png",
+      "bytes": 1977682,
+      "sha256": "5f4a856863375d5052e2ddedeada6a5964d53a292b102d7a35b4fca78b144468"
+    },
+    {
+      "file": "before-03-canopy.png",
+      "bytes": 1881834,
+      "sha256": "4c9004f17e531b34730be9ec268bac55f67a40b072e3935503568f120aaf95d8"
+    },
+    {
+      "file": "before-04-lake.png",
+      "bytes": 1847284,
+      "sha256": "4cc3c69edfb73dbdbf27003e3f917e37e7e5bd9cdf1a5190538256c7b912aaed"
+    },
+    {
+      "file": "before-05-flowers.png",
+      "bytes": 1830948,
+      "sha256": "b45bfd00bd461799fb4514ac6bac378502b38788616ba0a54e65a279e48bb969"
+    },
+    {
+      "file": "before-07-tree-full.png",
+      "bytes": 1861444,
+      "sha256": "c23975b2b339e09930b65648b906fa168bb6c87ca2b08a8872e97265a8700a6a"
+    }
+  ],
+  "samples": [
+    {
+      "view": "forest",
+      "fps": 59.991163463760095,
+      "tree": {
+        "level": "far",
+        "markCount": 38581,
+        "triangleCount": 151820
+      },
+      "lastWindow": {
+        "fps": 59.99200106652429,
+        "averageFrameMs": 16.668888888888937,
+        "frameP95Ms": 21,
+        "frameJitterMs": 7,
+        "renderMs": 0.7133333331180943,
+        "drawCalls": 130,
+        "triangles": 646230,
+        "pixelRatio": 0.89,
+        "width": 1281,
+        "height": 801,
+        "geometries": 154,
+        "textures": 5,
+        "profile": "平衡",
+        "idle": false,
+        "frames": 45,
+        "elapsedMs": 750.1000000000022
+      }
+    },
+    {
+      "view": "canopy",
+      "fps": 59.731969244781105,
+      "tree": {
+        "level": "near",
+        "markCount": 87683,
+        "triangleCount": 513073
+      },
+      "lastWindow": {
+        "fps": 60.20942408376963,
+        "averageFrameMs": 16.608695652173914,
+        "frameP95Ms": 21,
+        "frameJitterMs": 7,
+        "renderMs": 0.5478260868593402,
+        "drawCalls": 47,
+        "triangles": 828519,
+        "pixelRatio": 0.9450000000000001,
+        "width": 1360,
+        "height": 850,
+        "geometries": 154,
+        "textures": 5,
+        "profile": "平衡",
+        "idle": false,
+        "frames": 46,
+        "elapsedMs": 764
+      }
+    },
+    {
+      "view": "vista",
+      "fps": 60.14927587180884,
+      "tree": {
+        "level": "far",
+        "markCount": 38581,
+        "triangleCount": 151820
+      },
+      "lastWindow": {
+        "fps": 60,
+        "averageFrameMs": 16.666666666666668,
+        "frameP95Ms": 21.099999999998545,
+        "frameJitterMs": 7.099999999998545,
+        "renderMs": 0.8755555555224419,
+        "drawCalls": 128,
+        "triangles": 679013,
+        "pixelRatio": 0.9450000000000001,
+        "width": 1360,
+        "height": 850,
+        "geometries": 156,
+        "textures": 5,
+        "profile": "平衡",
+        "idle": false,
+        "frames": 45,
+        "elapsedMs": 750
+      }
+    }
+  ],
+  "stableAfterOrbit": true,
+  "runtimeErrors": []
+}

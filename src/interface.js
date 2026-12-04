@@ -17,7 +17,7 @@ export function mountInterface({ setView, setAesthetic, resetAesthetics, default
   const liveLight = document.querySelector('#live-light')
   const liveFps = document.querySelector('#live-fps')
   const diagnostics = document.querySelector('#diagnostics')
-  const viewButtons = Array.from(document.querySelectorAll('[data-view]'))
+  const viewButtons = Array.from(document.querySelectorAll('[data-view]')).filter(button => !button.closest('nav[hidden]'))
   const courtyardViews = document.querySelector('#courtyard-views')
   const walkToggle = document.querySelector('#walk-toggle')
   const walkPad = document.querySelector('#walk-pad')

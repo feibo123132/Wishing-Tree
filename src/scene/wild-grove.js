@@ -2,7 +2,7 @@ import {
   BufferGeometry, CatmullRomCurve3, Float32BufferAttribute, Group, IcosahedronGeometry,
   InstancedBufferAttribute, InstancedMesh, Mesh, Object3D, Quaternion, Vector3,
 } from 'three';
-import { randomFrom } from '../palette.js';
+import { foliageWash, randomFrom } from '../palette.js';
 import { lakeMetric, terrainHeight, trailDistance, WATER_LEVEL } from './world-layout.js';
 
 const TAU = Math.PI * 2;
@@ -11,6 +11,7 @@ const pine = '苍松';
 const willow = '垂柳';
 const blossoms = '花树';
 const evergreen = '常绿';
+export const cedar = '杉木';
 const habitats = [
   {
     name: '松径 · 林口', center: [7, 43],
@@ -134,6 +135,7 @@ function addMark(marks, random, x, y, z, size, aspect, tone, anchor, weight, nar
 
 function dabCloud(marks, random, center, spread, n, species, anchor, weight, skew = 0) {
   const flowering = species === blossoms;
+  const needle = species === pine || species === cedar;
   const count = flowering ? Math.ceil(n * 1.25) : n;
   for (let i = 0; i < count; i++) {
     const a = random() * TAU;
@@ -145,23 +147,24 @@ function dabCloud(marks, random, center, spread, n, species, anchor, weight, ske
     const litSide = Math.max(0, Math.min(1, 0.47 - dx / spread[0] * .37 + y * .6 + dz / spread[2] * .16));
     const bloom = flowering && random() < .58 + .21 * Math.sin(a * 2.5 + skew) ** 2;
     const dew = random();
-    const tone = bloom ? [0.73 + dew * .27, .49 + litSide * .37, .79 + random() * .21]
-      : [species === pine ? .13 + dew * .48 : .12 + dew * .77,
-        (species === pine ? .28 : .38) + litSide * .39 + random() * .14,
+    const tone = bloom ? [0.56 + dew * .43, .48 + litSide * .39, .64 + random() * .36]
+      : [needle ? .13 + dew * .48 : .12 + dew * .77,
+        (needle ? .28 : .38) + litSide * .39 + random() * .14,
         dew > .91 ? .78 + random() * .18 : random() * .65];
-    const size = ((species === pine ? .16 : .15) + random() ** .85 * (species === evergreen ? .38 : .27))
-      * (flowering ? .64 + dew * .13 : species === evergreen ? .76 : .85);
+    const size = ((needle ? .16 : .15) + random() ** .85 * (species === evergreen ? .38 : .27))
+      * (flowering ? .62 + dew * .14 : species === evergreen ? .78 : .85);
     addMark(marks, random, center.x + dx, center.y + y * spread[1], center.z + dz, size,
-      species === pine ? .30 + random() * .45 : .68 + random() * .36, tone, anchor, weight, species === pine);
+      needle ? .30 + random() * .45 : .68 + random() * .36, tone, anchor, weight, needle);
   }
 }
 
 function ramifiedTree(wood, marks, random, x, base, z, height, species) {
   const isPine = species === pine;
   const isBlossom = species === blossoms;
-  const radius = height * (isBlossom ? .037 : .052);
-  const lean = (random() - .5) * height * (isPine ? .35 : .25);
-  const zLean = (random() - .50) * height * .27;
+  const isCedar = species === cedar;
+  const radius = height * (isCedar ? .034 : isBlossom ? .037 : .052);
+  const lean = (random() - .5) * height * (isCedar ? .085 : isPine ? .35 : .25);
+  const zLean = (random() - .50) * height * (isCedar ? .075 : .27);
   const anchor = [x + lean * .65, base + height * .73, z + zLean * .65];
   const local = (dx, dy, dz) => point(x, base, z, dx, dy, dz);
   const trunk = wood.curve([
@@ -181,34 +184,34 @@ function ramifiedTree(wood, marks, random, x, base, z, height, species) {
       dabCloud(marks, random, tip, [1.38, .97, .97], 94, evergreen, anchor, .55, turn);
     }
   }
-  const branches = isPine ? 7 : 5;
+  const branches = isCedar ? 9 : isPine ? 7 : 5;
   for (let i = 0; i < branches; i++) {
     const angle = i * 2.39996 + phase + random() * .33;
-    const t = .32 + (i + random() * .34) / branches * .49;
+    const t = (isCedar ? .49 : .32) + (i + random() * .34) / branches * (isCedar ? .44 : .49);
     const root = trunk.getPointAt(t);
-    const length = height * (isPine ? .39 : .28) * (1 - i * .057) * (.79 + random() * .37);
+    const length = height * (isCedar ? .205 : isPine ? .39 : .28) * (1 - i * (isCedar ? .082 : .057)) * (.79 + random() * .37);
     const dx = Math.cos(angle) * length;
     const dz = Math.sin(angle) * length;
     const elbow = root.clone().add(new Vector3(dx * .46, height * .045, dz * .40));
     const tip = root.clone().add(new Vector3(dx, height * (.075 + random() * .11), dz));
     wood.curve([root, elbow, tip], radius * (.45 - i * .04), .017, anchor, t * .31, .58, 6, 7);
-    for (let fork = 0; fork < (isPine ? 2 : 3); fork++) {
+    for (let fork = 0; fork < (isPine || isCedar ? 2 : 3); fork++) {
       const sign = fork % 2 ? 1 : -1;
       const shoulder = elbow.clone().lerp(tip, (fork + 1) * .23);
       const spur = shoulder.clone().add(new Vector3(dx * .31 + dz * sign * .25,
         height * (.065 + random() * .080), dz * .31 - dx * sign * .25));
       wood.curve([shoulder, shoulder.clone().lerp(spur, .54).add(new Vector3(0, .10, 0)), spur],
         radius * .16, .009, anchor, .34, .65, 4, 4);
-      const breadth = height * (isPine ? .15 : .126) * (.79 + random() * .43);
+      const breadth = height * (isCedar ? .111 : isPine ? .15 : .126) * (.79 + random() * .43);
       dabCloud(marks, random, spur, [breadth * 1.25, breadth * (isPine ? .56 : 1.46), breadth],
         isPine ? 30 : 38, species, anchor, .69, angle);
     }
-    const breadth = height * (isPine ? .14 : .13);
+    const breadth = height * (isCedar ? .115 : isPine ? .14 : .13);
     dabCloud(marks, random, tip, [breadth * 1.26, breadth * (isPine ? .57 : 1.5), breadth],
       isPine ? 39 : 44, species, anchor, .70, angle * .5);
   }
   const crown = trunk.getPointAt(.96).add(new Vector3(0, .3, 0));
-  const crownRadius = height * (isPine ? .183 : .15);
+  const crownRadius = height * (isCedar ? .093 : isPine ? .183 : .15);
   dabCloud(marks, random, crown, [crownRadius, crownRadius * (isPine ? .69 : 1.52), crownRadius * .84],
     isPine ? 72 : 118, species, anchor, .74, phase);
 }
@@ -255,7 +258,7 @@ function weepingTree(wood, marks, random, x, base, z, height) {
           const tone = [.41 + random() * .46, .51 + random() * .40, random() > .79 ? .83 + random() * .17 : .49];
           addMark(marks, random, leaf.x + side * spread * Math.cos(angle + leaflet),
             leaf.y + (random() - .5) * .36, leaf.z + spread * Math.sin(angle + leaflet),
-            .23 + random() * .24, .19 + random() * .21, tone, anchor, .62 + depth * .61, true);
+            .19 + random() * .24, .19 + random() * .22, tone, anchor, .62 + depth * .61, true);
         }
       }
     }
@@ -263,17 +266,23 @@ function weepingTree(wood, marks, random, x, base, z, height) {
 }
 
 function shape(stroke, simple = false) {
-  const outline = simple ? [[-.50,-.15],[-.14,-.40],[.49,.11],[.03,.39]]
-    : stroke ? [[-.49,-.03],[-.28,-.33],[.26,-.28],[.49,.04],[.23,.22],[-.34,.28]]
-      : [[-.48,-.07],[-.31,-.34],[.12,-.42],[.49,-.13],[.41,.25],[.08,.40],[-.32,.27]];
+  const outlines = simple ? [[[-.50,-.15],[-.14,-.40],[.49,.11],[.03,.39]]]
+    : stroke ? [[[-.49,-.03],[-.28,-.33],[.26,-.28],[.49,.04],[.23,.22],[-.34,.28]]]
+      : [
+        [[-.49,-.09],[-.31,-.34],[.06,-.41],[.33,-.19],[.25,.13],[-.01,.27],[-.35,.22]],
+        [[.03,.34],[.27,.17],[.51,.15],[.48,.35],[.24,.46]],
+      ];
   const vertices = [];
   const uvs = [];
   const faces = [];
-  for (let i = 0; i < outline.length; i++) {
-    const [x, y] = outline[i];
-    vertices.push(x, y, Math.sin(i * 2.1) * .035);
-    uvs.push(x + .5, y + .5);
-    if (i > 1) faces.push(0, i - 1, i);
+  for (const outline of outlines) {
+    const start = vertices.length / 3;
+    for (let i = 0; i < outline.length; i++) {
+      const [x, y] = outline[i];
+      vertices.push(x, y, Math.sin((start + i) * 2.1) * .035);
+      uvs.push(x + .5, y + .5);
+      if (i > 1) faces.push(start, start + i - 1, start + i);
+    }
   }
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new Float32BufferAttribute(vertices, 3));
@@ -302,7 +311,9 @@ function paintBatch(material, geometry, marks, scale) {
     pose.scale.set(mark.size * scale, mark.size * mark.aspect * scale, mark.size * scale);
     pose.updateMatrix();
     mesh.setMatrixAt(i, pose.matrix);
-    tones.set(mark.tone, i * 3);
+    const [pigment, exposure, fleck] = mark.tone;
+    const wash = foliageWash(mark.x, mark.y, mark.z);
+    tones.set([pigment * .83 + wash * .18, exposure + (wash - .41) * .25, fleck], i * 3);
     phases[i] = mark.phase;
     winds.set([...mark.anchor, mark.weight], i * 4);
   });
@@ -314,14 +325,14 @@ function paintBatch(material, geometry, marks, scale) {
   return mesh;
 }
 
-function bed(marks, random, x0, z0, rx, rz, count) {
+function bed(marks, random, x0, z0, rx, rz, count, heightAt, trailAt, lakeAt) {
   for (let i = 0; i < count; i++) {
     const angle = random() * TAU;
     const radius = Math.sqrt(random());
     const x = x0 + Math.cos(angle) * radius * rx;
     const z = z0 + Math.sin(angle) * radius * rz;
-    if (lakeMetric(x, z) < 1.01 || trailDistance(x, z) < 1.34) continue;
-    const ground = terrainHeight(x, z);
+    if (lakeAt(x, z) < 1.01 || trailAt(x, z) < 1.34) continue;
+    const ground = heightAt(x, z);
     const anchor = [x, ground, z];
     const height = .20 + random() * .36;
     const fern = random() < .62;
@@ -347,14 +358,14 @@ function bed(marks, random, x0, z0, rx, rz, count) {
   }
 }
 
-function stoneBatches(unit, rocks, random, materials, colliders, group) {
-  const areas = { stone: { positions: [], normals: [] }, moss: { positions: [], normals: [] } };
+function stoneBatches(unit, rocks, random, materials, colliders, group, heightAt, trailAt, lakeAt) {
+  const vertices = [], normals = [], moss = [];
   const source = unit.getAttribute('position');
   const a = new Vector3(), b = new Vector3(), cVec = new Vector3();
   const faceNormal = new Vector3(), softened = new Vector3();
   for (const [x, z, rx, ry, rz] of rocks) {
-    if (trailDistance(x, z) < Math.max(rx, rz) * .74 + .84) continue;
-    const base = terrainHeight(x, z);
+    if (trailAt(x, z) < Math.max(rx, rz) * .74 + .84) continue;
+    const base = heightAt(x, z);
     const center = base + ry * .42;
     const angle = random() * TAU;
     const grain = random() * 36;
@@ -372,31 +383,29 @@ function stoneBatches(unit, rocks, random, materials, colliders, group) {
     }
     for (let i = 0; i < positions.length; i += 3) {
       const face = positions.slice(i, i + 3);
-      const y = (face[0][1] + face[1][1] + face[2][1]) / 3;
-      const pigment = y > center + ry * (.30 + .29 * Math.sin(face[0][0] * 5.9 + face[1][2] * 4.2)) && random() > .20;
-      const surface = areas[pigment ? 'moss' : 'stone'];
-      surface.positions.push(...face.flat());
       a.fromArray(face[0]); b.fromArray(face[1]); cVec.fromArray(face[2]);
       faceNormal.crossVectors(b.sub(a), cVec.sub(a)).normalize();
       for (const [px, py, pz] of face) {
         softened.set((px - x) / (rx * rx), (py - center) / (ry * ry), (pz - z) / (rz * rz))
-          .normalize().lerp(faceNormal, .43).normalize();
-        surface.normals.push(softened.x, softened.y, softened.z);
+          .normalize().lerp(faceNormal, .27).normalize();
+        vertices.push(px, py, pz);
+        normals.push(softened.x, softened.y, softened.z);
+        const mottling = Math.sin(px * 2.7 + pz * 2.3 + grain) * .17;
+        moss.push(.34 + ((py - center) / ry) * .49 + mottling);
       }
     }
-    if (lakeMetric(x, z) > .99) colliders.push({
+    if (lakeAt(x, z) > .99) colliders.push({
       minX: x - rx * .73, maxX: x + rx * .73, minZ: z - rz * .73, maxZ: z + rz * .73,
     });
   }
-  for (const [type, { positions, normals }] of Object.entries(areas)) {
-    if (!positions.length) continue;
-    const geometry = new BufferGeometry();
-    geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
-    geometry.setAttribute('normal', new Float32BufferAttribute(normals, 3));
-    const mesh = new Mesh(geometry, type === 'moss' ? materials.landMoss : materials.landStone);
-    mesh.name = type === 'moss' ? '石上湿苔' : '墨青山石';
-    group.add(mesh);
-  }
+  if (!vertices.length) return;
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new Float32BufferAttribute(vertices, 3));
+  geometry.setAttribute('normal', new Float32BufferAttribute(normals, 3));
+  geometry.setAttribute('aStoneMoss', new Float32BufferAttribute(moss, 1));
+  const mesh = new Mesh(geometry, materials.landBoulder);
+  mesh.name = '墨青山石与石上湿苔';
+  group.add(mesh);
 }
 
 function petals(material, geometry, wind, points, random) {
@@ -439,7 +448,9 @@ function petals(material, geometry, wind, points, random) {
   return { mesh, update, setDensity(factor) { mesh.count = Math.ceil(rest.length * factor); prior = -1; } };
 }
 
-export function createWildGrove(materials, seed, wind) {
+export function createWildGrove(materials, seed, wind, {
+  zones = habitats, heightAt = terrainHeight, trailAt = trailDistance, lakeAt = lakeMetric, petalSources,
+} = {}) {
   const group = new Group();
   group.name = '外围山林与花木';
   const colliders = [];
@@ -452,7 +463,7 @@ export function createWildGrove(materials, seed, wind) {
   const blossomsAt = [];
   let trees = 0;
 
-  for (const [index, habitat] of habitats.entries()) {
+  for (const [index, habitat] of zones.entries()) {
     const random = randomFrom(seed ^ (0x711c62a + index * 143577));
     const chunk = new Group();
     chunk.name = habitat.name;
@@ -460,12 +471,12 @@ export function createWildGrove(materials, seed, wind) {
     const wood = makeWood();
     const marks = [];
     for (const [species, x, z, height] of habitat.trees) {
-      if (lakeMetric(x, z) < .995 || trailDistance(x, z) < 1.23) continue;
-      const ground = terrainHeight(x, z);
+      if (lakeAt(x, z) < .995 || trailAt(x, z) < 1.23) continue;
+      const ground = heightAt(x, z);
       const firstMark = marks.length;
       if (species === willow) weepingTree(wood, marks, random, x, ground, z, height);
       else ramifiedTree(wood, marks, random, x, ground, z, height, species);
-      const radius = Math.max(.23, height * .051);
+      const radius = Math.max(.23, height * (species === cedar ? .036 : .051));
       colliders.push({ minX: x - radius, maxX: x + radius, minZ: z - radius, maxZ: z + radius });
       for (let i = firstMark; i < marks.length; i += 22) {
         const mark = marks[i];
@@ -477,9 +488,9 @@ export function createWildGrove(materials, seed, wind) {
       trees++;
     }
     chunk.add(wood.mesh(materials.landscapeBark));
-    stoneBatches(rockUnit, habitat.rocks, random, materials, colliders, chunk);
+    stoneBatches(rockUnit, habitat.rocks, random, materials, colliders, chunk, heightAt, trailAt, lakeAt);
     const canopyCount = marks.length;
-    for (const [x, z, rx, rz] of habitat.drifts) bed(marks, random, x, z, rx, rz, 40);
+    for (const [x, z, rx, rz] of habitat.drifts) bed(marks, random, x, z, rx, rz, 40, heightAt, trailAt, lakeAt);
     const near = new Group();
     near.name = '完整近景笔触';
     const far = new Group();
@@ -497,7 +508,7 @@ export function createWildGrove(materials, seed, wind) {
   }
 
   if (!blossomsAt.length) blossomsAt.push([-20.8, terrainHeight(-20.8, 26) + 4.1, 26]);
-  const flutter = petals(materials.landscapeFoliage, broad, wind, blossomsAt, randomFrom(seed + 117));
+  const flutter = petals(materials.landscapeFoliage, broad, wind, petalSources ?? blossomsAt, randomFrom(seed + 117));
   group.add(flutter.mesh);
   let detailDistance = 26;
 
