@@ -2,26 +2,25 @@ import { Mesh, PlaneGeometry } from 'three';
 import { createBrushTexture } from './brushes.js';
 import { createCamera } from './camera.js';
 import { bakeDapple } from './dapple.js';
-import { readPreferences } from './experience.js';
+import { mountThemePicker, readPreferences } from './experience.js';
 import { createPainterMaterials } from './materials.js';
 import { SCENE_SEED } from './palette.js';
 import { qualityProfiles } from './render-quality.js';
 import { createRenderer } from './renderer.js';
+import { createOfferings } from './scene/offerings.js';
 import { createTree } from './scene/tree.js';
 import { normalizeTreeDesign, treeDesignFields } from './scene/tree-design.js';
+import { placeSceneTree, placedTreeShade, readTreeDraft as readDraft, readWorkshop, workshopStorageKey as storageKey,
+  workshopTreeKey, workshopTreeLimit as limit } from './tree-workshop.js';
+import { createWind } from './wind.js';
 
-const storageKey = 'impressionist-courtyard:tree-workshop:v1';
-const limit = 30;
+const referencePresets = [
+  { key: 'photo', reference: 1, label: '照片参考 · 许愿树第一版', name: '许愿树' },
+  { key: 'photo-2', reference: 2, label: '照片参考 · 许愿树第二版', name: '许愿树第二版' },
+  { key: 'photo-3', reference: 3, label: '照片参考 · 许愿树第三版', name: '许愿树第三版' },
+  { key: 'photo-4', reference: 4, label: '照片参考 · 许愿树第四版', name: '许愿树第四版' },
+];
 const get = id => document.getElementById(id);
-
-function readDraft(saved) {
-  return {
-    id: typeof saved?.id === 'string' ? saved.id : null,
-    name: typeof saved?.name === 'string' ? saved.name.slice(0, 28) : '',
-    seed: Number.isSafeInteger(saved?.seed) ? saved.seed >>> 0 : SCENE_SEED,
-    design: normalizeTreeDesign(saved?.design),
-  };
-}
 
 export function startNursery() {
   const panel = get('nursery-panel');
@@ -29,15 +28,16 @@ export function startNursery() {
   const sceneStatus = get('scene-status');
   const status = get('nursery-status');
   const library = get('nursery-library');
+  const useInCourtyard = get('nursery-use');
   const name = get('nursery-name');
-  let previous;
-  try { previous = JSON.parse(localStorage.getItem(storageKey)); } catch { /* Start with a fresh draft. */ }
-  let saved = Array.isArray(previous?.saved) ? previous.saved.slice(0, limit).map(readDraft)
-    .filter(item => item.id && item.name) : [];
-  let draft = readDraft(previous?.draft);
+  const workshop = readWorkshop();
+  let saved = workshop.saved;
+  const params = new URLSearchParams(location.search);
+  const requestedPreset = referencePresets.find(({ key }) => key === params.get('preset'));
+  let draft = readDraft(requestedPreset ?? workshop.draft ?? referencePresets.at(-1));
   if (!saved.some(({ id }) => id === draft.id)) draft.id = null;
   panel.hidden = false;
-  get('nursery-back').hidden = false;
+  get('nursery-header-actions').hidden = false;
   get('nursery-fit').hidden = false;
   document.title = '林场 · 祈愿之树';
   document.querySelector('h1').textContent = '林场';
@@ -49,19 +49,17 @@ export function startNursery() {
 
   let graphics;
   let painter;
+  let texture;
   try {
-    const texture = createBrushTexture(SCENE_SEED + 1);
+    texture = createBrushTexture(SCENE_SEED + 1);
     graphics = createRenderer(canvas, texture);
-    painter = createPainterMaterials(texture);
+    painter = createPainterMaterials(texture, { nursery: true });
   } catch (error) {
     sceneStatus.textContent = error.message || '无法启动三维预览。';
     return;
   }
   const preference = readPreferences();
   const quality = qualityProfiles[preference.quality === 'auto' ? 'balanced' : preference.quality];
-  const illustrated = preference.theme === 'illustrated';
-  graphics.setIllustrated(illustrated);
-  painter.setIllustrated(illustrated);
   const ground = new Mesh(new PlaneGeometry(220, 220), painter.materials.moss);
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -.035;
@@ -70,6 +68,15 @@ export function startNursery() {
   const framing = { position: [], target: [], fov: 47, portraitPosition: [] };
   function updateFraming() {
     const { height, width, bend } = draft.design;
+    if (draft.reference) {
+      const wide = draft.reference >= 2;
+      const distance = Math.max(height * 1.59, width * (wide ? 1.26 : 1.17));
+      const focus = -2.6 + bend * .46;
+      framing.target = [focus, height * .54, .67];
+      framing.position = [focus - distance * .11, height * .35, .67 + distance];
+      framing.portraitPosition = [focus - distance * .14, height * .42, .67 + Math.max(distance, width * (wide ? 1.95 : 1.55))];
+      return;
+    }
     const extent = Math.max(height, width);
     const focus = -2.6 + bend * .53;
     framing.target = [focus, height * .47, .67];
@@ -86,26 +93,33 @@ export function startNursery() {
 
   let tree;
   let shadow;
+  let offerings;
+  mountThemePicker({
+    preferences: preference, opener: get('nursery-theme-open'),
+    setTheme(theme) {
+      const illustrated = theme === 'illustrated';
+      graphics.setIllustrated(illustrated);
+      painter.setIllustrated(illustrated);
+      offerings?.setIllustrated(illustrated);
+    },
+  });
+  const wind = createWind();
+  const referenceMaterials = { treeBark: painter.materials.referenceBark, treeFoliage: painter.materials.referenceFoliage };
   let pending = 0;
   let revision = 0;
   function rebuild() {
-    const design = draft.design;
-    const next = createTree(painter.materials, draft.seed, { version: 4, design });
-    const width = design.width / 20.9;
-    const height = design.height / 21.8;
-    next.group.scale.set(width, height, width);
-    next.group.position.set(-2.6 * (1 - width), 0, .67 * (1 - width));
-    const leaves = next.shadowLeaves.map(leaf => ({
-      ...leaf,
-      x: -2.6 + (leaf.x + 2.6) * width,
-      y: leaf.y * height,
-      z: .67 + (leaf.z - .67) * width,
-      r: leaf.r * width,
-    }));
+    const { design, reference } = draft;
+    const next = createTree(reference ? referenceMaterials : painter.materials, draft.seed, { version: 4, design, reference });
+    placeSceneTree(next, draft);
+    const leaves = placedTreeShade(next);
     const dapple = bakeDapple(leaves, SCENE_SEED + 2, [], { size: 448 });
     painter.setDapple(dapple);
     if (tree) {
       graphics.scene.remove(tree.group);
+      if (offerings) {
+        tree.group.remove(offerings.group);
+        offerings.dispose();
+      }
       tree.group.traverse(object => {
         object.geometry?.dispose();
         if (object.isInstancedMesh) object.dispose();
@@ -114,6 +128,12 @@ export function startNursery() {
     }
     tree = next;
     shadow = dapple;
+    offerings = reference && next.mountPoints.length
+      ? createOfferings(next.mountPoints, draft.seed + 4, wind, texture, dapple, 4, [], { referenceSilk: true }) : null;
+    if (offerings) {
+      offerings.setIllustrated(preference.theme === 'illustrated');
+      tree.group.add(offerings.group);
+    }
     graphics.scene.add(tree.group);
     updateFraming();
     controls.refreshPreset();
@@ -129,11 +149,16 @@ export function startNursery() {
   function persist() {
     try {
       localStorage.setItem(storageKey, JSON.stringify({ draft, saved }));
-      return true;
     } catch {
       status.textContent = '浏览器无法保存，草稿暂时只在当前页面。';
       return false;
     }
+    const url = new URL(location.href);
+    if (referencePresets.some(({ key }) => key === url.searchParams.get('preset'))) {
+      url.searchParams.delete('preset');
+      history.replaceState(history.state, '', url);
+    }
+    return true;
   }
 
   const sliders = treeDesignFields.map(spec => {
@@ -152,7 +177,7 @@ export function startNursery() {
     output.htmlFor = input.id;
     output.setAttribute('aria-hidden', 'true');
     input.oninput = () => {
-      draft.design = normalizeTreeDesign({ ...draft.design, [spec.id]: input.valueAsNumber });
+      draft.design = normalizeTreeDesign({ ...draft.design, [spec.id]: input.valueAsNumber }, draft.reference);
       refreshValues();
       if (persist()) status.textContent = '草稿已保存';
       queueRebuild();
@@ -175,8 +200,16 @@ export function startNursery() {
 
   function refreshLibrary() {
     library.replaceChildren(new Option('未命名草稿', ''));
+    for (const { label, key } of referencePresets) library.add(new Option(label, key));
     for (const item of saved) library.add(new Option(item.name, item.id));
-    library.value = draft.id ?? '';
+    library.value = draft.id ?? referencePresets.find(({ reference }) => reference === draft.reference)?.key ?? '';
+    useInCourtyard.hidden = !draft.id;
+    if (draft.id) {
+      const destination = new URL(location.pathname, location.origin);
+      destination.searchParams.set('tree', workshopTreeKey(draft.id));
+      destination.searchParams.set('view', 'treeFull');
+      useInCourtyard.href = destination.href;
+    }
   }
 
   function load(item, message) {
@@ -190,6 +223,11 @@ export function startNursery() {
   }
 
   library.onchange = () => {
+    const preset = referencePresets.find(({ key }) => key === library.value);
+    if (preset) {
+      load(preset, `已打开「${preset.label}」`);
+      return;
+    }
     const item = saved.find(({ id }) => id === library.value);
     load(item, item ? '已打开树形' : '已新建草稿');
   };
@@ -253,15 +291,18 @@ export function startNursery() {
     const delta = lastTime === undefined ? 0 : Math.min((now - lastTime) / 1000, .08);
     lastTime = now;
     controls.update(delta);
-    painter.setGroveTime(reducedMotion.matches ? 0 : now / 1000);
+    const time = reducedMotion.matches ? 0 : now / 1000;
+    painter.setGroveTime(time);
+    offerings?.update(time);
     graphics.renderer.render(graphics.scene, controls.camera);
     frames++;
   });
-  if (new URLSearchParams(location.search).get('capture') === '1') {
+  if (params.get('capture') === '1') {
     window.nurseryDiagnostics = () => ({
       revision, frames, sceneObjects: graphics.scene.children.map(object => object.name || object.type),
-      draft: readDraft(draft), saved: saved.length, tree: tree.getLod(),
-      branches: tree.branches, resources: { ...graphics.renderer.info.memory },
+      draft: readDraft(draft), saved: saved.length, theme: preference.theme, tree: tree.getLod(),
+      branches: tree.branches, ribbons: offerings?.getDiagnostics().mounted ?? 0,
+      camera: controls.camera.position.toArray(), resources: { ...graphics.renderer.info.memory },
     });
   }
 }

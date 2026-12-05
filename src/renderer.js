@@ -18,6 +18,8 @@ function addSky(scene, brushTexture) {
       void main() {
         vPosition = position;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        // Keep the back of the sky visible when the camera pulls away from the tree.
+        gl_Position.z = gl_Position.w;
       }
     `,
     fragmentShader: /* glsl */`

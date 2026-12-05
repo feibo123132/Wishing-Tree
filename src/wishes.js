@@ -1,23 +1,32 @@
-import { plaqueStyles } from './scene/offerings.js';
+import { anonymousNickname, plaqueStyles } from './scene/offerings.js';
 
 const textLimit = 80;
+const nicknameLimit = 12;
 const hangSeconds = 1.65;
 const dateLabel = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium' });
 const find = (id) => document.getElementById(id);
-const clean = (value) => Array.from(value.replace(/[\u0000-\u001f\u007f-\u009f\s]+/gu, ' ').trim())
-  .slice(0, textLimit).join('');
+const clean = (value, limit = textLimit) => typeof value === 'string'
+  ? Array.from(value.replace(/[\u0000-\u001f\u007f-\u009f\s]+/gu, ' ').trim()).slice(0, limit).join('') : '';
 
-export function createWishes({ offerings, treeVersion, cameraControls, chime, notice, reducedMotion, syncCamera, sceneId }) {
+function wishDate(timestamp) {
+  const date = new Date(timestamp);
+  return [date.getFullYear(), date.getMonth() + 1, date.getDate()]
+    .map((value, index) => String(value).padStart(index === 0 ? 4 : 2, '0')).join('-');
+}
+
+export function createWishes({ offerings, treeVersion, treeKey = treeVersion, previousTreeKey, worldMount, cameraControls, chime, notice, reducedMotion, syncCamera, sceneId }) {
   const storagePrefix = `impressionist-courtyard:wishes:v1:${sceneId ? `${sceneId}:` : ''}tree-`;
-  const storageKey = storagePrefix + treeVersion;
+  const storageKey = storagePrefix + treeKey;
   const mounts = new Map(offerings.getMountPoints().filter((point) => point.reserved && point.ring)
     .map((point) => [point.id, point]));
+  const placeMount = worldMount ?? ((point) => point);
   const limit = Math.min(8, mounts.size);
   const dialog = find('wish-dialog');
   const title = find('wish-title');
   const near = find('wish-near');
   const form = find('wish-form');
   const input = find('wish-text');
+  const nicknameInput = find('wish-nickname');
   const count = find('wish-count');
   const list = find('wish-list');
   const error = find('wish-error');
@@ -29,15 +38,18 @@ export function createWishes({ offerings, treeVersion, cameraControls, chime, no
   let ceremony = null;
   let loadMessage = '';
 
-  function makeRecord({ id, text, createdAt, style, mountId, yaw }) {
-    const point = mounts.get(mountId);
-    return { id, text, createdAt, style, mountId, position: point.position, direction: point.tangent, yaw };
+  function makeRecord({ id, text, nickname, createdAt, createdOn, style, mountId, yaw }) {
+    const point = placeMount(mounts.get(mountId));
+    const date = typeof createdOn === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(createdOn) ? createdOn : wishDate(createdAt);
+    return { id, text, nickname: clean(nickname, nicknameLimit), createdAt, createdOn: date,
+      style, mountId, position: point.position, direction: point.tangent, yaw };
   }
 
   try {
     const current = localStorage.getItem(storageKey);
-    const firstVisit = treeVersion >= 3 && current === null;
-    const source = firstVisit ? localStorage.getItem(storagePrefix + (treeVersion - 1)) : current;
+    const firstVisit = treeKey === treeVersion && treeVersion >= 3 && current === null;
+    const previous = current === null && previousTreeKey ? localStorage.getItem(storagePrefix + previousTreeKey) : null;
+    const source = firstVisit ? localStorage.getItem(storagePrefix + (treeVersion - 1)) : current ?? previous;
     const saved = JSON.parse(source ?? '[]');
     if (!Array.isArray(saved)) throw new Error();
     const ids = new Set(), occupied = new Set();
@@ -50,7 +62,8 @@ export function createWishes({ offerings, treeVersion, cameraControls, chime, no
         const prior = Array.isArray(item.position) && item.position.length === 3 && item.position.every(Number.isFinite)
           ? item.position : [-2.6, 4.2, .67];
         const distance = ({ position: [x, y, z] }) => Math.hypot(x - prior[0], (y - prior[1]) * 1.4, z - prior[2]);
-        mountId = [...mounts.values()].filter(({ id }) => !occupied.has(id)).sort((a, b) => distance(a) - distance(b))[0]?.id;
+        mountId = [...mounts.values()].filter(({ id }) => !occupied.has(id)).map(placeMount)
+          .sort((a, b) => distance(a) - distance(b))[0]?.id;
       }
       if (!mounts.has(mountId) || occupied.has(mountId)) continue;
       items.push(makeRecord({ ...item, mountId, text: clean(item.text),
@@ -60,7 +73,7 @@ export function createWishes({ offerings, treeVersion, cameraControls, chime, no
     }
     if (saved.length !== items.length) loadMessage = '有部分旧愿签无法读入。';
     offerings.setPlayerOfferings(items);
-    if (firstVisit) {
+    if (firstVisit || previous !== null) {
       try {
         localStorage.setItem(storageKey, JSON.stringify(items));
       } catch {
@@ -111,8 +124,9 @@ export function createWishes({ offerings, treeVersion, cameraControls, chime, no
   }
 
   function openDraft(item = null) {
-    draft = item ? { ...item } : { id: null, style: 'cedar', text: '' };
+    draft = item ? { ...item } : { id: null, style: 'cedar', text: '', nickname: '' };
     input.value = draft.text;
+    nicknameInput.value = draft.nickname;
     updateText();
     showStep(0, item ? '修改愿签' : '留一枚愿签', styles.querySelector(`[data-style="${draft.style}"]`));
   }
@@ -144,14 +158,15 @@ export function createWishes({ offerings, treeVersion, cameraControls, chime, no
       row.className = 'journal-entry';
       const heading = document.createElement('p');
       heading.className = 'paper-note';
-      heading.textContent = `${plaqueStyles[item.style].label} · ${dateLabel.format(new Date(item.createdAt))}`;
+      heading.textContent = [plaqueStyles[item.style].label, item.nickname, dateLabel.format(new Date(item.createdAt))]
+        .filter(Boolean).join(' · ');
       const content = document.createElement('p');
       content.className = 'wish-inscription';
       content.textContent = item.text;
       const actions = document.createElement('div');
       actions.className = 'paper-actions';
       for (const [label, handler] of [
-        ['看枝头', () => { dialog.close(); cameraControls.lookAtPoint(item.position); syncCamera(); }],
+        ['看枝头', () => { dialog.close(); cameraControls.lookAtPoint(placeMount(mounts.get(item.mountId)).position); syncCamera(); }],
         ['编辑', () => openDraft(item)],
         ['取下', () => {
           heading.textContent = '取下后，这枚愿签会从本地删除。';
@@ -206,9 +221,17 @@ export function createWishes({ offerings, treeVersion, cameraControls, chime, no
       setError(length > textLimit ? '心愿最多八十字。' : '请先写下你的心愿。');
       return;
     }
+    if (Array.from(nicknameInput.value.trim()).length > nicknameLimit) {
+      setError(`昵称最多 ${nicknameLimit} 字。`);
+      nicknameInput.focus();
+      return;
+    }
     draft.text = text;
+    draft.nickname = clean(nicknameInput.value, nicknameLimit);
     find('wish-review-style').textContent = plaqueStyles[draft.style].label;
     find('wish-review-text').textContent = text;
+    const createdOn = draft.createdOn ?? wishDate(Date.now());
+    find('wish-review-back').textContent = `背面 · ${draft.nickname || anonymousNickname} · ${createdOn}`;
     find('wish-confirm').textContent = draft.id ? '保存修改' : '系上枝头';
     showStep(2, '确认愿签', find('wish-confirm'));
   });
@@ -225,7 +248,8 @@ export function createWishes({ offerings, treeVersion, cameraControls, chime, no
     const taken = new Set(items.map((item) => item.mountId));
     const { x, z } = cameraControls.camera.position;
     const rank = ({ position: [mx, my, mz] }) => Math.hypot(mx - x, mz - z) + my * 1.55;
-    const mount = [...mounts.values()].filter((point) => !taken.has(point.id)).sort((a, b) => rank(a) - rank(b))[0];
+    const mount = [...mounts.values()].filter((point) => !taken.has(point.id)).map(placeMount)
+      .sort((a, b) => rank(a) - rank(b))[0];
     if (!mount) { setError('枝头的个人愿签已挂满。'); return; }
     const item = makeRecord({ ...draft, id: crypto.randomUUID?.() ?? `wish-${Date.now()}-${Math.random().toString(36).slice(2)}`,
       createdAt: new Date().toISOString(), mountId: mount.id,
@@ -261,7 +285,7 @@ export function createWishes({ offerings, treeVersion, cameraControls, chime, no
       const progress = Math.min(ceremony.elapsed / hangSeconds, 1);
       offerings.setHangProgress(progress);
       if (progress === 1) {
-        chime(ceremony.item.position);
+        chime(placeMount(mounts.get(ceremony.item.mountId)).position);
         ceremony = null;
         notice('愿签已系上枝头。');
       }

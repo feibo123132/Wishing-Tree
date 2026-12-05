@@ -172,8 +172,11 @@ function buildReflectionProxy(seed, treeVersion) {
     flower: ['#698c7a', '#91af86', '#bfc58f', '#f2e2bb'],
     ancient: ['#446f70', '#649083', '#93af83', '#d9cf94'],
   };
+  const reflectedTree = new Group();
+  reflectedTree.name = '许愿树倒影';
   for (const [x, z, height, width, leanX, leanZ, kind] of banks) {
     const ground = terrainHeight(x, z);
+    const plantStart = positions.length;
     const base = [x, ground, z];
     const neck = [x + leanX * .45, ground + height * .58, z + leanZ * .48];
     const crown = [x + leanX, ground + height * .83, z + leanZ];
@@ -204,6 +207,18 @@ function buildReflectionProxy(seed, treeVersion) {
         }
       }
     }
+    if (kind === 'ancient') {
+      const treePositions = positions.splice(plantStart);
+      const treePigments = pigments.splice(plantStart);
+      const treeGeometry = new BufferGeometry();
+      treeGeometry.setAttribute('position', new Float32BufferAttribute(treePositions, 3));
+      treeGeometry.setAttribute('color', new Float32BufferAttribute(treePigments, 3));
+      const tree = new Mesh(treeGeometry, new MeshBasicMaterial({ vertexColors: true, side: DoubleSide }));
+      tree.position.set(-x, -ground, -z);
+      reflectedTree.position.set(x, ground, z);
+      reflectedTree.add(tree);
+      proxy.add(reflectedTree);
+    }
   }
   const rocks = ['#34465f', '#586881', '#7a8791', '#9a9e8d'];
   for (let i = 0; i < 31; i++) {
@@ -221,7 +236,8 @@ function buildReflectionProxy(seed, treeVersion) {
   const mesh = new Mesh(geometry, new MeshBasicMaterial({ vertexColors: true, side: DoubleSide }));
   mesh.name = '简化倒影 · 瓦殿／粉墙／花柳／岸石';
   proxy.add(mesh);
-  return { proxy, triangleCount: positions.length / 9 };
+  const treeVertices = reflectedTree.children[0].geometry.attributes.position.count;
+  return { proxy, reflectedTree, triangleCount: positions.length / 9 + treeVertices / 3 };
 }
 
 const vertexShader = /* glsl */`
@@ -361,7 +377,7 @@ export function createPainterlyWater({ brushTexture, wind, renderer, seed, treeV
   mesh.name = '世界坐标水面笔触';
   group.add(mesh);
 
-  const { proxy, triangleCount } = buildReflectionProxy(seed, treeVersion);
+  const { proxy, reflectedTree, triangleCount } = buildReflectionProxy(seed, treeVersion);
   const mirror = new PerspectiveCamera();
   const frustum = new Frustum();
   const projection = new Matrix4();
@@ -441,6 +457,10 @@ export function createPainterlyWater({ brushTexture, wind, renderer, seed, treeV
     group,
     update,
     invalidate,
+    setTreeScale(scale) {
+      reflectedTree.scale.copy(scale);
+      invalidate();
+    },
     setIllustrated(enabled) {
       if (uniforms.uIllustrated.value === enabled) return;
       uniforms.uIllustrated.value = enabled;

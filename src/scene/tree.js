@@ -428,11 +428,13 @@ function makeRoots(wood, random, slender) {
   }
 }
 
-function growFourthShoots(wood, random, curve, windAt, limb, puff) {
+function growFourthShoots(wood, random, curve, windAt, limb, puff, reference, hangSilk) {
   const upper = limb.layer === 'upper';
   const low = limb.layer === 'low';
   const trunk = limb.id === 'heart';
-  const first = trunk ? .72 : low ? .50 : .24;
+  const branching = reference >= 2;
+  const crownAllowance = limb.raisedCrown ? 3.76 : 0;
+  const first = trunk ? .72 : low ? (branching ? .21 : reference ? .36 : .50) : .24;
   for (let index = 0; index < limb.fan; index++) {
     const fraction = (index + .36 + random() * .53) / limb.fan;
     const along = THREE.MathUtils.lerp(first, .995, fraction);
@@ -440,38 +442,59 @@ function growFourthShoots(wood, random, curve, windAt, limb, puff) {
     const tangent = curve.getTangentAt(along);
     const heading = trunk ? index * 2.39996 : Math.atan2(tangent.z, tangent.x)
       + (index % 2 === 0 ? -1 : 1) * (.43 + random() * .91);
-    const length = (low ? .70 : 1.07) + random() * (upper ? 1.96 : 1.26);
+    const length = ((low ? .70 : 1.07) + random() * (upper ? 1.96 : 1.26)) * (reference && low ? 1.35 : 1);
+    const lift = random();
     const end = root.clone().add(new THREE.Vector3(Math.cos(heading) * length,
-      .14 + random() * (upper ? 1.21 : .83), Math.sin(heading) * length));
-    end.y = Math.min(end.y, 20.83);
+      reference ? -.24 + lift * (low ? 2.02 : 2.7) : .14 + lift * (upper ? 1.21 : .83), Math.sin(heading) * length));
+    end.y = Math.min(end.y, 20.83 + crownAllowance);
     const elbow = root.clone().lerp(end, .48).addScaledVector(tangent, .21);
     elbow.y -= .09;
     const shoot = new THREE.CatmullRomCurve3([root, elbow, end]);
     const shootWind = bendWind(windAt(along), end, upper ? .72 : .61);
-    const radius = Math.min(radiusAt(curve, limb.radii, along) * .68, .049 + random() * .034);
-    wood.add(shoot, [radius, radius * .57, .005], 7, 10, random() * 7, .55, shootWind);
+    const radius = Math.min(radiusAt(curve, limb.radii, along) * .68, .049 + random() * .034) * (branching ? 1.38 : 1);
+    const shootRadii = [radius, radius * .57, .005];
+    const surface = wood.add(shoot, shootRadii, 7, 10, random() * 7, .55, shootWind);
+    if (hangSilk && index % (branching ? 5 : 3) === 1 && root.y > 1.65) {
+      for (const at of [.24, .45, .67]) hangSilk(shoot, shootRadii, shootWind, surface, at);
+    }
 
-    const spread = (upper ? 1.66 : low ? .89 : 1.24) + random() * (upper ? .57 : .43);
-    const thickness = (upper ? .77 : .46) + random() * (upper ? .38 : .26);
+    const spread = ((upper ? 1.66 : low ? .89 : 1.24) + random() * (upper ? .57 : .43))
+      * (limb.raisedCrown ? 1.04 : branching && upper ? .78 : 1);
+    const thickness = (upper ? .77 : .46) + random() * (upper ? .38 : .26)
+      + (reference ? (upper ? .23 : branching && low ? .32 : .57) : 0) + (limb.raisedCrown ? .29 : 0);
     const bias = .37 + random() * .50;
-    const cluster = end.clone().add(new THREE.Vector3(0, upper ? .36 : .28, 0));
+    const cluster = end.clone().add(new THREE.Vector3(0, branching && low ? .48 : upper ? .36 : .28, 0));
     puff(cluster, heading, spread, thickness, spread * .81, bias, shootWind(1));
     const shoulder = shoot.getPointAt(.59);
     const side = heading + (index % 3 === 0 ? 1 : -1) * (.69 + random() * .60);
     const tip = shoulder.clone().add(new THREE.Vector3(Math.cos(side) * length * .62,
       upper ? .44 + random() * .54 : .25, Math.sin(side) * length * .62));
-    tip.y = Math.min(tip.y, 20.92);
+    tip.y = Math.min(tip.y, 20.92 + crownAllowance);
     const fork = new THREE.CatmullRomCurve3([shoulder, shoulder.clone().lerp(tip, .54).addScaledVector(tangent, .14), tip]);
     const forkWind = bendWind(shootWind(.59), tip, .86);
     wood.add(fork, [radius * .47, radius * .26, .003], 6, 8, random() * 7, .44, forkWind);
     puff(tip, side, spread * .84, thickness * .87, spread * .69, bias * .95, forkWind(1));
+    if (branching && index % 3 !== 2) {
+      const base = shoot.getPointAt(.32);
+      const direction = heading - (side - heading) * .82;
+      const reach = length * (.49 + random() * .39);
+      const tip = base.clone().add(new THREE.Vector3(Math.cos(direction) * reach,
+        (low ? -.28 : .20) + random() * 1.36, Math.sin(direction) * reach));
+      tip.y = Math.min(20.98 + crownAllowance, tip.y);
+      const kink = base.clone().lerp(tip, .46).addScaledVector(tangent, .18);
+      kink.y -= .12;
+      const spray = new THREE.CatmullRomCurve3([base, kink, tip]);
+      const sprayWind = bendWind(shootWind(.32), tip, .89);
+      wood.add(spray, [radius * .48, radius * .25, .003], 6, 9, random() * 7, .48, sprayWind);
+      puff(tip, direction, spread * .72, thickness * .65, spread * .55, bias * .91, sprayWind(1));
+    }
     if (upper && index % 2 === 0) {
       puff(shoot.getPointAt(.44), heading - .34, spread * .94, thickness * .93, spread * .78, bias * .88, shootWind(.44));
     }
   }
 }
 
-function createCanopy(wood, random, shadowBranches, mountPoints, limbs, taller, fourth) {
+function createCanopy(wood, random, shadowBranches, mountPoints, limbs, taller, fourth, reference, reserveWishes) {
   const puffs = [];
   const upward = new THREE.Vector3(0, 1, 0);
   const stems = [];
@@ -492,7 +515,7 @@ function createCanopy(wood, random, shadowBranches, mountPoints, limbs, taller, 
     const windAt = bendWind(jointWind, tip, limbIndex === 0 ? .055 : thick ? .37 : .53);
     stems.push({ curve, windAt });
     const surface = wood.add(curve, limb.radii, limbIndex === 0 ? 32 : thick ? 19 : 14,
-      limb.points.length * 5, random() * 7, fourth ? .66 : thick ? 1.30 : 0.79, windAt, limbIndex === 0);
+      limb.points.length * 5, random() * 7, fourth && !reference ? .66 : thick ? 1.30 : .79, windAt, limbIndex === 0);
     if (limbIndex === 0) trunkSurface = surface;
     const length = curve.getLength();
     for (let distance = 0.07; distance < length; distance += 0.16) {
@@ -502,26 +525,43 @@ function createCanopy(wood, random, shadowBranches, mountPoints, limbs, taller, 
       if (y > 0.10 && radius > 0.036) shadowBranches.push({ x, y, z, r: radius, branch: true });
     }
 
-    function mount(along, index, support = false) {
+    function mount(along, index, purpose = 'offering', branch = curve, radii = limb.radii, branchWind = windAt, contour = surface) {
+      const support = purpose === 'support';
+      const player = purpose === 'player';
       const featured = !support && limb.id === 'prayer' && index === 1;
-      const reserved = !support && !featured && (limb.reservedMounts?.includes(index) ?? (index === 2 || index === 5));
+      const reserved = player || (!reference && !support && !featured && (limb.reservedMounts?.includes(index) ?? (index === 2 || index === 5)));
       mountPoints.push({
-        id: `${limb.id}-${support ? 'span-' : ''}${String(index + 1).padStart(2, '0')}`,
-        position: curve.getPointAt(along).toArray(),
-        tangent: curve.getTangentAt(along).toArray(),
-        radius: radiusAt(curve, limb.radii, along),
-        ring: surface.getRing(along),
-        wind: windAt(along),
+        id: `${limb.id}-${support ? 'span-' : player ? 'wish-' : ''}${String(index + 1).padStart(2, '0')}`,
+        position: branch.getPointAt(along).toArray(),
+        tangent: branch.getTangentAt(along).toArray(),
+        radius: radiusAt(branch, radii, along),
+        ring: contour.getRing(along),
+        wind: branchWind(along),
         featured,
         reserved, support,
-        decoration: support ? null : limb.decorations?.[index],
+        decoration: player || support ? null : reference ? 'ribbon' : limb.decorations?.[index],
       });
     }
     limb.mounts?.forEach((along, index) => mount(along, index));
-    limb.spanMounts?.forEach((along, index) => mount(along, index, true));
+    limb.spanMounts?.forEach((along, index) => mount(along, index, 'support'));
+    let ribbonIndex = 0;
+    for (const [start, end, count] of limb.ribbonClusters ?? []) {
+      for (let i = 0; i < count; i++) {
+        const along = THREE.MathUtils.lerp(start, end, (i + random()) / count);
+        if (curve.getPointAt(along).y > 1.75) mount(along, ribbonIndex++);
+      }
+    }
 
     if (fourth) {
-      growFourthShoots(wood, random, curve, windAt, limb, puff);
+      const hangSilk = limb.ribbonClusters && ((branch, radii, branchWind, contour, at) => {
+        mount(at, ribbonIndex++, 'offering', branch, radii, branchWind, contour);
+      });
+      if (reserveWishes && limb.parent === 0 && (limb.ribbonClusters || (!reference && limb.layer === 'low'))) {
+        [.16, .22].forEach((at, index) => {
+          if (curve.getPointAt(at).y > 2.5) mount(at, index, 'player');
+        });
+      }
+      growFourthShoots(wood, random, curve, windAt, limb, puff, reference, hangSilk);
       continue;
     }
     for (let forkIndex = 0; forkIndex < limb.fan; forkIndex++) {
@@ -637,12 +677,14 @@ function createCanopy(wood, random, shadowBranches, mountPoints, limbs, taller, 
   return { puffs, branches, trunkRingAt };
 }
 
-function insideFourthCanopy(x, y, z, design) {
+function insideFourthCanopy(x, y, z, design, reference) {
   const bend = design ? trunkBend(design, y) : 0;
-  return y >= (design ? .95 : 3.12) && y <= 21.66 && (x + 2.6 - bend) ** 2 + (z - .67) ** 2 <= 10.73 ** 2;
+  const radius = reference >= 2 ? 10.9 + 2.95 * (1 - THREE.MathUtils.smoothstep(y, 7, 15)) : 10.73;
+  const top = reference >= 3 ? 25.6 : 21.66;
+  return y >= (design ? .95 : 3.12) && y <= top && (x + 2.6 - bend) ** 2 + (z - .67) ** 2 <= radius ** 2;
 }
 
-function pigmentFlecks(puffs, random, fuller, fourth, design) {
+function pigmentFlecks(puffs, random, fuller, fourth, design, reference) {
   const marks = [];
   const patchWeights = puffs.map(({ center, width, veil, phase }) => {
     const wash = Math.sin(center.x * 1.54 + center.z * 1.38 + 1.7)
@@ -680,7 +722,7 @@ function pigmentFlecks(puffs, random, fuller, fourth, design) {
       const x = center.x + localX - 0.07;
       const y = center.y + v * height + 0.055 - Math.max(0, u) ** 2 * (veil ? 0.16 : 0.09);
       const z = center.z + localZ + 0.14 + paint * 0.08;
-      if (fourth && !insideFourthCanopy(x, y, z, design)) continue;
+      if (fourth && !insideFourthCanopy(x, y, z, design, reference)) continue;
       marks.push({
         x, y, z,
         diameter,
@@ -700,14 +742,15 @@ function pigmentFlecks(puffs, random, fuller, fourth, design) {
   return marks;
 }
 
-function placeMarks(group, material, puffs, random, simplifyDistantMarks, taller, fuller, fourth, design) {
+function placeMarks(group, material, puffs, random, simplifyDistantMarks, taller, fuller, fourth, design, reference) {
   const bins = MARK_OUTLINES.map(() => []);
   const shadowLeaves = [];
   let shadowTurn = 0;
   const weights = puffs.map(({ center, width, height, depth, bias, veil }) =>
     (width * height * depth + .14) * (veil ? 1.48 : .87 + bias * .32)
     * (fuller ? 1 + THREE.MathUtils.smoothstep(center.y, 10.4, 16.0) * .37 : 1));
-  const distribution = (design ? design.density * 450 : fourth ? 164000 : fuller ? 118000 : taller ? 87500 : 75200)
+  const distribution = (design ? design.density * (reference >= 3 ? 965 : reference ? 875 : 450)
+    : fourth ? 164000 : fuller ? 118000 : taller ? 87500 : 75200)
     / weights.reduce((total, weight) => total + weight, 0);
 
   for (const [puffIndex, puff] of puffs.entries()) {
@@ -730,7 +773,7 @@ function placeMarks(group, material, puffs, random, simplifyDistantMarks, taller
       const x = center.x + u * width * east - w * depth * south;
       const y = center.y + v * height - Math.max(0, u) ** 2 * (veil ? 0.20 : 0.12);
       const z = center.z + u * width * south + w * depth * east;
-      if (fourth && !insideFourthCanopy(x, y, z, design)) continue;
+      if (fourth && !insideFourthCanopy(x, y, z, design, reference)) continue;
       const wash = foliageWash(x, y, z);
       const pigment = THREE.MathUtils.clamp(random() * .52 + bias * .26 + tear * .11 + wash * .19, 0, 1);
       const exposed = THREE.MathUtils.clamp(0.47 + v * 0.38 - u * 0.14 + (bias - 0.50) * 0.30
@@ -764,7 +807,7 @@ function placeMarks(group, material, puffs, random, simplifyDistantMarks, taller
     { level: 'mid', fraction: fourth ? .58 : fuller ? .66 : .74, spread: fourth ? 1.25 : 1.135 },
     { level: 'far', fraction: fourth ? .34 : fuller ? .40 : .44, spread: simplifyDistantMarks ? 1.48 : 1.37 },
   ];
-  if (design) tiers.length = 1;
+  if (design && !simplifyDistantMarks) tiers.length = 1;
   for (const tier of tiers) {
     tier.group = new THREE.Group();
     tier.group.name = `树冠 · ${tier.level}`;
@@ -773,7 +816,7 @@ function placeMarks(group, material, puffs, random, simplifyDistantMarks, taller
     tier.triangleCount = 0;
     group.add(tier.group);
   }
-  bins.push(pigmentFlecks(puffs, random, fuller, fourth, design));
+  bins.push(pigmentFlecks(puffs, random, fuller, fourth, design, reference));
   bins.forEach((marks, index) => {
     const isFleck = index === MARK_OUTLINES.length;
     const outline = isFleck ? FLECK_OUTLINE : MARK_OUTLINES[index];
@@ -819,24 +862,25 @@ function placeMarks(group, material, puffs, random, simplifyDistantMarks, taller
   return { shadowLeaves, tiers };
 }
 
-export function createTree(materials, seed, { simplifyDistantMarks = false, version = 1, design = null } = {}) {
+export function createTree(materials, seed, { simplifyDistantMarks = false, version = 1, design = null, reference = false, reserveWishes = false } = {}) {
   const taller = version >= 2;
   const fuller = version >= 3;
   const fourth = version === 4;
   const group = new THREE.Group();
-  group.name = `许愿树${['①', '②', '③', '④'][version - 1]}版`;
+  group.name = reference >= 2 ? `照片参考许愿树第${['二', '三', '四'][reference - 2]}版`
+    : reference ? '照片参考许愿树' : `许愿树${['①', '②', '③', '④'][version - 1]}版`;
   const random = randomSource(seed);
   const wood = makeWoodSurface();
   const shadowBranches = [];
   const mountPoints = [];
-  makeRoots(wood, random, fourth);
-  const limbs = design ? designTreeProfile(design)
+  makeRoots(wood, random, fourth && !reference);
+  const limbs = design ? designTreeProfile(design, reference)
     : fourth ? fourthTreeProfile() : fuller ? thirdTreeProfile() : taller ? secondTreeProfile() : LIMBS;
-  const { puffs, branches, trunkRingAt } = createCanopy(wood, random, shadowBranches, mountPoints, limbs, taller, fourth);
+  const { puffs, branches, trunkRingAt } = createCanopy(wood, random, shadowBranches, mountPoints, limbs, taller, fourth, reference, reserveWishes);
   const bark = new THREE.Mesh(wood.geometry(), materials.treeBark ?? materials.bark);
   bark.name = '树干 · 根 · 枝';
   group.add(bark);
-  const { shadowLeaves, tiers } = placeMarks(group, materials.treeFoliage ?? materials.foliage, puffs, random, simplifyDistantMarks, taller, fuller, fourth, design);
+  const { shadowLeaves, tiers } = placeMarks(group, materials.treeFoliage ?? materials.foliage, puffs, random, simplifyDistantMarks, taller, fuller, fourth, design, reference);
   shadowLeaves.push(...shadowBranches);
   const barkTriangles = bark.geometry.index.count / 3;
   const focus = new THREE.Vector3(-1.6, 5.7, .60);
@@ -844,7 +888,7 @@ export function createTree(materials, seed, { simplifyDistantMarks = false, vers
   tiers[current].group.visible = true;
 
   function updateLod(cameraPosition) {
-    if (design) return;
+    if (tiers.length === 1) return;
     const distance = cameraPosition.distanceTo(focus);
     let next = current;
     if (distance > (current === 2 ? 26.5 : 29)) next = 2;

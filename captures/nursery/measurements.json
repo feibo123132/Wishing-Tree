@@ -1,0 +1,40 @@
+{
+  "files": [
+    {
+      "file": "01-tree-picker.png",
+      "bytes": 1524333,
+      "sha256": "68e29fff0ce177f6c0659338cb224096d438a0ba1a1a6f50232b82d48a68a6b4"
+    },
+    {
+      "file": "02-nursery-empty-plot.png",
+      "bytes": 1102625,
+      "sha256": "6393c272fd554a1315c544ba05e584337b435c9f929703ea2767b433dacc081f"
+    },
+    {
+      "file": "03-nursery-custom.png",
+      "bytes": 1027535,
+      "sha256": "5d45c0103d22de7887e6fff494fc2f7b75fad4f3b50e1d0cfa70413b3ac50730"
+    },
+    {
+      "file": "04-nursery-mobile.png",
+      "bytes": 856079,
+      "sha256": "dc71bcf7dddf1cd1564255c33db7711a8bd7a8c2d54150ae28897969041898ed"
+    }
+  ],
+  "mobile": {
+    "fits": true,
+    "stacked": true
+  },
+  "savedDesigns": 2,
+  "modelRebuilt": true,
+  "returnedToTree": 4,
+  "memoryStart": {
+    "geometries": 7,
+    "textures": 2
+  },
+  "memoryAfter": {
+    "geometries": 7,
+    "textures": 2
+  },
+  "runtimeErrors": []
+}

@@ -32,8 +32,11 @@ const vertexShader = /* glsl */`
     vec4 local = vec4(position, 1.0);
     vec3 localNormal = normal;
     #ifdef TREE_WIND
-      vec3 breezeDistance = cameraPosition - aWind.xyz;
+      vec3 breezeDistance = cameraPosition - (modelMatrix * vec4(aWind.xyz, 1.0)).xyz;
       float windVisibility = 1.0 - smoothstep(729.0, 1764.0, dot(breezeDistance,breezeDistance));
+      #ifdef NURSERY_TREE
+        windVisibility = 1.0;
+      #endif
       vec3 sway = vec3(0.0);
       if (aWind.w > .0001 && windVisibility > .001) {
         sway = groveWind(aWind.xyz, uGroveTime) * aWind.w * windVisibility;
@@ -66,7 +69,7 @@ const vertexShader = /* glsl */`
       vStoneMoss = aStoneMoss;
     #endif
     #ifdef TREE_WIND
-      world.xyz += sway;
+      world.xyz += mat3(modelMatrix) * sway;
     #endif
     gl_Position = projectionMatrix * viewMatrix * world;
   }
@@ -126,6 +129,10 @@ const fragmentShader = /* glsl */`
     float value = mix(layers.r, layers.g, smoothstep(1.2, ${DAPPLE_HEIGHTS[1] + 0.45}, point.y));
     value = mix(value, layers.b, smoothstep(4.0, ${DAPPLE_HEIGHTS[2] + 0.55}, point.y));
     value = mix(value, layers.a, smoothstep(7.5, ${DAPPLE_HEIGHTS[3] + 0.7}, point.y));
+    #if defined(NURSERY_TREE) || defined(NURSERY_GROUND)
+      vec2 mapMargin = min(lightUV, 1.0 - lightUV);
+      value = mix(1.0, value, smoothstep(0.0, .035, min(mapMargin.x, mapMargin.y)));
+    #endif
     return mix(value, 1.0, smoothstep(10.70, 13.80, point.y));
   }
 
@@ -363,7 +370,7 @@ const shrineRamps = {
 };
 const shrineFoliage = { deep: '#17372e', cold: '#355f50', mid: '#698956', lime: '#9cac68', cream: '#dcce92', mauve: '#829398' };
 
-export function createPainterMaterials(brushTexture, { shrine = false } = {}) {
+export function createPainterMaterials(brushTexture, { shrine = false, nursery = false, referenceTree = nursery } = {}) {
   const dusk = { value: 0 };
   const lanternLight = { value: null };
   const shared = {
@@ -423,6 +430,16 @@ export function createPainterMaterials(brushTexture, { shrine = false } = {}) {
       vertexShader,
       fragmentShader,
     });
+  }
+  if (nursery) materials.moss.defines.NURSERY_GROUND = 1;
+  if (referenceTree) {
+    for (const [name, base] of [['referenceBark', 'treeBark'], ['referenceFoliage', 'treeFoliage']]) {
+      const material = materials[base];
+      materials[name] = new ShaderMaterial({
+        name: material.name, side: material.side, uniforms: material.uniforms,
+        defines: { ...material.defines, NURSERY_TREE: 1 }, vertexShader, fragmentShader,
+      });
+    }
   }
   const landDapple = { value: null };
   const airColor = { value: new Color('#8599b9') };

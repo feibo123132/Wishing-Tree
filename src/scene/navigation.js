@@ -10,7 +10,16 @@ const { clamp } = MathUtils;
 export function createNavigation(colliders, floorPatches, {
   limits = courtyardLimits, ground = () => 0, walkable = () => true,
 } = {}) {
-  const obstacles = [...colliders, rootCore];
+  const treeBounds = { ...rootCore };
+  const obstacles = [...colliders, treeBounds];
+
+  function setTreeScale(scale) {
+    const x = -2.6, z = .67;
+    treeBounds.minX = x + (rootCore.minX - x) * scale;
+    treeBounds.maxX = x + (rootCore.maxX - x) * scale;
+    treeBounds.minZ = z + (rootCore.minZ - z) * scale;
+    treeBounds.maxZ = z + (rootCore.maxZ - z) * scale;
+  }
 
   function floorAt(x, z) {
     let floor = ground(x, z);
@@ -68,5 +77,5 @@ export function createNavigation(colliders, floorPatches, {
     return { x, z, y };
   }
 
-  return { floorAt, place, move };
+  return { floorAt, place, move, setTreeScale };
 }

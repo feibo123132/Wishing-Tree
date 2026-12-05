@@ -340,11 +340,12 @@ function shrineArchitecture(materials, random, lanterns, trunkRing) {
   for(const x of [eastX-1.60,eastX+1.60]) footing(x,eastZ,.17,20.74,0,true);
   shadowVolumes.push({ minX:eastX-2.1,maxX:eastX+2.1,minZ:-13.4,maxZ:8.62,minY:4.05,maxY:4.52 });
 
-  const entry = masonryZone('朱红鸟居与神木注连绳',materials);
+  const entry = masonryZone('朱红鸟居',materials);
+  const trunkDecor = masonryZone('神木注连绳',materials);
   addTorii(entry,colliders);
-  addShimenawa(entry,trunkRing);
+  addShimenawa(trunkDecor,trunkRing);
   group.add(entry.finish());
-  return { group, colliders, floorPatches, shadowVolumes };
+  return { group, colliders, floorPatches, shadowVolumes, trunkDecor: trunkDecor.finish() };
 }
 
 export function createShrineScene(materials, seed, trunkRing) {
@@ -366,7 +367,7 @@ export function createShrineScene(materials, seed, trunkRing) {
   whitePaper.side = DoubleSide;
   const props = { ...materials, rope, ropeShade: materials.timber, whitePaper };
   const lanterns = createShrineLanterns(materials);
-  const { group, colliders, floorPatches, shadowVolumes } = shrineArchitecture(props,random,lanterns,trunkRing);
+  const { group, colliders, floorPatches, shadowVolumes, trunkDecor } = shrineArchitecture(props,random,lanterns,trunkRing);
   const addLamp = (x,z,scale) => {
     lanterns.stone(x,heightAt(x,z)-.01,z,scale);
     const r=.39*scale;
@@ -386,7 +387,7 @@ export function createShrineScene(materials, seed, trunkRing) {
   const deer = createShrineDeer(heightAt, materials);
   group.add(ground,path,lamps.group,deer.group);
   return {
-    group, colliders, floorPatches, shadowVolumes, light: lamps.light,
+    group, colliders, floorPatches, shadowVolumes, trunkDecor, light: lamps.light,
     groveLayout: { zones:forestZones(random),heightAt,trailAt:trail,lakeAt:()=>2,petalSources:[[-6.1,4.8,-6.25],[17.55,4.2,1.65]] },
     navigation: { limits:{minX:-22,maxX:21,minZ:-18,maxZ:41.5}, ground:heightAt,
       walkable:(x,z)=>z<11 || Math.abs(x-pathCenter(z))<11.3 },

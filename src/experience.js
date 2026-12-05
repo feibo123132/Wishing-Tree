@@ -16,6 +16,44 @@ export function readPreferences() {
   };
 }
 
+function savePreferences(preferences) {
+  try { localStorage.setItem(storageKey, JSON.stringify(preferences)); } catch { /* In-memory settings still apply. */ }
+}
+
+export function mountThemePicker({ preferences, setTheme, opener = get('theme-open'), beforeOpen }) {
+  const themeDialog = get('theme-dialog');
+  const themeButtons = [...themeDialog.querySelectorAll('[data-theme]')];
+
+  function chooseTheme(name) {
+    preferences.theme = name;
+    setTheme(name);
+    opener.dataset.currentTheme = name;
+    for (const button of themeButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.theme === name));
+    }
+  }
+
+  opener.onclick = () => {
+    beforeOpen?.();
+    themeDialog.showModal();
+    themeButtons.find((button) => button.dataset.theme === preferences.theme)?.focus();
+  };
+  themeDialog.querySelector('[data-close]').onclick = () => themeDialog.close();
+  for (const button of themeButtons) {
+    button.onclick = () => {
+      chooseTheme(button.dataset.theme);
+      savePreferences({ ...readPreferences(), theme: preferences.theme });
+      themeDialog.close();
+    };
+  }
+  chooseTheme(preferences.theme);
+  window.addEventListener('storage', event => {
+    if (event.key !== storageKey) return;
+    const { theme } = readPreferences();
+    if (theme !== preferences.theme) chooseTheme(theme);
+  });
+}
+
 export function mountExperience({ preferences, sound, chooseQuality, setTheme, makeImage, cameraControls }) {
   const studio = document.querySelector('.studio');
   const canvas = get('scene-canvas');
@@ -27,40 +65,12 @@ export function mountExperience({ preferences, sound, chooseQuality, setTheme, m
   const fullButton = get('fullscreen-toggle');
   const settingsStatus = get('settings-status');
   const qualityButtons = [...settings.querySelectorAll('[data-quality]')];
-  const themeDialog = get('theme-dialog');
-  const themeOpener = get('theme-open');
-  const themeButtons = [...themeDialog.querySelectorAll('[data-theme]')];
   let clean = false;
   let audio = false;
   let noticeTimer = 0;
 
-  function persist() {
-    try { localStorage.setItem(storageKey, JSON.stringify(preferences)); } catch { /* In-memory settings still apply. */ }
-  }
-
-  function chooseTheme(name) {
-    preferences.theme = name;
-    setTheme(name);
-    themeOpener.dataset.currentTheme = name;
-    for (const button of themeButtons) {
-      button.setAttribute('aria-pressed', String(button.dataset.theme === name));
-    }
-  }
-
-  themeOpener.onclick = () => {
-    cameraControls.releaseLook();
-    themeDialog.showModal();
-    themeButtons.find((button) => button.dataset.theme === preferences.theme)?.focus();
-  };
-  themeDialog.querySelector('[data-close]').onclick = () => themeDialog.close();
-  for (const button of themeButtons) {
-    button.onclick = () => {
-      chooseTheme(button.dataset.theme);
-      persist();
-      themeDialog.close();
-    };
-  }
-  chooseTheme(preferences.theme);
+  const persist = () => savePreferences(preferences);
+  mountThemePicker({ preferences, setTheme, beforeOpen: () => cameraControls.releaseLook() });
 
   function notice(message) {
     noticeNode.textContent = message;

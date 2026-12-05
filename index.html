@@ -27,7 +27,10 @@
             <span>画面参数</span>
           </button>
         </div>
-        <a id="nursery-back" class="toolbar-link" href="./" hidden>回庭院</a>
+        <div id="nursery-header-actions" class="nursery-header-actions" hidden>
+          <button type="button" id="nursery-theme-open" class="toolbar-link" aria-haspopup="dialog" aria-controls="theme-dialog">主题风格</button>
+          <a id="nursery-back" class="toolbar-link" href="./">回庭院</a>
+        </div>
       </header>
 
       <main id="scene-stage" class="scene-stage" aria-label="东方印象派三维山水">
@@ -69,6 +72,7 @@
           <label for="nursery-library">我的树形</label>
           <select id="nursery-library"></select>
         </div>
+        <a id="nursery-use" class="toolbar-link" href="./" hidden>载入庭院</a>
         <div id="nursery-controls" class="nursery-controls"></div>
         <div class="nursery-actions">
           <button type="button" id="nursery-variation">换一组细枝</button>
@@ -168,6 +172,15 @@
         <button class="paper-close" type="button" data-close aria-label="关闭树形">×</button>
       </div>
       <div class="tree-options" id="tree-options"></div>
+      <div class="tree-scale">
+        <label for="tree-scale">场景比例</label>
+        <div class="tree-scale-number">
+          <input id="tree-scale-value" type="number" step="1" inputmode="numeric" aria-label="场景比例（百分比）">
+          <span aria-hidden="true">%</span>
+        </div>
+        <input id="tree-scale" type="range" step="1">
+        <p id="tree-scale-status" role="status" hidden></p>
+      </div>
     </dialog>
     <dialog id="theme-dialog" class="paper-dialog theme-dialog" aria-labelledby="theme-title">
       <div class="paper-heading">
@@ -232,6 +245,8 @@
         <label for="wish-text">写下心愿</label>
         <textarea id="wish-text" rows="4" maxlength="160" required></textarea>
         <p class="paper-note"><output id="wish-count" for="wish-text">0 / 80</output> · 木牌刻前十二字，完整心愿可在「我的愿签」查看。</p>
+        <label for="wish-nickname">昵称</label>
+        <input id="wish-nickname" type="text" maxlength="24" placeholder="选填，刻在愿签背面" />
         <div class="paper-actions">
           <button type="button" id="wish-back-style">重选木牌</button>
           <button type="submit" class="seal-button">预览愿签</button>
@@ -240,6 +255,7 @@
       <section id="wish-review" class="wish-step" hidden>
         <p id="wish-review-style" class="paper-note"></p>
         <p id="wish-review-text" class="wish-inscription"></p>
+        <p id="wish-review-back" class="paper-note"></p>
         <div class="paper-actions">
           <button id="wish-back-text" type="button">返回修改</button>
           <button id="wish-confirm" class="seal-button" type="button">系上枝头</button>

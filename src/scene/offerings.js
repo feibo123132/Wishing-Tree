@@ -12,6 +12,7 @@ const inscriptions = ['平安喜乐', '长乐未央', '人间皆安', '家和岁
 const palette = {
   cord: ['#8e221f', '#ac3327', '#a92823'],
   ribbon: ['#bd3d29', '#c64030', '#aa2d22', '#cd4e31', '#982c24', '#b9302b'],
+  referenceSilk: ['#b2291e', '#d94b32', '#a12b25', '#c63823', '#e86b45', '#83382e', '#b75042'],
   rim: ['#803f26', '#905131', '#9b5630'],
   timber: ['#c0854b', '#cc985e', '#b57547', '#d6a169'],
   paper: ['#e6cda0', '#f0dbb4', '#ead3a9'],
@@ -19,6 +20,8 @@ const palette = {
   gold: ['#c89955', '#dba96b', '#d8b079'],
 };
 const down = new Vector3(0, -1, 0);
+const playerPlaqueSize = { width: .34, height: .63 };
+export const anonymousNickname = '佚名';
 export const plaqueStyles = Object.freeze({
   cedar: { label: '桐木', face: '#c99259', rim: '#88502f' },
   walnut: { label: '深木', face: '#a37452', rim: '#684536' },
@@ -84,15 +87,16 @@ function seededOfferings(mounts, seed, version) {
   });
 }
 
-function printAtlas(records) {
+function printAtlas(records, player = false) {
   if (typeof document === 'undefined') {
     const texture = new DataTexture(new Uint8Array(4), 1, 1);
     texture.needsUpdate = true;
     return { texture, slots: new Map() };
   }
   const prints = new Map();
-  for (const { kind, text } of records) {
+  for (const { kind, text, mountId, nickname, createdOn } of records) {
     if (kind === 'plaque' || kind === 'paper') prints.set(`${kind}/${text}`, { kind, text });
+    if (player) prints.set(`back/${mountId}`, { back: true, nickname, createdOn });
   }
   const canvas = document.createElement('canvas');
   const tileWidth = 128;
@@ -103,7 +107,7 @@ function printAtlas(records) {
   const context = canvas.getContext('2d');
   const slots = new Map();
   const font = '"KaiTi", "STKaiti", "Kaiti SC", "Songti SC", "SimSun", serif';
-  [...prints.entries()].forEach(([key, { kind, text }], index) => {
+  [...prints.entries()].forEach(([key, { kind, text, back, nickname, createdOn }], index) => {
     const x = (index % columns) * tileWidth;
     const y = Math.floor(index / columns) * tileHeight;
     const wood = kind === 'plaque';
@@ -113,6 +117,21 @@ function printAtlas(records) {
     context.translate(x + 3, y + 3);
     const w = tileWidth - 6;
     const h = tileHeight - 6;
+    if (back) {
+      const glyphs = Array.from(nickname?.trim() || anonymousNickname);
+      const lines = glyphs.length > 6 ? [glyphs.slice(0, 6).join(''), glyphs.slice(6).join('')] : [glyphs.join('')];
+      context.textAlign = 'center';
+      context.textBaseline = 'middle';
+      context.fillStyle = 'rgba(65,26,22,.98)';
+      context.font = `bold 23px ${font}`;
+      lines.forEach((line, row) => context.fillText(line, w * .5, h * (.41 + row * .133), w * .82));
+      if (createdOn) {
+        context.font = `bold 16px ${font}`;
+        context.fillText(createdOn, w * .5, h * (lines.length === 2 ? .70 : .61), w * .82);
+      }
+      context.restore();
+      return;
+    }
     context.strokeStyle = wood ? 'rgba(240,185,106,.61)' : 'rgba(177,66,46,.58)';
     context.lineWidth = wood ? 1.9 : 1.35;
     context.strokeRect(w * .145, h * .11, w * .71, h * .83);
@@ -128,23 +147,42 @@ function printAtlas(records) {
       }
     }
     const glyphs = Array.from(text);
-    const rows = Math.min(glyphs.length, 6);
-    const fontSize = rows > 4 ? 25 : wood ? 30 : 28;
-    context.font = `bold ${fontSize}px ${font}`;
     context.fillStyle = wood ? 'rgba(65,26,22,.98)' : 'rgba(103,41,31,.92)';
     context.textAlign = 'center';
     context.textBaseline = 'middle';
-    glyphs.forEach((glyph, i) => {
-      const column = Math.floor(i / 6);
-      const line = i % 6;
-      const centerX = glyphs.length > 6 ? w * (column === 0 ? .65 : .36) : w * .5;
-      const centerY = h * (.267 + line * (rows === 0 ? .118 : .55 / Math.max(4, rows)));
-      context.save();
-      context.translate(centerX + Math.sin(i * 4 + index) * 1.4, centerY);
-      context.rotate(Math.sin(i * 5.1 + index) * .095);
-      context.fillText(glyph, 0, 0, fontSize * 1.19);
-      context.restore();
-    });
+    if (player && glyphs.length) {
+      const lines = glyphs.length > 6 ? [glyphs.slice(0, 6), glyphs.slice(6)] : [glyphs];
+      const isPunctuation = glyph => '，。、；：！？,.!?;:'.includes(glyph);
+      const advance = glyph => isPunctuation(glyph) ? .55 : 1;
+      const longest = Math.max(...lines.map(line => line.reduce((length, glyph) => length + advance(glyph), 0)));
+      const step = h * .585 / Math.max(4, longest);
+      const fontSize = Math.min(32, step * 1.12);
+      context.font = `bold ${fontSize}px ${font}`;
+      lines.forEach((line, column) => {
+        const centerX = w * (lines.length === 1 ? .5 : column === 0 ? .66 : .34);
+        let top = h * .225;
+        for (const glyph of line) {
+          const height = step * advance(glyph);
+          context.fillText(glyph, centerX + (isPunctuation(glyph) ? fontSize * .16 : 0), top + height / 2, fontSize * 1.12);
+          top += height;
+        }
+      });
+    } else {
+      const rows = Math.min(glyphs.length, 6);
+      const fontSize = rows > 4 ? 25 : wood ? 30 : 28;
+      context.font = `bold ${fontSize}px ${font}`;
+      glyphs.forEach((glyph, i) => {
+        const column = Math.floor(i / 6);
+        const line = i % 6;
+        const centerX = glyphs.length > 6 ? w * (column === 0 ? .65 : .36) : w * .5;
+        const centerY = h * (.267 + line * .55 / Math.max(4, rows));
+        context.save();
+        context.translate(centerX + Math.sin(i * 4 + index) * 1.4, centerY);
+        context.rotate(Math.sin(i * 5.1 + index) * .095);
+        context.fillText(glyph, 0, 0, fontSize * 1.19);
+        context.restore();
+      });
+    }
     context.fillStyle = 'rgba(153,44,35,.89)';
     context.fillRect(w * .61, h * .826, wood ? 20 : 17, wood ? 21 : 18);
     context.fillStyle = 'rgba(255,221,164,.86)';
@@ -210,8 +248,13 @@ const vertexShader = /* glsl */`
     #ifdef PLAYER_PLAQUES
     p += aHanging * (1.0 - uHang) * vec3(.52, -1.15, .72);
     #endif
-    vWorld = position;
-    vNormal = n;
+    #ifdef TRANSFORMED_TREE
+      vWorld = (modelMatrix * vec4(position, 1.0)).xyz;
+      vNormal = transpose(mat3(viewMatrix)) * normalMatrix * n;
+    #else
+      vWorld = position;
+      vNormal = n;
+    #endif
     vPigment = aPigment;
     vPaint = vec4(uv, aStyle.w, phase);
     vPrint = aPrint;
@@ -345,7 +388,7 @@ function tube(points, thickness, along = 14, across = 5, closed = false) {
   return new TubeGeometry(curve, along, thickness, across, closed);
 }
 
-function wovenStrip(length, width, side, phase, paper = false) {
+function wovenStrip(length, width, side, phase, paper = false, drift = .21) {
   const positions = [], texcoords = [], indices = [];
   const rows = paper ? 12 : 20;
   const columns = 6;
@@ -362,7 +405,7 @@ function wovenStrip(length, width, side, phase, paper = false) {
       const height = -length * (along - (paper ? 0 : .045 * along ** 3)) + notch;
       const bow = (paper ? .036 : .105) * Math.sin(along * 4.65 + phase) * along;
       const crease = Math.sin(across * Math.PI * 2.7 + along * 6.3 + phase) * width * (paper ? .075 : .21);
-      const tx = paper ? 0 : side * (width * .34 + length * taper * .21);
+      const tx = paper ? 0 : side * (width * .34 + length * taper * drift);
       positions.push(span + tx * (paper ? 0 : Math.min(1, along * 5.5)), height,
         bow + crease * Math.min(1, along * 9) + .042 * along * side);
       texcoords.push(across, 1 - along);
@@ -403,7 +446,7 @@ function ropeProfile(point, branch, radial, across, cordWidth) {
   };
 }
 
-function addAssembly(batch, point, spec, slot, random) {
+function addAssembly(batch, point, spec, slot, random, backSlot = slot) {
   const { kind } = spec;
   const chapter = 7 + random() * 37;
   const branch = new Vector3(...point.position);
@@ -415,15 +458,15 @@ function addAssembly(batch, point, spec, slot, random) {
   const radiusOf = ropeProfile(point, branch, radial, across, cordWidth);
   const downDistance = radiusOf(1, 0) + cordWidth * 1.25;
   const pivot = branch.clone().addScaledVector(radial, downDistance);
-  const yaw = spec.yaw ?? (point.featured ? .13 : (random() - .5) * 1.77);
+  const yaw = spec.yaw ?? (point.featured ? .13 : (random() - .5) * (spec.referenceSilk ? Math.PI : 1.77));
   const finish = Object.hasOwn(plaqueStyles, spec.style) ? plaqueStyles[spec.style] : null;
   const pick = (family) => new Color(finish && family === 'rim' ? finish.rim : finish && family === 'timber'
     ? finish.face : palette[family][Math.floor(random() * palette[family].length)]);
   const same = { pivot, wind: point.wind, phase: chapter, yaw, animate: spec.animate };
   const binder = { ...same, color: pick('cord') };
   const wrap = [];
-  const turns = point.featured ? 2.17 : 1.89;
-  const wrapSamples = point.ring ? 65 : 41;
+  const turns = spec.referenceSilk ? 1.27 : point.featured ? 2.17 : 1.89;
+  const wrapSamples = spec.referenceSilk ? 30 : point.ring ? 65 : 41;
   for (let i = 0; i <= wrapSamples; i++) {
     const t = i / wrapSamples;
     const angle = Math.PI * 2 * (t * turns - (turns - Math.floor(turns)));
@@ -434,7 +477,7 @@ function addAssembly(batch, point, spec, slot, random) {
       .addScaledVector(axis, (t - .55) * cordWidth * 5.4));
   }
   wrap.push(new Vector3());
-  batch.add(tube(wrap, cordWidth, point.ring ? 52 : 36, 6), { ...binder, yaw: 0 });
+  batch.add(tube(wrap, cordWidth, spec.referenceSilk ? 24 : point.ring ? 52 : 36, 6), { ...binder, yaw: 0 });
   batch.add(tube([[-cordWidth * 1.24, .011, .004], [0, .016, .017],
     [cordWidth * .9, 0, .009], [.001, -.012, 0], [-cordWidth * 1.24, .011, .004]],
   cordWidth * .63, 10), binder);
@@ -444,20 +487,22 @@ function addAssembly(batch, point, spec, slot, random) {
   const mode = kind === 'plaque' ? 1 : kind === 'paper' ? 2 : 4;
   const suspended = { ...same, mode };
   const baseSilkLength = point.featured ? 1.16 : .50 + random() * .99;
-  const silkLength = spec.longSilk ? Math.min(baseSilkLength * 1.65, pivot.y - 2.47) : baseSilkLength;
-  const silkWidth = (point.featured ? .118 : .062 + random() * .074) * (spec.longSilk ? 1.22 : 1);
+  const silkLength = spec.referenceSilk ? Math.max(.16, Math.min(pivot.y - .55, .43 + random() ** .82 * 2.0))
+    : spec.longSilk ? Math.min(baseSilkLength * 1.65, pivot.y - 2.47) : baseSilkLength;
+  const silkWidth = (point.featured ? .118 : .062 + random() * .074) * (spec.referenceSilk ? 1.3 : spec.longSilk ? 1.22 : 1);
   if (kind === 'ribbon' || spec.pairedSilk) {
     for (const side of [-1, 1]) {
       const length = silkLength * (side > 0 ? 1 : .54 + random() * .34);
-      const ribbon = wovenStrip(length, silkWidth * (side > 0 ? 1 : .82), side, random() * 7);
-      batch.add(ribbon, { ...same, color: pick('ribbon'), mode: 3, family: 1, bend: (y) => Math.min(1, -y / length) });
+      const ribbon = wovenStrip(length, silkWidth * (side > 0 ? 1 : .82), side, random() * 7, false,
+        spec.referenceSilk ? .012 + random() ** 2 * .12 : undefined);
+      batch.add(ribbon, { ...same, color: pick(spec.referenceSilk ? 'referenceSilk' : 'ribbon'), mode: 3, family: 1, bend: (y) => Math.min(1, -y / length) });
     }
   }
 
   let lowerTip = 0;
   if (kind === 'plaque') {
-    const width = point.featured ? .41 : .26 + random() * .10;
-    const height = point.featured ? .75 : .50 + random() * .15;
+    const width = spec.playerPlaque ? playerPlaqueSize.width : point.featured ? .41 : .26 + random() * .10;
+    const height = spec.playerPlaque ? playerPlaqueSize.height : point.featured ? .75 : .50 + random() * .15;
     const half = width / 2;
     const top = -slack + .052;
     const bottom = top - height;
@@ -489,7 +534,7 @@ function addAssembly(batch, point, spec, slot, random) {
       panel.translate(0, (top + bottom) * .007, face * (depth * .5 + .0058));
       const panelColor = face > 0 ? pick('timber') : pick('rim').lerp(pick('timber'), .67);
       batch.add(panel, {
-        ...suspended, color: panelColor, family: 2, slot,
+        ...suspended, color: panelColor, family: 2, slot: face > 0 ? slot : backSlot,
         printUv: (x, y, z, normalZ) => (Math.abs(normalZ) > .98
           ? [face > 0 ? x / width + .5 : .5 - x / width, (y - bottom) / height]
           : null),
@@ -601,9 +646,13 @@ function addRibbonSpans(batch, spans, mounts, random) {
  * hang({ mountId, kind, text }) accepts one offering per free tree mount and
  * returns its stored record. A reserved mount is available to this API.
  */
-export function createOfferings(points, seed, wind, brushTexture, dappleTexture, version = 1, ribbonSpans = []) {
+export function createOfferings(points, seed, wind, brushTexture, dappleTexture, version = 1, ribbonSpans = [],
+  { referenceSilk = false, transformed = referenceSilk } = {}) {
   const mounts = mountRegistry(points);
-  const records = new Map(seededOfferings(mounts, seed, version).map((record) => [record.mountId, record]));
+  const seeded = referenceSilk ? [...mounts.values()].filter(point => !point.reserved && !point.support)
+    .map(({ id }) => ({ mountId: id, kind: 'ribbon', text: '', referenceSilk }))
+    : seededOfferings(mounts, seed, version);
+  const records = new Map(seeded.map(record => [record.mountId, record]));
   const group = new Group();
   group.name = '古树祈愿挂饰';
   const state = { time: 0, attachments: [], spans: [], mesh: null, atlas: null };
@@ -613,7 +662,7 @@ export function createOfferings(points, seed, wind, brushTexture, dappleTexture,
   const makeMaterial = (player = false) => new ShaderMaterial({
     name: 'Pigment / prayer offerings',
     side: DoubleSide,
-    defines: player ? { PLAYER_PLAQUES: 1 } : {},
+    defines: { ...(player && { PLAYER_PLAQUES: 1 }), ...(transformed && { TRANSFORMED_TREE: 1 }) },
     uniforms: {
       uTime: { value: 0 }, uBrush: { value: brushTexture }, uInk: { value: null },
       uDapple: { value: dappleTexture || brushTexture }, uUseDapple: { value: dappleTexture ? 1 : 0 },
@@ -636,15 +685,15 @@ export function createOfferings(points, seed, wind, brushTexture, dappleTexture,
       if (!mounts.get(item.mountId)?.reserved || records.has(item.mountId) || next.has(item.mountId)) {
         throw new Error('该树枝挂点不可用。');
       }
-      next.set(item.mountId, { ...item, kind: 'plaque', longSilk: version === 4, text: Array.from(item.text).slice(0, 12).join(''),
+      next.set(item.mountId, { ...item, kind: 'plaque', playerPlaque: true, longSilk: version === 4, text: Array.from(item.text).slice(0, 12).join(''),
         animate: item.id === activeId });
     }
     const batch = batchGeometry(true);
-    const { texture, slots } = next.size ? printAtlas([...next.values()]) : { texture: null };
+    const { texture, slots } = next.size ? printAtlas([...next.values()], true) : { texture: null };
     for (const item of next.values()) {
       // The mount ID keeps an individual tag's silhouette stable after edits and reloads.
       const hash = Array.from(item.mountId).reduce((value, char) => Math.imul(value, 31) + char.charCodeAt(0), seed);
-      addAssembly(batch, mounts.get(item.mountId), item, slots.get(`plaque/${item.text}`), randomFrom(hash));
+      addAssembly(batch, mounts.get(item.mountId), item, slots.get(`plaque/${item.text}`), randomFrom(hash), slots.get(`back/${item.mountId}`));
     }
     const geometry = next.size ? batch.finish() : null;
     if (playerMesh) {
@@ -712,6 +761,14 @@ export function createOfferings(points, seed, wind, brushTexture, dappleTexture,
   rebuild();
   return {
     group,
+    dispose() {
+      state.mesh.geometry.dispose();
+      state.atlas.dispose();
+      material.dispose();
+      playerMesh?.geometry.dispose();
+      playerMaterial?.uniforms.uInk.value?.dispose();
+      playerMaterial?.dispose();
+    },
     setIllustrated(enabled) { illustrated.value = enabled; },
     setDusk(progress) { dusk.value = progress; },
     hang,

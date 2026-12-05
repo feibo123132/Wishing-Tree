@@ -1,0 +1,1972 @@
+{
+  "records": {
+    "2": {
+      "branches": [
+        {
+          "id": "heart",
+          "length": 18.15383270795383,
+          "baseDiameter": 2.2,
+          "start": [
+            -2.6,
+            -0.23,
+            0.67
+          ],
+          "tip": [
+            -2.7511999999999994,
+            16.6442,
+            -0.506
+          ]
+        },
+        {
+          "id": "prayer",
+          "length": 10.2438397746429,
+          "baseDiameter": 1.4267078414410745,
+          "start": [
+            -2.934017955029586,
+            4.502,
+            0.518595120619026
+          ],
+          "tip": [
+            6.250250523076925,
+            7.794799999999999,
+            2.6942466599908963
+          ]
+        },
+        {
+          "id": "west",
+          "length": 6.656781354376013,
+          "baseDiameter": 1.0472,
+          "start": [
+            -3.2271292485207104,
+            5.531,
+            0.3595656736458807
+          ],
+          "tip": [
+            -9.220740121005921,
+            7.589000000000003,
+            1.4583612974510691
+          ]
+        },
+        {
+          "id": "northwest",
+          "length": 7.70439617116804,
+          "baseDiameter": 0.75922,
+          "start": [
+            -3.7955064169378696,
+            8.162299999999998,
+            -0.31515126903163415
+          ],
+          "tip": [
+            -8.6858,
+            11.4698,
+            -4.633999999999998
+          ]
+        },
+        {
+          "id": "lantern",
+          "length": 12.300939365534617,
+          "baseDiameter": 1.1185999999999998,
+          "start": [
+            -3.8492803662721897,
+            6.6482,
+            0.10091862744651803
+          ],
+          "tip": [
+            5.6278,
+            12.660499999999995,
+            0.514
+          ]
+        },
+        {
+          "id": "southwest",
+          "length": 5.561983627980271,
+          "baseDiameter": 0.50932,
+          "start": [
+            -4.823508705325445,
+            5.972,
+            0.7854052107419208
+          ],
+          "tip": [
+            -7.349603351479292,
+            7.5008000000000035,
+            4.73238965134274
+          ]
+        },
+        {
+          "id": "northeast",
+          "length": 9.105612699668821,
+          "baseDiameter": 0.51408,
+          "start": [
+            -2.2915217381656805,
+            9.647,
+            0.634602006599909
+          ],
+          "tip": [
+            4.1158,
+            12.278299999999996,
+            -4.838000000000001
+          ]
+        },
+        {
+          "id": "south",
+          "length": 6.687728790566233,
+          "baseDiameter": 0.5355,
+          "start": [
+            0.8069241582840241,
+            6.3542,
+            1.4883105254893034
+          ],
+          "tip": [
+            5.31617916875,
+            7.897700000000003,
+            5.361344624999997
+          ]
+        },
+        {
+          "id": "westcrest",
+          "length": 7.658055727123207,
+          "baseDiameter": 0.7021,
+          "start": [
+            -3.3559916789940827,
+            9.8234,
+            -0.7864435878470643
+          ],
+          "tip": [
+            -9.6308,
+            13.3073,
+            0.514
+          ]
+        },
+        {
+          "id": "frontcrest",
+          "length": 6.6813389869686395,
+          "baseDiameter": 0.55454,
+          "start": [
+            -1.0036207226701181,
+            10.6613,
+            0.9574445951297224
+          ],
+          "tip": [
+            2.9943999999999997,
+            14.703800000000003,
+            3.6459999999999995
+          ]
+        },
+        {
+          "id": "east",
+          "length": 7.227554598548042,
+          "baseDiameter": 0.50932,
+          "start": [
+            2.816376225221894,
+            6.8393,
+            2.172678642552344
+          ],
+          "tip": [
+            8.773425808284026,
+            9.029599999999999,
+            -0.9226012416932179
+          ]
+        },
+        {
+          "id": "low",
+          "length": 4.416762728945936,
+          "baseDiameter": 0.6006328213353762,
+          "start": [
+            -2.7300447350961536,
+            3.6641,
+            0.5799761765760127
+          ],
+          "tip": [
+            -5.897998402958581,
+            4.9430000000000005,
+            -1.2755893334091948
+          ]
+        },
+        {
+          "id": "across",
+          "length": 8.875792317717721,
+          "baseDiameter": 0.52598,
+          "start": [
+            -3.4568,
+            11.954899999999999,
+            -1.0700000000000003
+          ],
+          "tip": [
+            3.5740000000000007,
+            16.291400000000003,
+            -2.69
+          ]
+        },
+        {
+          "id": "bend",
+          "length": 4.564526541324095,
+          "baseDiameter": 0.3689,
+          "start": [
+            -4.1624,
+            13.763,
+            -1.178
+          ],
+          "tip": [
+            -7.766000000000004,
+            16.0268,
+            -0.122
+          ]
+        },
+        {
+          "id": "stream",
+          "length": 7.21944715907032,
+          "baseDiameter": 0.7615999999999999,
+          "start": [
+            -3.8932979966346153,
+            6.8393,
+            0.07541492560878471
+          ],
+          "tip": [
+            -0.4266599836538465,
+            8.632699999999998,
+            5.531711018235094
+          ]
+        },
+        {
+          "id": "outer-west",
+          "length": 5.623651690139537,
+          "baseDiameter": 0.43554,
+          "start": [
+            -6.817137262241124,
+            6.8687,
+            1.2002780655154757
+          ],
+          "tip": [
+            -11.253420839349117,
+            9.132499999999999,
+            3.619139447229175
+          ]
+        },
+        {
+          "id": "eastern-arc",
+          "length": 9.014590610217288,
+          "baseDiameter": 0.46172,
+          "start": [
+            0.29797352958579904,
+            11.117,
+            1.2819954849795177
+          ],
+          "tip": [
+            7.9083999999999985,
+            13.968800000000002,
+            4.354000000000001
+          ]
+        },
+        {
+          "id": "north-sweep",
+          "length": 6.339673506058057,
+          "baseDiameter": 0.30463999999999997,
+          "start": [
+            -6.401461644304734,
+            10.8377,
+            -3.358800592171142
+          ],
+          "tip": [
+            -11.1176,
+            13.792399999999997,
+            -5.822000000000001
+          ]
+        },
+        {
+          "id": "high-fork",
+          "length": 3.8147308330915872,
+          "baseDiameter": 0.27846,
+          "start": [
+            -3.8221999999999996,
+            15.3506,
+            -1.0220000000000002
+          ],
+          "tip": [
+            -4.49,
+            18.687500000000004,
+            -0.998
+          ]
+        },
+        {
+          "id": "low-veiling",
+          "length": 3.5470918165462537,
+          "baseDiameter": 0.36651999999999996,
+          "start": [
+            -3.802200420673077,
+            5.0459,
+            -0.27968862013541196
+          ],
+          "tip": [
+            -6.070737858136093,
+            6.133700000000001,
+            2.020119766954939
+          ]
+        },
+        {
+          "id": "garden-sweep",
+          "length": 4.997268441944731,
+          "baseDiameter": 0.3379599999999999,
+          "start": [
+            2.7459753172337282,
+            7.6625,
+            2.6181605819014564
+          ],
+          "tip": [
+            2.89212836268491,
+            9.8381,
+            6.757966623406918
+          ]
+        }
+      ],
+      "decorations": [
+        {
+          "mountId": "prayer-02",
+          "kind": "plaque",
+          "pairedSilk": true,
+          "text": "平安喜乐"
+        },
+        {
+          "mountId": "southwest-02",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "stream-04",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "人间皆安"
+        },
+        {
+          "mountId": "low-veiling-05",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "家和岁安"
+        },
+        {
+          "mountId": "south-04",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "prayer-08",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "山河无恙"
+        },
+        {
+          "mountId": "eastern-arc-02",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "心愿如初"
+        },
+        {
+          "mountId": "west-05",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "south-02",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "平安喜乐"
+        },
+        {
+          "mountId": "eastern-arc-01",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "长乐未央"
+        },
+        {
+          "mountId": "west-01",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "east-02",
+          "kind": "bell",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "stream-05",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "万事顺遂"
+        },
+        {
+          "mountId": "prayer-04",
+          "kind": "knot",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "prayer-01",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "心愿如初"
+        },
+        {
+          "mountId": "west-02",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "prayer-07",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "平安喜乐"
+        },
+        {
+          "mountId": "stream-01",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "长乐未央"
+        },
+        {
+          "mountId": "east-01",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "garden-sweep-05",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "家和岁安"
+        },
+        {
+          "mountId": "low-01",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "万事顺遂"
+        },
+        {
+          "mountId": "stream-07",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "south-01",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "心愿如初"
+        },
+        {
+          "mountId": "low-veiling-01",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "岁岁常安"
+        },
+        {
+          "mountId": "east-04",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "low-02",
+          "kind": "bell",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "prayer-05",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "人间皆安"
+        },
+        {
+          "mountId": "outer-west-01",
+          "kind": "knot",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "eastern-arc-04",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "万事顺遂"
+        },
+        {
+          "mountId": "garden-sweep-01",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "low-04",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "心愿如初"
+        },
+        {
+          "mountId": "outer-west-02",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "岁岁常安"
+        },
+        {
+          "mountId": "west-04",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "garden-sweep-02",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "长乐未央"
+        },
+        {
+          "mountId": "outer-west-04",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "人间皆安"
+        },
+        {
+          "mountId": "stream-02",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "southwest-01",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "万事顺遂"
+        },
+        {
+          "mountId": "southwest-04",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "山河无恙"
+        },
+        {
+          "mountId": "garden-sweep-04",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "southwest-05",
+          "kind": "bell",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "west-07",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "平安喜乐"
+        },
+        {
+          "mountId": "south-05",
+          "kind": "knot",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "outer-west-05",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "人间皆安"
+        },
+        {
+          "mountId": "low-veiling-02",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "eastern-arc-05",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "万事顺遂"
+        },
+        {
+          "mountId": "east-05",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "山河无恙"
+        }
+      ],
+      "ornaments": {
+        "mounted": 46,
+        "available": 19,
+        "reserved": 18,
+        "contourFitted": 46,
+        "kinds": {
+          "plaque": 14,
+          "ribbon": 13,
+          "paper": 13,
+          "bell": 3,
+          "knot": 3
+        },
+        "triangles": 66566,
+        "playerPlaques": [],
+        "hangProgress": 1,
+        "hero": {
+          "id": "prayer-02",
+          "tie": [
+            1.3278136494416246,
+            6.109440520041949,
+            1.6812483611948663
+          ],
+          "animatedTie": [
+            1.348965849259619,
+            6.104487305402642,
+            1.6796917083373732
+          ],
+          "lowerY": 4.949440520041949
+        }
+      },
+      "paths": {
+        "routes": [
+          {
+            "name": "south-approach",
+            "completed": true,
+            "drift": 0,
+            "samples": 121,
+            "end": [
+              3.6000000000000005,
+              7.632783294297951e-17,
+              16.800000000000008
+            ]
+          },
+          {
+            "name": "south-bank",
+            "completed": true,
+            "drift": 0,
+            "samples": 157,
+            "end": [
+              -39,
+              0.762,
+              20.199999999999992
+            ]
+          },
+          {
+            "name": "west-forest",
+            "completed": true,
+            "drift": 0,
+            "samples": 138,
+            "end": [
+              -39.000000000000014,
+              0.7619999999999998,
+              20.2
+            ]
+          },
+          {
+            "name": "east-bank",
+            "completed": true,
+            "drift": 0,
+            "samples": 71,
+            "end": [
+              -16.100000000000005,
+              0.4720000000000002,
+              26.149999999999988
+            ]
+          },
+          {
+            "name": "south-gate",
+            "completed": true,
+            "drift": 0,
+            "samples": 4,
+            "end": [
+              3.6,
+              0,
+              12.000000000000005
+            ]
+          },
+          {
+            "name": "west-arch",
+            "completed": true,
+            "drift": 0,
+            "samples": 3,
+            "end": [
+              -13.300000000000004,
+              0,
+              5.45
+            ]
+          }
+        ],
+        "waterBlocked": true,
+        "lakeStop": 1.019999999999999,
+        "passed": true
+      },
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "benchmarks": [
+        {
+          "scenario": "canopy",
+          "quality": {
+            "selection": "balanced",
+            "active": "balanced",
+            "idle": false
+          },
+          "meanFps": 59.71006498445406,
+          "seconds": 2.4618965,
+          "lastWindow": {
+            "fps": 60.225189840272236,
+            "averageFrameMs": 16.60434782608698,
+            "frameP95Ms": 21,
+            "frameJitterMs": 7,
+            "renderMs": 0.560869565476542,
+            "drawCalls": 46,
+            "triangles": 840892,
+            "pixelRatio": 1,
+            "width": 1440,
+            "height": 900,
+            "geometries": 148,
+            "textures": 5,
+            "profile": "平衡",
+            "idle": false,
+            "frames": 46,
+            "elapsedMs": 763.8000000000011
+          },
+          "cameraMovement": 0,
+          "reflectionPasses": 0,
+          "reflectionSize": [
+            320,
+            180
+          ],
+          "particles": [
+            26,
+            12
+          ],
+          "tree": {
+            "level": "near",
+            "markCount": 87683,
+            "triangleCount": 513073
+          }
+        },
+        {
+          "scenario": "treeFull",
+          "quality": {
+            "selection": "balanced",
+            "active": "balanced",
+            "idle": false
+          },
+          "meanFps": 60.19787611317772,
+          "seconds": 2.458558499999999,
+          "lastWindow": {
+            "fps": 60,
+            "averageFrameMs": 16.666666666666668,
+            "frameP95Ms": 20.899999999999636,
+            "frameJitterMs": 6.799999999999272,
+            "renderMs": 0.8244444444775582,
+            "drawCalls": 93,
+            "triangles": 826460,
+            "pixelRatio": 1,
+            "width": 1440,
+            "height": 900,
+            "geometries": 148,
+            "textures": 5,
+            "profile": "平衡",
+            "idle": false,
+            "frames": 45,
+            "elapsedMs": 750
+          },
+          "cameraMovement": 0,
+          "reflectionPasses": 0,
+          "reflectionSize": [
+            320,
+            180
+          ],
+          "particles": [
+            26,
+            12
+          ],
+          "tree": {
+            "level": "mid",
+            "markCount": 64885,
+            "triangleCount": 399083
+          }
+        },
+        {
+          "scenario": "vista",
+          "quality": {
+            "selection": "balanced",
+            "active": "balanced",
+            "idle": false
+          },
+          "meanFps": 60.06710713443415,
+          "seconds": 2.463910899999999,
+          "lastWindow": {
+            "fps": 60.23307581511059,
+            "averageFrameMs": 16.602173913043494,
+            "frameP95Ms": 21,
+            "frameJitterMs": 7,
+            "renderMs": 0.6391304349931686,
+            "drawCalls": 122,
+            "triangles": 733427,
+            "pixelRatio": 1,
+            "width": 1440,
+            "height": 900,
+            "geometries": 155,
+            "textures": 5,
+            "profile": "平衡",
+            "idle": false,
+            "frames": 46,
+            "elapsedMs": 763.7000000000007
+          },
+          "cameraMovement": 0,
+          "reflectionPasses": 0,
+          "reflectionSize": [
+            320,
+            180
+          ],
+          "particles": [
+            26,
+            12
+          ],
+          "tree": {
+            "level": "far",
+            "markCount": 38581,
+            "triangleCount": 151820
+          }
+        }
+      ]
+    },
+    "3": {
+      "branches": [
+        {
+          "id": "heart",
+          "length": 18.15383270795383,
+          "baseDiameter": 2.2,
+          "start": [
+            -2.6,
+            -0.23,
+            0.67
+          ],
+          "tip": [
+            -2.7511999999999994,
+            16.6442,
+            -0.506
+          ]
+        },
+        {
+          "id": "prayer",
+          "length": 10.2438397746429,
+          "baseDiameter": 1.4267078414410745,
+          "start": [
+            -2.934017955029586,
+            4.502,
+            0.518595120619026
+          ],
+          "tip": [
+            6.250250523076925,
+            7.794799999999999,
+            2.6942466599908963
+          ]
+        },
+        {
+          "id": "west",
+          "length": 6.656781354376013,
+          "baseDiameter": 1.0472,
+          "start": [
+            -3.2271292485207104,
+            5.531,
+            0.3595656736458807
+          ],
+          "tip": [
+            -9.220740121005921,
+            7.589000000000003,
+            1.4583612974510691
+          ]
+        },
+        {
+          "id": "northwest",
+          "length": 7.70439617116804,
+          "baseDiameter": 0.75922,
+          "start": [
+            -3.7955064169378696,
+            8.162299999999998,
+            -0.31515126903163415
+          ],
+          "tip": [
+            -8.6858,
+            11.4698,
+            -4.633999999999998
+          ]
+        },
+        {
+          "id": "lantern",
+          "length": 12.300939365534617,
+          "baseDiameter": 1.1185999999999998,
+          "start": [
+            -3.8492803662721897,
+            6.6482,
+            0.10091862744651803
+          ],
+          "tip": [
+            5.6278,
+            12.660499999999995,
+            0.514
+          ]
+        },
+        {
+          "id": "southwest",
+          "length": 5.561983627980271,
+          "baseDiameter": 0.50932,
+          "start": [
+            -4.823508705325445,
+            5.972,
+            0.7854052107419208
+          ],
+          "tip": [
+            -7.349603351479292,
+            7.5008000000000035,
+            4.73238965134274
+          ]
+        },
+        {
+          "id": "northeast",
+          "length": 9.105612699668821,
+          "baseDiameter": 0.51408,
+          "start": [
+            -2.2915217381656805,
+            9.647,
+            0.634602006599909
+          ],
+          "tip": [
+            4.1158,
+            12.278299999999996,
+            -4.838000000000001
+          ]
+        },
+        {
+          "id": "south",
+          "length": 6.687728790566233,
+          "baseDiameter": 0.5355,
+          "start": [
+            0.8069241582840241,
+            6.3542,
+            1.4883105254893034
+          ],
+          "tip": [
+            5.31617916875,
+            7.897700000000003,
+            5.361344624999997
+          ]
+        },
+        {
+          "id": "westcrest",
+          "length": 7.658055727123207,
+          "baseDiameter": 0.7021,
+          "start": [
+            -3.3559916789940827,
+            9.8234,
+            -0.7864435878470643
+          ],
+          "tip": [
+            -9.6308,
+            13.3073,
+            0.514
+          ]
+        },
+        {
+          "id": "frontcrest",
+          "length": 6.6813389869686395,
+          "baseDiameter": 0.55454,
+          "start": [
+            -1.0036207226701181,
+            10.6613,
+            0.9574445951297224
+          ],
+          "tip": [
+            2.9943999999999997,
+            14.703800000000003,
+            3.6459999999999995
+          ]
+        },
+        {
+          "id": "east",
+          "length": 7.227554598548042,
+          "baseDiameter": 0.50932,
+          "start": [
+            2.816376225221894,
+            6.8393,
+            2.172678642552344
+          ],
+          "tip": [
+            8.773425808284026,
+            9.029599999999999,
+            -0.9226012416932179
+          ]
+        },
+        {
+          "id": "low",
+          "length": 10.97215369419217,
+          "baseDiameter": 1.38,
+          "start": [
+            -2.7300447350961536,
+            3.6641,
+            0.5799761765760127
+          ],
+          "tip": [
+            -11.879999999999999,
+            6.849999999999996,
+            -3.249999999999999
+          ]
+        },
+        {
+          "id": "across",
+          "length": 8.875792317717721,
+          "baseDiameter": 0.52598,
+          "start": [
+            -3.4568,
+            11.954899999999999,
+            -1.0700000000000003
+          ],
+          "tip": [
+            3.5740000000000007,
+            16.291400000000003,
+            -2.69
+          ]
+        },
+        {
+          "id": "bend",
+          "length": 4.564526541324095,
+          "baseDiameter": 0.3689,
+          "start": [
+            -4.1624,
+            13.763,
+            -1.178
+          ],
+          "tip": [
+            -7.766000000000004,
+            16.0268,
+            -0.122
+          ]
+        },
+        {
+          "id": "stream",
+          "length": 7.21944715907032,
+          "baseDiameter": 0.7615999999999999,
+          "start": [
+            -3.8932979966346153,
+            6.8393,
+            0.07541492560878471
+          ],
+          "tip": [
+            -0.4266599836538465,
+            8.632699999999998,
+            5.531711018235094
+          ]
+        },
+        {
+          "id": "outer-west",
+          "length": 5.623651690139537,
+          "baseDiameter": 0.43554,
+          "start": [
+            -6.817137262241124,
+            6.8687,
+            1.2002780655154757
+          ],
+          "tip": [
+            -11.253420839349117,
+            9.132499999999999,
+            3.619139447229175
+          ]
+        },
+        {
+          "id": "eastern-arc",
+          "length": 9.014590610217288,
+          "baseDiameter": 0.46172,
+          "start": [
+            0.29797352958579904,
+            11.117,
+            1.2819954849795177
+          ],
+          "tip": [
+            7.9083999999999985,
+            13.968800000000002,
+            4.354000000000001
+          ]
+        },
+        {
+          "id": "north-sweep",
+          "length": 6.339673506058057,
+          "baseDiameter": 0.30463999999999997,
+          "start": [
+            -6.401461644304734,
+            10.8377,
+            -3.358800592171142
+          ],
+          "tip": [
+            -11.1176,
+            13.792399999999997,
+            -5.822000000000001
+          ]
+        },
+        {
+          "id": "high-fork",
+          "length": 3.8147308330915872,
+          "baseDiameter": 0.27846,
+          "start": [
+            -3.8221999999999996,
+            15.3506,
+            -1.0220000000000002
+          ],
+          "tip": [
+            -4.49,
+            18.687500000000004,
+            -0.998
+          ]
+        },
+        {
+          "id": "low-veiling",
+          "length": 3.708044533806383,
+          "baseDiameter": 0.36651999999999996,
+          "start": [
+            -5.21,
+            4.72,
+            -1.05
+          ],
+          "tip": [
+            -7.94,
+            5.849999999999995,
+            0.82
+          ]
+        },
+        {
+          "id": "garden-sweep",
+          "length": 4.997268441944731,
+          "baseDiameter": 0.3379599999999999,
+          "start": [
+            2.7459753172337282,
+            7.6625,
+            2.6181605819014564
+          ],
+          "tip": [
+            2.89212836268491,
+            9.8381,
+            6.757966623406918
+          ]
+        },
+        {
+          "id": "mid-west-fan",
+          "length": 7.929562172359247,
+          "baseDiameter": 1.04,
+          "start": [
+            -3.8932979966346153,
+            6.8393,
+            0.07541492560878471
+          ],
+          "tip": [
+            -10.369999999999997,
+            8.190000000000001,
+            4.209999999999999
+          ]
+        },
+        {
+          "id": "mid-east-arc",
+          "length": 11.030349293231394,
+          "baseDiameter": 0.84,
+          "start": [
+            -3.3559916789940827,
+            9.8234,
+            -0.7864435878470643
+          ],
+          "tip": [
+            6.97,
+            11.960000000000003,
+            -2.4700000000000006
+          ]
+        },
+        {
+          "id": "mid-north-arc",
+          "length": 8.189638032052112,
+          "baseDiameter": 0.63,
+          "start": [
+            -3.4568,
+            11.954899999999999,
+            -1.0700000000000003
+          ],
+          "tip": [
+            -7.8900000000000015,
+            14.120000000000005,
+            -7.3199999999999985
+          ]
+        },
+        {
+          "id": "crown-east",
+          "length": 8.458043277257204,
+          "baseDiameter": 0.37,
+          "start": [
+            -4.1624,
+            13.763,
+            -1.178
+          ],
+          "tip": [
+            2.13,
+            17.41,
+            1.6099999999999999
+          ]
+        },
+        {
+          "id": "crown-north",
+          "length": 6.932204352448378,
+          "baseDiameter": 0.39,
+          "start": [
+            -4.1624,
+            13.763,
+            -1.178
+          ],
+          "tip": [
+            -1.25,
+            18.110000000000003,
+            -5.170000000000002
+          ]
+        },
+        {
+          "id": "crown-front",
+          "length": 7.37495711937003,
+          "baseDiameter": 0.236,
+          "start": [
+            -3.8221999999999996,
+            15.3506,
+            -1.0220000000000002
+          ],
+          "tip": [
+            -4.13,
+            18.079999999999995,
+            4.42
+          ]
+        },
+        {
+          "id": "crown-west",
+          "length": 6.413905825677158,
+          "baseDiameter": 0.168,
+          "start": [
+            -5.951599999999999,
+            15.1007,
+            -0.65
+          ],
+          "tip": [
+            -10.320000000000002,
+            16.94,
+            2.270000000000001
+          ]
+        },
+        {
+          "id": "crown-back-east",
+          "length": 6.066057157252296,
+          "baseDiameter": 0.21,
+          "start": [
+            0.3483999999999998,
+            15.674000000000001,
+            -1.8619999999999997
+          ],
+          "tip": [
+            4.8199999999999985,
+            17.250000000000004,
+            -4.5
+          ]
+        },
+        {
+          "id": "crown-tip",
+          "length": 5.273909825401869,
+          "baseDiameter": 0.15,
+          "start": [
+            -4.741999999999999,
+            16.7912,
+            -1.37
+          ],
+          "tip": [
+            -1.5200000000000005,
+            19.45,
+            0.7499999999999998
+          ]
+        }
+      ],
+      "decorations": [
+        {
+          "mountId": "prayer-02",
+          "kind": "plaque",
+          "pairedSilk": true,
+          "text": "平安喜乐"
+        },
+        {
+          "mountId": "southwest-02",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "garden-sweep-04",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "人间皆安"
+        },
+        {
+          "mountId": "south-04",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "家和岁安"
+        },
+        {
+          "mountId": "prayer-08",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "west-05",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "山河无恙"
+        },
+        {
+          "mountId": "south-02",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "心愿如初"
+        },
+        {
+          "mountId": "outer-west-01",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "stream-01",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "平安喜乐"
+        },
+        {
+          "mountId": "west-01",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "长乐未央"
+        },
+        {
+          "mountId": "east-02",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "stream-05",
+          "kind": "bell",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "low-veiling-01",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "万事顺遂"
+        },
+        {
+          "mountId": "prayer-04",
+          "kind": "knot",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "stream-02",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "心愿如初"
+        },
+        {
+          "mountId": "prayer-01",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "stream-04",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "平安喜乐"
+        },
+        {
+          "mountId": "eastern-arc-05",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "长乐未央"
+        },
+        {
+          "mountId": "west-02",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "prayer-07",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "家和岁安"
+        },
+        {
+          "mountId": "east-01",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "万事顺遂"
+        },
+        {
+          "mountId": "outer-west-02",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "south-01",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "心愿如初"
+        },
+        {
+          "mountId": "low-veiling-05",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "岁岁常安"
+        },
+        {
+          "mountId": "east-04",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "outer-west-04",
+          "kind": "bell",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "prayer-05",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "人间皆安"
+        },
+        {
+          "mountId": "outer-west-05",
+          "kind": "knot",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "low-veiling-02",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "万事顺遂"
+        },
+        {
+          "mountId": "garden-sweep-05",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "garden-sweep-02",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "心愿如初"
+        },
+        {
+          "mountId": "stream-07",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "岁岁常安"
+        },
+        {
+          "mountId": "west-04",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "southwest-01",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "长乐未央"
+        },
+        {
+          "mountId": "eastern-arc-01",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "人间皆安"
+        },
+        {
+          "mountId": "eastern-arc-02",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "southwest-04",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "万事顺遂"
+        },
+        {
+          "mountId": "southwest-05",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "山河无恙"
+        },
+        {
+          "mountId": "garden-sweep-01",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "west-07",
+          "kind": "bell",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "low-veiling-04",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "平安喜乐"
+        },
+        {
+          "mountId": "south-05",
+          "kind": "knot",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "eastern-arc-04",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "人间皆安"
+        },
+        {
+          "mountId": "east-05",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "low-01",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "万事顺遂"
+        },
+        {
+          "mountId": "low-02",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "low-04",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "心愿如初"
+        },
+        {
+          "mountId": "low-05",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "岁岁常安"
+        },
+        {
+          "mountId": "mid-west-fan-01",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "平安喜乐"
+        },
+        {
+          "mountId": "mid-west-fan-02",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "mid-west-fan-04",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "人间皆安"
+        },
+        {
+          "mountId": "mid-west-fan-05",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "家和岁安"
+        },
+        {
+          "mountId": "mid-west-fan-07",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "万事顺遂"
+        },
+        {
+          "mountId": "mid-west-fan-08",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "mid-east-arc-01",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "心愿如初"
+        },
+        {
+          "mountId": "mid-east-arc-02",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "mid-east-arc-04",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "平安喜乐"
+        },
+        {
+          "mountId": "mid-east-arc-05",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "长乐未央"
+        },
+        {
+          "mountId": "mid-east-arc-07",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "人间皆安"
+        },
+        {
+          "mountId": "mid-east-arc-08",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "mid-north-arc-01",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "万事顺遂"
+        },
+        {
+          "mountId": "mid-north-arc-02",
+          "kind": "ribbon",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "mid-north-arc-04",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "心愿如初"
+        },
+        {
+          "mountId": "mid-north-arc-05",
+          "kind": "plaque",
+          "pairedSilk": false,
+          "text": "岁岁常安"
+        },
+        {
+          "mountId": "mid-north-arc-07",
+          "kind": "bell",
+          "pairedSilk": false,
+          "text": ""
+        },
+        {
+          "mountId": "mid-north-arc-08",
+          "kind": "paper",
+          "pairedSilk": false,
+          "text": "长乐未央"
+        }
+      ],
+      "ornaments": {
+        "mounted": 66,
+        "available": 25,
+        "reserved": 25,
+        "contourFitted": 66,
+        "kinds": {
+          "plaque": 25,
+          "ribbon": 19,
+          "paper": 15,
+          "bell": 4,
+          "knot": 3
+        },
+        "triangles": 97914,
+        "playerPlaques": [],
+        "hangProgress": 1,
+        "hero": {
+          "id": "prayer-02",
+          "tie": [
+            1.3278136494416246,
+            6.109440520041949,
+            1.6812483611948663
+          ],
+          "animatedTie": [
+            1.348965849259619,
+            6.104487305402642,
+            1.6796917083373732
+          ],
+          "lowerY": 4.949440520041949
+        }
+      },
+      "paths": {
+        "routes": [
+          {
+            "name": "south-approach",
+            "completed": true,
+            "drift": 0,
+            "samples": 121,
+            "end": [
+              3.6000000000000005,
+              7.632783294297951e-17,
+              16.800000000000008
+            ]
+          },
+          {
+            "name": "south-bank",
+            "completed": true,
+            "drift": 0,
+            "samples": 157,
+            "end": [
+              -39,
+              0.762,
+              20.199999999999992
+            ]
+          },
+          {
+            "name": "west-forest",
+            "completed": true,
+            "drift": 0,
+            "samples": 138,
+            "end": [
+              -39.000000000000014,
+              0.7619999999999998,
+              20.2
+            ]
+          },
+          {
+            "name": "east-bank",
+            "completed": true,
+            "drift": 0,
+            "samples": 71,
+            "end": [
+              -16.100000000000005,
+              0.4720000000000002,
+              26.149999999999988
+            ]
+          },
+          {
+            "name": "south-gate",
+            "completed": true,
+            "drift": 0,
+            "samples": 4,
+            "end": [
+              3.6,
+              0,
+              12.000000000000005
+            ]
+          },
+          {
+            "name": "west-arch",
+            "completed": true,
+            "drift": 0,
+            "samples": 3,
+            "end": [
+              -13.300000000000004,
+              0,
+              5.45
+            ]
+          }
+        ],
+        "waterBlocked": true,
+        "lakeStop": 1.019999999999999,
+        "passed": true
+      },
+      "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "benchmarks": [
+        {
+          "scenario": "canopy",
+          "quality": {
+            "selection": "balanced",
+            "active": "balanced",
+            "idle": false
+          },
+          "meanFps": 59.91599532899797,
+          "seconds": 2.4534349999999976,
+          "lastWindow": {
+            "fps": 60,
+            "averageFrameMs": 16.666666666666668,
+            "frameP95Ms": 21.099999999999454,
+            "frameJitterMs": 7.099999999999454,
+            "renderMs": 0.6955555554893281,
+            "drawCalls": 46,
+            "triangles": 1041035,
+            "pixelRatio": 1,
+            "width": 1440,
+            "height": 900,
+            "geometries": 148,
+            "textures": 5,
+            "profile": "平衡",
+            "idle": false,
+            "frames": 45,
+            "elapsedMs": 750
+          },
+          "cameraMovement": 0,
+          "reflectionPasses": 0,
+          "reflectionSize": [
+            320,
+            180
+          ],
+          "particles": [
+            26,
+            12
+          ],
+          "tree": {
+            "level": "near",
+            "markCount": 115028,
+            "triangleCount": 681868
+          }
+        },
+        {
+          "scenario": "treeFull",
+          "quality": {
+            "selection": "balanced",
+            "active": "balanced",
+            "idle": false
+          },
+          "meanFps": 59.62674872172628,
+          "seconds": 2.4653364999999976,
+          "lastWindow": {
+            "fps": 59.65503825703538,
+            "averageFrameMs": 16.763043478260876,
+            "frameP95Ms": 21,
+            "frameJitterMs": 7,
+            "renderMs": 0.7434782611773066,
+            "drawCalls": 94,
+            "triangles": 958000,
+            "pixelRatio": 1,
+            "width": 1440,
+            "height": 900,
+            "geometries": 148,
+            "textures": 5,
+            "profile": "平衡",
+            "idle": false,
+            "frames": 46,
+            "elapsedMs": 771.1000000000004
+          },
+          "cameraMovement": 0,
+          "reflectionPasses": 0,
+          "reflectionSize": [
+            320,
+            180
+          ],
+          "particles": [
+            26,
+            12
+          ],
+          "tree": {
+            "level": "mid",
+            "markCount": 75919,
+            "triangleCount": 486323
+          }
+        },
+        {
+          "scenario": "vista",
+          "quality": {
+            "selection": "balanced",
+            "active": "balanced",
+            "idle": false
+          },
+          "meanFps": 60.13564081371816,
+          "seconds": 2.461102899999998,
+          "lastWindow": {
+            "fps": 59.99200106652444,
+            "averageFrameMs": 16.668888888888898,
+            "frameP95Ms": 21,
+            "frameJitterMs": 7,
+            "renderMs": 1.079999999784761,
+            "drawCalls": 122,
+            "triangles": 811703,
+            "pixelRatio": 1,
+            "width": 1440,
+            "height": 900,
+            "geometries": 155,
+            "textures": 5,
+            "profile": "平衡",
+            "idle": false,
+            "frames": 45,
+            "elapsedMs": 750.1000000000004
+          },
+          "cameraMovement": 0,
+          "reflectionPasses": 0,
+          "reflectionSize": [
+            320,
+            180
+          ],
+          "particles": [
+            26,
+            12
+          ],
+          "tree": {
+            "level": "far",
+            "markCount": 46010,
+            "triangleCount": 198748
+          }
+        }
+      ]
+    }
+  },
+  "fileList": [
+    {
+      "file": "tree-2-01-full.png",
+      "bytes": 1893417,
+      "sha256": "9667e0bb16e83d71ae7e89f677d972bef2cf090bf682d7d68a09c814c326c3f1"
+    },
+    {
+      "file": "tree-2-02-back.png",
+      "bytes": 2084812,
+      "sha256": "5b27f1e6593ce559511b18d215d8901198529b60b685b0d33266c6aeb6ecc4a5"
+    },
+    {
+      "file": "tree-2-03-canopy.png",
+      "bytes": 1858719,
+      "sha256": "324f8eeaba5c15d0a52cd7d8d8753bdd600934347273463164996c3c983fed99"
+    },
+    {
+      "file": "tree-2-04-plaques.png",
+      "bytes": 1941701,
+      "sha256": "8cd463d1a0d5b38f94754e75ff5d46408fded1c0d9877e39e74198ded1f41ac2"
+    },
+    {
+      "file": "tree-3-01-full.png",
+      "bytes": 1883460,
+      "sha256": "32daf0b98bdb1e1c39653b1d4a8c4f06fc04582b0b81e2e1c08d51dff05f8471"
+    },
+    {
+      "file": "tree-3-02-back.png",
+      "bytes": 2196644,
+      "sha256": "6dd3f694fee10bda4db31de706b12b4df6ab1c9232a53367c21def1c06a331e3"
+    },
+    {
+      "file": "tree-3-03-canopy.png",
+      "bytes": 1952576,
+      "sha256": "7e5867862618cc37c9e48d72b9563384cbc1f821874c5351741db957dbfbf11e"
+    },
+    {
+      "file": "tree-3-04-plaques.png",
+      "bytes": 1942977,
+      "sha256": "e08869689fdf98bba1fea498213079df3856cfd08aa70715506d2be4cc3e05ee"
+    },
+    {
+      "file": "tree-3-05-portrait.png",
+      "bytes": 1664228,
+      "sha256": "7c28effb6d7711823a43613154445ee50584af09fecb6f64cbb171ca03058d0e"
+    }
+  ],
+  "copyVerified": true,
+  "runtimeErrors": []
+}

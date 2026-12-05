@@ -1,3 +1,4 @@
+import { Vector3 } from 'three';
 import { createBrushTexture } from './brushes.js';
 import { createCamera } from './camera.js';
 import { bakeDapple, LAND_LIGHT } from './dapple.js';
@@ -25,16 +26,25 @@ import { createWildGrove } from './scene/wild-grove.js';
 import { createWind } from './wind.js';
 import { createSoundscape } from './soundscape.js';
 import { createWishes } from './wishes.js';
+import { placeSceneTree, placedTreeShade, readCourtyardWorkshopTrees, readSceneTreeScale, saveSceneTreeScale,
+  sceneTreeScaleRange } from './tree-workshop.js';
 
 const canvas = document.querySelector('#scene-canvas');
 const params = new URLSearchParams(window.location.search);
 const inNursery = params.get('scene') === 'nursery';
 const inShrine = params.get('scene') === 'shrine';
+const sceneId = inShrine ? 'shrine' : 'courtyard';
 const requestedTree = params.get('tree');
 const treeVersion = ['1', '2', '3'].includes(requestedTree) ? Number(requestedTree) : 4;
 const treeLabel = ['①', '②', '③', '④'][treeVersion - 1];
-document.querySelector('#tree-version').textContent = `${inShrine ? '春日神林 · ' : ''}古树${treeLabel}版`;
-document.querySelector('[data-view="treeFull"]').textContent = `古树${treeLabel}全景`;
+const workshopEntry = !inNursery && requestedTree
+  ? readCourtyardWorkshopTrees().find(({ key, legacyKey }) => requestedTree === key || requestedTree === legacyKey)
+  : null;
+const workshopTree = workshopEntry?.tree;
+const treeKey = workshopEntry?.key ?? treeVersion;
+const treeName = workshopTree?.name ?? `古树${treeLabel}版`;
+document.querySelector('#tree-version').textContent = `${inShrine ? '春日神林 · ' : ''}${treeName}`;
+document.querySelector('[data-view="treeFull"]').textContent = workshopTree ? '许愿树全景' : `古树${treeLabel}全景`;
 if (inShrine) {
   document.title = '祈愿之树 · 春日神林';
   document.querySelector('#courtyard-nav').hidden = true;
@@ -44,24 +54,65 @@ if (inShrine) {
   canvas.ariaLabel = '实时春日神林场景';
 }
 
-function mountTreePicker(cameraControls) {
+function mountTreePicker(cameraControls, scale, setScale) {
   const dialog = document.querySelector('#tree-picker');
   const options = document.querySelector('#tree-options');
-  for (const [version, name, description] of [[3, '古树③', '曲干长枝'], [4, '古树④', '挺拔华盖']]) {
-    const url = new URL(location.href);
-    url.searchParams.set('tree', version);
-    url.searchParams.set('view', 'treeFull');
-    const link = document.createElement('a');
-    link.href = url.href;
-    const title = document.createElement('strong');
-    title.textContent = name;
-    const caption = document.createElement('span');
-    caption.textContent = description;
-    link.append(title, caption);
-    if (version === treeVersion) link.setAttribute('aria-current', 'true');
-    options.append(link);
+  const slider = document.querySelector('#tree-scale');
+  const number = document.querySelector('#tree-scale-value');
+  const status = document.querySelector('#tree-scale-status');
+  const { min, max } = sceneTreeScaleRange;
+  for (const control of [slider, number]) {
+    control.min = min;
+    control.max = max;
   }
+  function showScale(value, updateNumber = true) {
+    slider.value = value;
+    slider.setAttribute('aria-valuetext', `${slider.value}%`);
+    if (updateNumber) number.value = slider.value;
+  }
+  showScale(scale);
+  const commitScale = () => {
+    const value = number.valueAsNumber;
+    const next = Number.isFinite(value) ? Math.round(Math.min(max, Math.max(min, value))) : slider.valueAsNumber;
+    showScale(next);
+    status.textContent = setScale(next, true) ? '' : '暂时无法保存比例。';
+    status.hidden = !status.textContent;
+  };
+  slider.addEventListener('input', () => {
+    showScale(slider.valueAsNumber);
+    setScale(slider.valueAsNumber);
+  });
+  slider.addEventListener('change', commitScale);
+  number.addEventListener('input', () => {
+    const value = number.valueAsNumber;
+    if (!Number.isInteger(value) || value < min || value > max) return;
+    showScale(value, false);
+    setScale(value);
+  });
+  number.addEventListener('blur', commitScale);
+  number.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return;
+    event.preventDefault();
+    commitScale();
+  });
+  dialog.addEventListener('close', commitScale);
   document.querySelector('#tree-picker-open').onclick = () => {
+    const shapes = [[3, '古树③', '曲干长枝'], [4, '古树④', '挺拔华盖']];
+    for (const { key, tree } of readCourtyardWorkshopTrees()) shapes.push([key, tree.name, '林场树形']);
+    options.replaceChildren(...shapes.map(([key, name, description]) => {
+      const url = new URL(location.href);
+      url.searchParams.set('tree', key);
+      url.searchParams.set('view', 'treeFull');
+      const link = document.createElement('a');
+      link.href = url.href;
+      const title = document.createElement('strong');
+      title.textContent = name;
+      const caption = document.createElement('span');
+      caption.textContent = description;
+      link.append(title, caption);
+      if (key === treeKey) link.setAttribute('aria-current', 'true');
+      return link;
+    }));
     cameraControls.releaseLook();
     dialog.showModal();
   };
@@ -74,10 +125,9 @@ function mountTreePicker(cameraControls) {
 
 function mountScenePicker(cameraControls) {
   const dialog = document.querySelector('#scene-picker');
-  const current = inShrine ? 'shrine' : 'courtyard';
   for (const link of dialog.querySelectorAll('[data-scene-option]')) {
     const id = link.dataset.sceneOption;
-    if (id === current) {
+    if (id === sceneId) {
       link.setAttribute('aria-current', 'true');
       link.onclick = (event) => {
         event.preventDefault();
@@ -143,17 +193,65 @@ function start(shrineModule) {
   let lotus;
   let shrine;
   let monk;
+  let shadowVolumes;
+  let dapple;
+  let landDapple;
+  let sceneTreeScale = readSceneTreeScale(sceneId, treeKey);
+  let shadedScale = sceneTreeScale;
+  let savedScale = sceneTreeScale;
+
+  function bakeLandShade(treeShade) {
+    return bakeDapple([...grove.shadowLeaves, ...treeShade.filter((_, index) => index % 5 === 0)],
+      SCENE_SEED + 10, shadowVolumes, LAND_LIGHT);
+  }
+
+  function setSceneScale(scale, commit = false) {
+    if (scale !== sceneTreeScale) {
+      sceneTreeScale = scale;
+      placeSceneTree(tree, workshopTree, scale / 100);
+      navigation.setTreeScale(tree.group.scale.x);
+      activity();
+    }
+    if (!commit) return true;
+    if (scale !== shadedScale) {
+      const treeShade = placedTreeShade(tree);
+      for (const [texture, next] of [[dapple, bakeDapple(treeShade, SCENE_SEED + 2, shadowVolumes)],
+        [landDapple, bakeLandShade(treeShade)]]) {
+        texture.image.data.set(next.image.data);
+        texture.needsUpdate = true;
+        next.dispose();
+      }
+      water?.setTreeScale(tree.group.scale);
+      shadedScale = scale;
+      activity();
+    }
+    if (scale === savedScale) return true;
+    if (!saveSceneTreeScale(sceneId, treeKey, scale)) return false;
+    savedScale = scale;
+    return true;
+  }
+
   try {
     const brushTexture = createBrushTexture(SCENE_SEED + 1);
     graphics = createRenderer(canvas, brushTexture, { shrine: inShrine });
-    painter = createPainterMaterials(brushTexture, { shrine: inShrine });
-    tree = createTree(painter.materials, SCENE_SEED, { simplifyDistantMarks: true, version: treeVersion });
-    let shadowVolumes, colliders, floorPatches, connections, navigationLayout, garden;
+    painter = createPainterMaterials(brushTexture, { shrine: inShrine, referenceTree: Boolean(workshopTree) });
+    const treeMaterials = workshopTree
+      ? { treeBark: painter.materials.referenceBark, treeFoliage: painter.materials.referenceFoliage }
+      : painter.materials;
+    const treeSeed = workshopTree?.seed ?? SCENE_SEED;
+    tree = createTree(treeMaterials, treeSeed, {
+      simplifyDistantMarks: true, version: treeVersion,
+      ...(workshopTree && { design: workshopTree.design, reference: workshopTree.reference, reserveWishes: true }),
+    });
+    placeSceneTree(tree, workshopTree, sceneTreeScale / 100);
+    const treeShade = placedTreeShade(tree);
+    let colliders, floorPatches, connections, navigationLayout, garden;
     if (shrineModule) {
       shrine = shrineModule.createShrineScene(painter.materials, SCENE_SEED + 72, tree.trunkRingAt(2.56));
       ({ shadowVolumes, colliders, floorPatches } = shrine);
       navigationLayout = shrine.navigation;
       painter.setLanternLight(shrine.light);
+      tree.group.add(shrine.trunkDecor);
       graphics.scene.add(shrine.group);
     } else {
       garden = createCourtyard(painter.materials, SCENE_SEED + 3);
@@ -162,6 +260,7 @@ function start(shrineModule) {
       terrain = createWorldTerrain(painter.materials, SCENE_SEED + 7);
       mountains = createMountainLayers(brushTexture);
       water = createPainterlyWater({ brushTexture, wind, renderer: graphics.renderer, seed: SCENE_SEED + 9, treeVersion });
+      water.setTreeScale(tree.group.scale);
       lotus = createLotus(SCENE_SEED + 11);
       shadowVolumes = [...temple.shadowVolumes, ...enclosure.shadowVolumes];
       colliders = [...temple.colliders, ...enclosure.colliders, ...garden.colliders];
@@ -174,6 +273,7 @@ function start(shrineModule) {
     }
     grove = createWildGrove(painter.materials, SCENE_SEED + 8, wind, shrine?.groveLayout);
     navigation = createNavigation([...colliders, ...grove.colliders], floorPatches, navigationLayout);
+    navigation.setTreeScale(tree.group.scale.x);
     cameraControls = createCamera(canvas, navigation, treeVersion, shrineModule?.shrineViews);
     architecture = {
       colliders: colliders.length,
@@ -181,7 +281,7 @@ function start(shrineModule) {
       shadowVolumes: shadowVolumes.length,
       connections,
     };
-    const dapple = bakeDapple(tree.shadowLeaves, SCENE_SEED + 2, shadowVolumes);
+    dapple = bakeDapple(treeShade, SCENE_SEED + 2, shadowVolumes);
     painter.setDapple(dapple);
     if (garden) {
       monk = createCourtyardMonk(brushTexture, dapple, garden.teaSeat);
@@ -189,11 +289,14 @@ function start(shrineModule) {
       cameraControls.setViewAnchor('monk', monk.position);
       graphics.scene.add(monk.group);
     }
-    painter.setLandDapple(bakeDapple([...grove.shadowLeaves, ...tree.shadowLeaves.filter((_, index) => index % 5 === 0)],
-      SCENE_SEED + 10, shadowVolumes, LAND_LIGHT));
-    offerings = createOfferings(tree.mountPoints, SCENE_SEED + 4, wind, brushTexture, dapple, treeVersion, tree.ribbonSpans);
+    landDapple = bakeLandShade(treeShade);
+    painter.setLandDapple(landDapple);
+    offerings = createOfferings(tree.mountPoints, treeSeed + 4, wind, brushTexture, dapple, treeVersion, tree.ribbonSpans,
+      { referenceSilk: Boolean(workshopTree?.reference), transformed: true });
+    tree.group.add(offerings.group);
+    tree.group.updateMatrixWorld(true);
     fallingLeaves = createFallingLeaves(painter.materials.foliage, SCENE_SEED + 5, wind);
-    graphics.scene.add(tree.group, offerings.group, fallingLeaves.mesh, grove.group);
+    graphics.scene.add(tree.group, fallingLeaves.mesh, grove.group);
   } catch (error) {
     console.error(error);
     ui.setError(error.message || '三维场景加载失败。');
@@ -202,7 +305,7 @@ function start(shrineModule) {
 
   const { renderer, scene } = graphics;
   const { camera } = cameraControls;
-  mountTreePicker(cameraControls);
+  mountTreePicker(cameraControls, sceneTreeScale, setSceneScale);
   mountScenePicker(cameraControls);
   if (params.has('view')) cameraControls.setView(params.get('view'), { instant: true });
   ui.setActiveView(cameraControls.currentView());
@@ -230,7 +333,13 @@ function start(shrineModule) {
     for (const part of [graphics, painter, water, mountains, offerings]) part?.setIllustrated(illustrated);
     if (lotus) lotus.visible = illustrated;
   }
-  const wishes = createWishes({ offerings, treeVersion, cameraControls, chime: sound.chime, sceneId: shrine ? 'shrine' : undefined,
+  const wishes = createWishes({ offerings, treeVersion, treeKey, cameraControls, chime: sound.chime, sceneId: shrine ? 'shrine' : undefined,
+    previousTreeKey: workshopEntry?.legacyKey,
+    worldMount: point => ({
+      ...point,
+      position: tree.group.localToWorld(new Vector3(...point.position)).toArray(),
+      tangent: new Vector3(...point.tangent).transformDirection(tree.group.matrixWorld).toArray(),
+    }),
     notice: experience.notice, reducedMotion, syncCamera() {
       ui.setActiveView(cameraControls.currentView());
       ui.setWalking(cameraControls.isWalking());
@@ -405,6 +514,9 @@ function start(shrineModule) {
     camera: { position: camera.position.toArray(), direction: camera.getWorldDirection(camera.position.clone()).toArray() },
     tree: tree.getLod(),
     treeVersion,
+    treeKey,
+    treeScale: sceneTreeScale,
+    ...(workshopTree && { workshopTree }),
     offerings: offerings.getDiagnostics(),
     wishes: wishes.diagnostics(),
     sound: sound.diagnostics(),
@@ -457,6 +569,7 @@ if (inNursery) {
     document.querySelector('#nursery-back').textContent = '回神林';
   }
   yard.searchParams.delete('returnScene');
+  yard.searchParams.delete('preset');
   document.querySelector('#nursery-back').href = yard.href;
   import('./nursery.js').then(({ startNursery }) => requestAnimationFrame(startNursery)).catch(console.error);
 } else if (inShrine) {

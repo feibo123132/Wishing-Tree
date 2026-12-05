@@ -1,0 +1,143 @@
+{
+  "adapter": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "desktop": {
+    "beside": true,
+    "visible": true,
+    "fits": true,
+    "label": "主题风格"
+  },
+  "mobile": {
+    "beside": true,
+    "visible": true,
+    "fits": true,
+    "label": "主题风格"
+  },
+  "originalRestoredExactly": true,
+  "savedTheme": "illustrated",
+  "files": [
+    {
+      "file": "01-impressionist-lake.png",
+      "bytes": 1659301,
+      "sha256": "850cf5e04d1906e3af0f819dccc0ad690b26d69bebfd367222718d31fba5891f"
+    },
+    {
+      "file": "02-illustrated-lake.png",
+      "bytes": 1482289,
+      "sha256": "a8a0409890311766342667409f83dede3b56caf85feb2ecc5b90c9138135fce8"
+    },
+    {
+      "file": "03-illustrated-shore.png",
+      "bytes": 1289531,
+      "sha256": "40263a2763121075336ade595ef55460b76ad9e2f427d7a86b8fa70f3ce01b11"
+    },
+    {
+      "file": "04-illustrated-courtyard.png",
+      "bytes": 1423787,
+      "sha256": "885928ac860fa181332f309df44702763b5b07a22f3af4c71ce70afce2b1129d"
+    },
+    {
+      "file": "05-illustrated-canopy.png",
+      "bytes": 1585702,
+      "sha256": "49c5d4140e5683c95d1584516354be56719336a7ade4361aeb6968507f2f8464"
+    },
+    {
+      "file": "06-illustrated-temple.png",
+      "bytes": 1171580,
+      "sha256": "8bc3c896e559df250d59cd2a02ad6f853009b66aff01ca8216efb19a19573761"
+    },
+    {
+      "file": "09-illustrated-overlook.png",
+      "bytes": 1379478,
+      "sha256": "aeeaa38339971d71f9d94081519a44763ede357fee2733ed1364c8b5a76e04e5"
+    },
+    {
+      "file": "07-theme-picker.png",
+      "bytes": 1144416,
+      "sha256": "c8b350d9a97234e2d6b7abc1db634d7e5659cd76cd9a1118f6e86242b303af14"
+    },
+    {
+      "file": "08-theme-picker-mobile.png",
+      "bytes": 899108,
+      "sha256": "3a772ca5d5d59cc89db4650762df532d45204bf261a775298ece0c7feadaf8a4"
+    }
+  ],
+  "benchmarks": [
+    {
+      "scenario": "vista",
+      "quality": {
+        "selection": "balanced",
+        "active": "balanced",
+        "idle": false
+      },
+      "meanFps": 57.67275368202647,
+      "seconds": 2.3754717999999992,
+      "lastWindow": {
+        "fps": 54.18263512620591,
+        "averageFrameMs": 18.456097560975607,
+        "frameP95Ms": 28.099999999999454,
+        "frameJitterMs": 7.399999999999636,
+        "renderMs": 1.365853658354864,
+        "drawCalls": 129,
+        "triangles": 796886,
+        "pixelRatio": 1,
+        "width": 1440,
+        "height": 769,
+        "geometries": 139,
+        "textures": 4,
+        "profile": "平衡",
+        "idle": false,
+        "frames": 41,
+        "elapsedMs": 756.6999999999998
+      },
+      "cameraMovement": 0,
+      "reflectionPasses": 0,
+      "reflectionSize": [
+        320,
+        180
+      ],
+      "particles": [
+        26,
+        12
+      ]
+    },
+    {
+      "scenario": "treeFull",
+      "quality": {
+        "selection": "balanced",
+        "active": "balanced",
+        "idle": false
+      },
+      "meanFps": 59.65232357352703,
+      "seconds": 2.380460500000001,
+      "lastWindow": {
+        "fps": 60.22518984027238,
+        "averageFrameMs": 16.60434782608694,
+        "frameP95Ms": 21,
+        "frameJitterMs": 6.899999999999636,
+        "renderMs": 1.8152173911423788,
+        "drawCalls": 101,
+        "triangles": 1019257,
+        "pixelRatio": 1,
+        "width": 1440,
+        "height": 769,
+        "geometries": 146,
+        "textures": 4,
+        "profile": "平衡",
+        "idle": false,
+        "frames": 46,
+        "elapsedMs": 763.7999999999993
+      },
+      "cameraMovement": 0,
+      "reflectionPasses": 0,
+      "reflectionSize": [
+        320,
+        180
+      ],
+      "particles": [
+        26,
+        12
+      ]
+    }
+  ],
+  "runtimeErrors": []
+}
